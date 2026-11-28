@@ -82,7 +82,18 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('authorization_header_sent', text)
         self.assertIn('gh release verify', text)
         self.assertIn('sha256sum -c', text)
-        self.assertIn('HTTP_PROXY: http://127.0.0.1:9', text)
+        offline_step = next(
+            step
+            for step in jobs['fresh-offline-restore']['steps']
+            if step.get('name') == 'Restore and reverify every archive with network proxies blocked'
+        )
+        run = offline_step['run']
+        for proxy in ('http_proxy', 'https_proxy', 'all_proxy', 'no_proxy'):
+            self.assertRegex(run, rf'unset .*\b{proxy}\b')
+            self.assertRegex(run, rf'export {proxy}=')
+        for proxy in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY'):
+            self.assertRegex(run, rf'unset .*\b{proxy}\b')
+            self.assertRegex(run, rf'export {proxy}="\$')
         self.assertNotIn('contents: write', text)
         self.assertNotIn('gh release create', text)
         self.assertNotIn('gh release edit', text)
