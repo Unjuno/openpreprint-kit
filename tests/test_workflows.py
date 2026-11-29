@@ -66,6 +66,42 @@ class WorkflowTests(unittest.TestCase):
                     if "run" in step:
                         self.assertNotIn("${{", step["run"])
 
+    def test_published_release_readback_is_two_runner_read_only(self):
+        path = ROOT / '.github/workflows/verify-published-releases.yml'
+        self.assertTrue(path.is_file())
+        text = path.read_text(encoding='utf-8')
+        workflow = yaml.load(text, Loader=yaml.BaseLoader)
+        self.assertEqual(set(workflow['on']), {'pull_request', 'workflow_dispatch'})
+        self.assertEqual(workflow['permissions'], {'contents':'read','attestations':'read'})
+        self.assertEqual(set(workflow['jobs']), {'validate-review-inventory','retrieve-and-verify','fresh-offline-restore'})
+        self.assertEqual(workflow['jobs']['validate-review-inventory']['steps'][0]['with']['fetch-depth'], '0')
+        jobs = workflow['jobs']
+        for job in jobs.values():
+            self.assertLessEqual(int(job['timeout-minutes']), 15)
+        self.assertEqual(jobs['fresh-offline-restore']['needs'], ['retrieve-and-verify'])
+        self.assertIn('GH_TOKEN: ${{ github.token }}', text)
+        self.assertIn("'Authorization':f'Bearer {os.environ[\"GH_TOKEN\"]}'", text)
+        self.assertIn("'anonymous_asset_downloads':True", text)
+        self.assertIn("'asset_authorization_header_sent':False", text)
+        self.assertIn("Request(asset['browser_download_url'],headers={'User-Agent':", text)
+        self.assertIn('gh release verify', text)
+        self.assertIn('sha256sum -c', text)
+        offline_step = next(
+            step
+            for step in jobs['fresh-offline-restore']['steps']
+            if step.get('name') == 'Restore and reverify every archive with network proxies blocked'
+        )
+        run = offline_step['run']
+        for proxy in ('http_proxy', 'https_proxy', 'all_proxy', 'no_proxy'):
+            self.assertRegex(run, rf'unset .*\b{proxy}\b')
+            self.assertRegex(run, rf'export {proxy}=')
+        for proxy in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY'):
+            self.assertRegex(run, rf'unset .*\b{proxy}\b')
+            self.assertRegex(run, rf'export {proxy}="\$')
+        self.assertNotIn('contents: write', text)
+        self.assertNotIn('gh release create', text)
+        self.assertNotIn('gh release edit', text)
+
     def test_lean_installer_is_version_pinned_and_checksum_verified(self):
         text = (ROOT / '.github/workflows/lean-proofs.yml').read_text(encoding='utf-8')
         self.assertNotIn('elan/master/elan-init.sh', text)
