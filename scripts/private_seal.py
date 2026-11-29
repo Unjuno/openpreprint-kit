@@ -68,7 +68,6 @@ try {
         opkCommand = [string]$_.InvocationInfo.MyCommand.Name
         opkCategory = [string]$_.CategoryInfo.Category
     }
-    exit 1
 }
 '''
     system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
@@ -104,6 +103,14 @@ try {
         snapshot = json.loads(result.stdout)
         if not isinstance(snapshot, dict):
             raise ValueError('invalid Windows security descriptor response')
+        if snapshot.get('opkError'):
+            error = str(snapshot['opkError'])[:160]
+            command_name = str(snapshot.get('opkCommand', ''))[:64]
+            category = str(snapshot.get('opkCategory', ''))[:64]
+            raise ValueError(
+                f'cannot inspect Windows security descriptor '
+                f'({category}/{command_name}/{error})'
+            )
         return snapshot
     except json.JSONDecodeError as exc:
         raise ValueError(
