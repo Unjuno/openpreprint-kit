@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "LOCAL_REPAIR_TESTS_ONLY_NOT_FINAL_RELEASE_ACCEPTANCE",
+  "repository": "Unjuno/openpreprint-kit",
+  "base_sha": "d709a38b83827ee0a7bf56a53c114cfe0326b9ea",
+  "local_branch": "codex/technical-audit-evidence-2026-11-30",
+  "environment": {
+    "os": "Windows 11 Home 10.0.26300",
+    "python": "3.12.10",
+    "openssl": "3.5.6",
+    "physical_environment_count": 1
+  },
+  "work_in_progress_full_suite": {
+    "total": 480,
+    "passed": 459,
+    "skipped": 21,
+    "failed": 0,
+    "errors": 0,
+    "exact_final_tree": false,
+    "note": "This completed full-suite run preceded the final total-tree cap, generic safe metadata read, and final first-paper staging metadata regression; current affected publisher suites are recorded separately.",
+    "log": "windows-full-suite-final-attempt.log",
+    "log_sha256": "be4c606cf89441605cc65d29569d93006b24f6df5d330cc15a542db54244e8cb",
+    "skips": [
+      {"test": "test_wrong_preview_pdf_is_rejected_before_authentication", "reason": "POSIX owner shell launcher test; Windows not applicable"},
+      {"test": "test_bibtex_symlink_is_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_audit_rejects_symlink", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_auth_failure_does_not_start_work", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_default_is_offline_plan", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_fixed_inputs_and_trust_are_explicit", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_shell_syntax", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_unknown_flag_rejected", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_pdf_symlink_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlinked_target_does_not_escape_or_get_overwritten", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlink_pdf_is_refused", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_group_readable_posix_signing_key_is_rejected_before_output", "reason": "POSIX key mode check is platform-specific"},
+      {"test": "test_failed_exclusive_key_create_preserves_competing_key", "reason": "POSIX exclusive-create collision regression requires POSIX"},
+      {"test": "test_posix_key_directory_with_broad_write_is_rejected_before_creation", "reason": "POSIX private-key directory permissions require POSIX"},
+      {"test": "test_posix_verify_rejects_key_directory_after_permissions_widen", "reason": "POSIX private-key directory permissions require POSIX"},
+      {"test": "test_verify_rejects_key_with_broad_read_permissions", "reason": "POSIX key mode check requires POSIX"},
+      {"test": "test_symlink_is_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_unknown_files_and_links_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_safe_read_rejects_leaf_symlink", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlinked_dataset_is_rejected", "reason": "Windows symlink privilege unavailable; OPK_WINDOWS_SYMLINK_TESTS requires a privileged Windows runner"},
+      {"test": "test_symlink_evidence_is_rejected", "reason": "Windows symlink privilege unavailable; OPK_WINDOWS_SYMLINK_TESTS requires a privileged Windows runner"}
+    ]
+  },
+  "current_tree_focused_regressions": [
+    {"suite": "tests/test_first_paper_publish.py", "total": 17, "passed": 16, "skipped": 1, "failed": 0, "errors": 0, "skip": "Windows symlink creation privilege unavailable", "log": "final-first-paper-publish.log", "log_sha256": "70f6fee9fb34baa756b68808cb4a638e0fbb2ec3d06dce028b3cf7f93b62f564"},
+    {"suite": "tests/test_publish_manuscript_preflight.py", "total": 4, "passed": 4, "skipped": 0, "failed": 0, "errors": 0, "log": "final-publish-manuscript-preflight.log", "log_sha256": "98306ce188fbbbcaa449ae76e2498dde7bc7350b93011d5eeb58f5e01368de17c"}
+  ],
+  "github_release_created": false,
+  "existing_immutable_release_modified": false,
+  "formal_g0_g7_changed": false
+}

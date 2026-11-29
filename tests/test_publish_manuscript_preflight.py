@@ -162,6 +162,19 @@ class PublishManuscriptPreflightTests(unittest.TestCase):
         self.assertIn("undeclared research file", str(exc))
         self.assertEqual(spy.calls, [])
 
+    def test_metadata_changed_after_approval_is_rejected_during_staging(self):
+        pm = self._runner()
+        self._write_assets(self._VALID_YAML)
+        approved = pm.read_metadata(self.manuscript, {'version': 'v1'})
+        (self.manuscript / 'preprint.yaml').write_text(
+            (self.manuscript / 'preprint.yaml').read_text(encoding='utf-8').replace(
+                'title: \'Test manuscript\'', 'title: \'Unapproved replacement\''),
+            encoding='utf-8')
+        source = self.tmp / 'staged-source'
+        with self.assertRaisesRegex(ValueError, 'changed after validation'):
+            pm.stage(self.manuscript, self.manuscript / 'paper.pdf', source, approved)
+        self.assertFalse((source / 'preprint.yaml').read_bytes() == b'')
+
 
 if __name__ == "__main__":
     unittest.main()

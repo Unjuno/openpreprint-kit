@@ -36,17 +36,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from acceptance import run
 from first_paper_publish import _commit_inputs, require_template_origin
-from first_paper_selftest import copy_regular, digest_file, validate_input_tree
+from first_paper_selftest import (copy_manuscript_file, copy_manuscript_tree,
+                                  copy_regular, digest_file, validate_input_tree)
 from observation import download_bundle
 from pdf_validation import inspect_pdf
 from pilot import GitHub, _files, _get, _same
 from preflight import preflight, require_immutable, validate_repository
 from preserve import pack, restore
+from research_package import safe_read_bytes
 from publish_first_paper import check_paper as _check_paper_v1  # noqa: F401 (documents v1 pin)
 from source_provenance import verify_source_snapshot
 from timestamp import attach, load_policy, make_query, post_query
 from verify_evidence import verify_all
 from verify_release import sha256_file
+from verify_research import MAX_FILES, MAX_SINGLE_BYTES, MAX_TOTAL_BYTES
 from yaml_strict import safe_load_unique
 
 VERSION_RE = re.compile(r'^v(?:0|[1-9][0-9]*)(?:\.[0-9]+){0,2}$')
@@ -55,8 +58,8 @@ CONFIRMED_AUTHOR = 'Unjuno'
 
 
 def read_metadata(manuscript: Path, expected: dict) -> dict:
-    meta_path = manuscript / 'preprint.yaml'
-    metadata = safe_load_unique(meta_path.read_text(encoding='utf-8'))
+    metadata_bytes = safe_read_bytes(manuscript, 'preprint.yaml', MAX_SINGLE_BYTES)
+    metadata = safe_load_unique(metadata_bytes.decode('utf-8'))
     required = {'authors', 'license', 'version', 'title', 'abstract'}
     if not isinstance(metadata, dict) or not required <= set(metadata):
         raise ValueError('preprint.yaml missing required keys: ' + ', '.join(sorted(required - set(metadata or {}))))
@@ -102,14 +105,22 @@ def validate_assets_in(stage_dir: Path) -> dict:
 
 def stage(manuscript: Path, paper_pdf: Path, source: Path, metadata: dict) -> tuple[list[str], str]:
     source.mkdir()
-    copy_regular(manuscript / 'preprint.yaml', source / 'preprint.yaml')
-    copy_regular(manuscript / 'research-assets.yaml', source / 'research-assets.yaml')
-    copy_regular(manuscript / 'paper.md', source / 'supplements' / 'paper.md')
-    copy_regular(manuscript / 'LICENSE-NOTICE.txt', source / 'supplements' / 'LICENSE-NOTICE.txt')
+    copy_manuscript_file(manuscript, 'preprint.yaml', source / 'preprint.yaml')
+    copy_manuscript_file(manuscript, 'research-assets.yaml', source / 'research-assets.yaml')
+    copy_manuscript_file(manuscript, 'paper.md', source / 'supplements' / 'paper.md')
+    copy_manuscript_file(manuscript, 'LICENSE-NOTICE.txt', source / 'supplements' / 'LICENSE-NOTICE.txt')
+    staged_metadata = safe_load_unique((source / 'preprint.yaml').read_text(encoding='utf-8'))
+    if staged_metadata != metadata:
+        raise ValueError('manuscript metadata changed after validation; refusing publication staging')
     copy_regular(paper_pdf, source / 'paper' / 'paper.pdf')
+    copied_files = copied_bytes = 0
     for area in ('data', 'analysis'):
-        shutil.copytree(manuscript / area, source / area,
-                        ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        count, size = copy_manuscript_tree(
+            manuscript, area, source / area,
+            max_files=MAX_FILES - copied_files,
+            max_total_bytes=MAX_TOTAL_BYTES - copied_bytes)
+        copied_files += count
+        copied_bytes += size
     title = metadata['title']
     version = metadata['version']
     source.joinpath('README.md').write_text(

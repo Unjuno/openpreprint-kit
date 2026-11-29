@@ -1,8 +1,10 @@
 """An independent observer's signature must bind anonymous public retrieval, not pretend first publication."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -29,10 +31,28 @@ class ObserverTests(unittest.TestCase):
         cls.authority.sign(query,reply)
         r=subprocess.run([sys.executable,str(ROOT/'scripts/timestamp.py'),'attach',str(cls.paper.bundle),'--policy',str(cls.policy),'--query',str(query),'--response',str(reply)],capture_output=True,text=True)
         if r.returncode: raise RuntimeError(r.stderr)
-        cls.key=cls.top/'signer.key'; cls.pub=cls.top/'signer.pub'
+        cls.key_dir = cls.top / 'private'
+        cls.key_dir.mkdir()
+        if os.name == 'posix':
+            cls.key_dir.chmod(0o700)
+        cls.key=cls.key_dir/'signer.key'; cls.pub=cls.top/'signer.pub'
+        if os.name == 'nt':
+            import private_seal as ps
+            user_sid = ps._windows_acl_snapshot(cls.top)['currentUserSid']
+            directory_sddl = (f'O:{user_sid}G:{user_sid}D:P'
+                               f'(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)'
+                               '(A;;FA;;;S-1-5-32-544)')
+            ps._windows_replace_acl(cls.key_dir, directory_sddl)
         for cmd in [ ['openssl','genpkey','-algorithm','ED25519','-out',str(cls.key)],['openssl','pkey','-in',str(cls.key),'-pubout','-out',str(cls.pub)] ]:
             r=subprocess.run(cmd,capture_output=True,text=True)
             if r.returncode: raise RuntimeError(r.stderr)
+        if os.name == 'nt':
+            import private_seal as ps
+            user_sid = ps._windows_acl_snapshot(cls.top)['currentUserSid']
+            sddl = (f'O:{user_sid}G:{user_sid}D:P'
+                    f'(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)'
+                    '(A;;FA;;;S-1-5-32-544)')
+            ps._windows_replace_acl(cls.key, sddl)
         cls.pubhash=hashlib.sha256(cls.pub.read_bytes()).hexdigest()
 
     @classmethod
@@ -88,6 +108,35 @@ class ObserverTests(unittest.TestCase):
         for repo in ('http://example/research','../../bad','example/research/extra'):
             with self.assertRaises(ValueError): o.record_public(repo,'v1',self.out,self.policy,self.key,self.fetcher)
         self.assertFalse(self.out.exists())
+
+    def test_group_readable_posix_signing_key_is_rejected_before_output(self):
+        if os.name != 'posix':
+            self.skipTest('POSIX key mode check is platform-specific')
+        previous = stat.S_IMODE(self.key.stat().st_mode)
+        try:
+            self.key.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, 'permissions are unsafe'):
+                self.record()
+            self.assertFalse(self.out.exists())
+        finally:
+            self.key.chmod(previous)
+
+    def test_windows_broad_sid_read_access_is_rejected_before_output(self):
+        if os.name != 'nt':
+            self.skipTest('Windows DACL check is platform-specific')
+        import private_seal as ps
+        user_sid = ps._windows_acl_snapshot(self.key)['currentUserSid']
+        safe_sddl = (f'O:{user_sid}G:{user_sid}D:P'
+                     f'(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)'
+                     '(A;;FA;;;S-1-5-32-544)')
+        unsafe_sddl = safe_sddl + '(A;;FR;;;S-1-5-32-545)'
+        ps._windows_replace_acl(self.key, unsafe_sddl)
+        try:
+            with self.assertRaisesRegex(ValueError, 'Windows ACL is unsafe'):
+                self.record()
+            self.assertFalse(self.out.exists())
+        finally:
+            ps._windows_replace_acl(self.key, safe_sddl)
 
     def test_existing_output_preserved(self):
         self.out.mkdir(); (self.out/'keep').write_text('untouched')

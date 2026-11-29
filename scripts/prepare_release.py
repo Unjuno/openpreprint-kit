@@ -19,7 +19,8 @@ import yaml
 from yaml_strict import safe_load_unique
 
 from validate import ROOT, validate
-from research_package import collect, create_research
+from research_package import collect, create_research, safe_read_bytes
+from pdf_validation import inspect_pdf_bytes
 
 REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 COMMIT_RE = re.compile(r"^[a-fA-F0-9]{40}$")
@@ -67,12 +68,12 @@ def bibtex_author(author: dict) -> str:
 
 
 def _validated_paper_path(metadata: dict) -> Path:
-    """Re-check the paper path at the moment of copy, after validation."""
+    """Preflight the declared paper path; the actual read uses safe_read_bytes."""
     name = metadata.get("paper")
     if not isinstance(name, str) or not name:
         raise ValueError("paper path must be a non-empty string")
     candidate = Path(name)
-    if candidate.is_absolute() or ".." in candidate.parts:
+    if "\\" in name or candidate.is_absolute() or ".." in candidate.parts:
         raise ValueError("paper path must stay inside the repository")
     parts = candidate.parts
     for i in range(1, len(parts)):
@@ -104,6 +105,9 @@ def create_bundle(output: Path, repository: str | None, commit: str | None) -> N
     paper_path = _validated_paper_path(metadata)
     # Validate public disclosure declarations and private receipt formats before creating dist.
     research_plan = collect(ROOT)
+    paper_rel = Path(metadata["paper"]).as_posix()
+    paper_bytes = safe_read_bytes(ROOT, paper_rel, 25 * 1024 * 1024)
+    inspect_pdf_bytes(paper_bytes)
     output = output.resolve()
     if output == ROOT or output == paper_path or output == ROOT / "paper":
         raise ValueError("output cannot overwrite the repository or paper")
@@ -111,8 +115,8 @@ def create_bundle(output: Path, repository: str | None, commit: str | None) -> N
         raise ValueError("output directory must be empty (never overwrite a previous release bundle)")
     output.mkdir(parents=True, exist_ok=True)
 
-    shutil.copyfile(paper_path, output / "paper.pdf")
-    paper_sha = sha256_file(output / "paper.pdf")
+    (output / "paper.pdf").write_bytes(paper_bytes)
+    paper_sha = hashlib.sha256(paper_bytes).hexdigest()
     source = {"repository": repository, "commit": commit} if repository else None
     record = {
         "schema_version": 1,
@@ -125,7 +129,7 @@ def create_bundle(output: Path, repository: str | None, commit: str | None) -> N
         "paper_source_path": metadata["paper"],
         "paper_asset": "paper.pdf",
         "paper_sha256": paper_sha,
-        "paper_size_bytes": (output / "paper.pdf").stat().st_size,
+        "paper_size_bytes": len(paper_bytes),
         "source_claim": source,
         "time_attestation": None,
     }

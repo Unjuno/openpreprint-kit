@@ -1,0 +1,9 @@
+test_metadata_changed_after_approval_is_rejected_during_staging (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging) ... ok
+test_public_confirmed_false_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected) ... ok
+test_undeclared_file_in_research_area_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected) ... ok
+test_valid_input_reaches_first_github_call (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.257s
+
+OK

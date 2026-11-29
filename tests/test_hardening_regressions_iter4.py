@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,44 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 class Iteration4FixTests(unittest.TestCase):
     """AUD-14: validated metadata must be bound to the published bundle."""
+
+    def test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes(self):
+        import prepare_release as pr
+        from pdf_fixture import write_pdf
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            root = base / "repo"
+            paper_dir = root / "paper"
+            paper_dir.mkdir(parents=True)
+            write_pdf(paper_dir / "paper.pdf")
+            outside = base / "outside"
+            outside.mkdir()
+            (outside / "paper.pdf").write_bytes(b"LOCAL_PRIVATE_SENTINEL")
+            metadata = {"schema_version": 1, "title": "t", "version": "v1",
+                        "license": "CC-BY-4.0", "paper": "paper/paper.pdf",
+                        "authors": [], "abstract": "a", "keywords": []}
+            output = base / "dist"
+
+            def swap_parent(_root):
+                moved = root / "paper-original"
+                paper_dir.rename(moved)
+                if os.name == "nt":
+                    result = subprocess.run(["cmd", "/c", "mklink", "/J",
+                                              str(paper_dir), str(outside)],
+                                             capture_output=True)
+                    if result.returncode:
+                        moved.rename(paper_dir)
+                        self.skipTest("junction creation unavailable on this host")
+                else:
+                    paper_dir.symlink_to(outside, target_is_directory=True)
+                return None
+
+            with mock.patch.object(pr, "ROOT", root), \
+                    mock.patch.object(pr, "validate", return_value=(0, metadata)), \
+                    mock.patch.object(pr, "collect", side_effect=swap_parent):
+                with self.assertRaises((OSError, ValueError)):
+                    pr.create_bundle(output, None, None)
+            self.assertFalse(output.exists())
 
     def test_raced_metadata_cannot_leak_outside_file(self):
         import prepare_release as pr

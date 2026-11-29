@@ -1,56 +1,38 @@
-# OpenPreprint Kit — Technical Acceptance Final
+# OpenPreprint Kit — technical acceptance (2026-11-30)
 
-**Readback:** 2026-11-30 JST
-**Fixed Kit main:** `5f58457d4f2e058d740b5a1c05a535d08ab78441`
-**Existing immutable software Release:** `v1.0.0`, Release ID `462307265`, source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`
+This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). It is a current evidence assessment, not permission to override branch protection or mutate an existing immutable Release.
 
-This is a current technical acceptance snapshot. It does not revise the formal G0–G7 criteria in [`V1_ACCEPTANCE.md`](V1_ACCEPTANCE.md) or change the existing Release.
+## Target and result
 
-## Decision
+- Live Kit `main` at readback: `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`.
+- Local change set: branch `codex/technical-audit-evidence-2026-11-30`, based on that SHA; it contains Windows ACL/signature hardening, race-safe file staging, bounded PDF validation, and regressions. It is not yet an accepted GitHub head.
+- Existing immutable Kit Release: `v1.0.0`, ID `462307265`, source SHA `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not edit, delete, or reuse it.
+- Previous candidate-only `v1.0.1` run `46296817234` is based on pre-fix SHA `d709a38`; it is not evidence for this change set. It did not publish a Release.
 
-**NO-GO for a new current-source Release.** The existing immutable `v1.0.0` points to older source and cannot be reused. Main has passing CI, but T3 is UNKNOWN and current-main Kit distribution evidence is incomplete. A version-aware workflow fix is locally tested, unmerged and without GitHub CI. Do not publish until T1–T7 are all supported on the exact final SHA and the owner approves the exact version.
+## T-gate assessment
 
-## T1–T7
-
-| ID | Verdict | Evidence and limitation |
+| Gate | Result | Evidence and remaining proof |
 |---|---|---|
-| T1 Required features | **PASS on current main** | Required GitHub checks and platform matrix pass. Windows ACL/DACL/SID and private-key collision regressions run on Windows. Existing immutable `v1.0.0` source is older and has a MEDIUM cleanup defect. |
-| T2 Python / OS matrix | **PASS on current main** | Required 9/9 checks pass for Python 3.10/3.12 across Windows, macOS, Ubuntu. Local Windows supplemental suite: 473 total, 453 pass, 20 skip, 0 fail, 0 errors on the patch snapshot before final workflow ordering assertion; final targeted workflow suite 14/14 passed. |
-| T3 No unresolved CRITICAL/HIGH defect | **UNKNOWN** | The full security scan did not complete; no claim of zero findings. The old immutable Release has the confirmed MEDIUM issue. |
-| T4 Integrity, TSA, attestation, anonymous retrieval and restore | **PARTIAL** | Paper self-application and RFC 3161 + fresh-runner offline restore pass on paper main `ecfc84d…`. Current Kit main has no corresponding timestamped versioned Release or anonymous asset readback. |
-| T5 Lean and differential vectors | **PASS on current main** | Lean job succeeded and 33/33 differential vectors matched. The proof scope is limited to the stated model and vectors. |
-| T6 Locks, Actions and release version consistency | **FAIL for `v1.0.0`; candidate fix pending** | The immutable version is occupied. Local patch makes the workflow version-aware and renders versioned notes; 14 targeted tests pass. No PR, GitHub CI or main integration exists yet. |
-| T7 Exact final-main CI and distribution | **PARTIAL / NO-GO** | Main exact-SHA CI is green. Candidate build, RFC3161 package evidence, attestation, anonymous retrieval and exact-source restore remain absent for current Kit main. |
+| T1 — required features | **UNKNOWN** | Existing workflow and package behavior are exercised by old-main CI and local regressions. Exact repaired source has not passed its complete hosted acceptance suite. |
+| T2 — Python/OS test matrix | **UNKNOWN** | Old main `d709a38` had 9/9 required checks, 473 tests per row, no failures/errors. This patch has local Windows targeted tests; full-suite run must complete and exact patched SHA must pass Python 3.10/3.12 on Linux, Windows and macOS. Every skip must be accounted for in the final evidence. |
+| T3 — no unresolved CRITICAL/HIGH defects | **UNKNOWN** | Three code paths were hardened with regressions. The managed Codex Security diff scan did not execute because the service rejected the worktree's resolvable-HEAD state. Manual review is not an independent scan. Resolve remaining review and run repository CI/security checks on the exact patched SHA. |
+| T4 — integrity, timestamp, attestation, anonymous download and restore | **UNKNOWN** | Old-main candidate-only run `46296817234` passed RFC 3161 and fresh-runner offline restoration, but its six assets cover the pre-fix source. Rebuild and reverify after changes are merged. |
+| T5 — Lean and differential vectors | **UNKNOWN** | Old main's Lean check succeeded. No exact repaired-source check run exists yet. |
+| T6 — dependency, workflow, asset and version consistency | **FAIL for requested `v1.0.0`** | The requested immutable tag already exists and targets older code. It cannot be reused. A different exact SemVer must be selected and approved before publication. Dependency and workflow checks on this patch remain pending. |
+| T7 — final fixed-main SHA and distribution | **BLOCKED** | No PR has been created for this patch, no final main SHA exists, and no exact-final-SHA candidate assets have been produced. |
 
-## Measured hosted main matrix
+## Gate boundary
 
-All rows refer to Kit main `5f58457d4f2e058d740b5a1c05a535d08ab78441`. Each test row ran 471 tests; zero failures and errors:
+The [G0–G7 acceptance ledger](V1_ACCEPTANCE.md) is unchanged. Current Issue #5 readback records G0–G5 PARTIAL, G6–G7 BLOCKED, independence UNPROVEN. This technical report does not convert those results to PASS. Academic review, external audit, independent custody and long-term preservation remain separate assurance statements.
 
-| Runner | Python | Total | Passed | Skipped | Failed | Errors |
-|---|---:|---:|---:|---:|---:|---:|
-| Windows Server 2025 | 3.10 | 471 | 454 | 17 | 0 | 0 |
-| Windows Server 2025 | 3.12 | 471 | 461 | 10 | 0 | 0 |
-| macOS 15 | 3.10 | 471 | 455 | 16 | 0 | 0 |
-| macOS 15 | 3.12 | 471 | 462 | 9 | 0 | 0 |
-| Ubuntu 24.04 hosted audit | 3.12 | 471 | 462 | 9 | 0 | 0 |
-| Validate | 3.10 | 471 | 455 | 16 | 0 | 0 |
-| Validate | 3.12 | 471 | 462 | 9 | 0 | 0 |
+## H / T / D / C / U
 
-Required contexts: Validate 3.10/3.12, audit, Lean, Windows regression 3.10/3.12, macOS regression 3.10/3.12, CodeQL Python — **9/9 success**. Python 3.10 skips seven optional Hypothesis properties. Windows skips POSIX-only shell/key permission cases; macOS and Linux skip Windows-only DACL, junction and Win32 API cases. The applicable counterpart cases are exercised on Windows. The detailed local Windows skip names and reasons are in [`technical-windows-local-2026-11-30`](../evidence/acceptance/technical-windows-local-2026-11-30/README.md); skips are not counted as passes.
+- **H:** exact release source and assets pass required tests, cryptographic verification, offline restore, and rejection regressions without unresolved critical/high defects.
+- **T:** Windows local focused/full test logs; exact PR head hosted Python 3.10/3.12 and Windows/Linux/macOS checks; CodeQL/Lean checks; candidate RFC 3161 and fresh offline verification; anonymous asset/hash readback.
+- **D:** not eligible for Release while any T-gate is UNKNOWN/BLOCKED or the requested tag is already immutable. The existing tag remains untouched.
+- **C:** test pass on old SHA substituted for new SHA; candidate artifact mismatch; public tag collision; incomplete scan described as clean; unsupported skip counted as PASS.
+- **U:** currently limited by absent hosted evidence for this patch, managed security scan startup failure, finite 14-day workflow artifact retention, and lack of independent custody. No numerical TSA accuracy is asserted.
 
-## Linked repositories and immutable state
+## Release decision
 
-- Kit main `5f58457…`; no open Kit PRs at readback.
-- First paper main `ecfc84d56b7fd0714b7850fb797630999faa896f`; PR #10 merged, required post-merge CI passed. Open dependency PR #6 is conflicting; PR #3 is behind with prior failures.
-- Robustness-eval main `56ca4713d98b270975b7e790d2701b1f8a74e294`; PR #12 key-collision fix has successful checks but remains blocked on required review. Same-owner accounts are not independent reviewers.
-- Kit immutable `v1.0.0` Release ID `462307265` points to source `ed0d79c…`, not current main. Do not edit/delete/retag it. Its source ZIP digest is `c234c39e8c1e312e92f8dfbea82a294079235d283838503f3540227e96b09e4f`.
-
-Paper workflows on exact paper main: self-application run [46286052049](https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46286052049) passed, including four negative controls. RFC 3161 and fresh-runner restore run [46286073465](https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46286073465) passed. The preservation archive SHA-256 is `cb5b5c023c8871899bb037507c647fad8f0c4fc54f94f63a91f6b5961ecf7221`. These Actions artifacts have a 14-day retention period and do not establish independent custody or long-term retention. PDF byte reproducibility is UNKNOWN: two builds had equal page count, extracted text and metadata but different byte hashes.
-
-## G0–G7 status separation
-
-Last formal ledger status Issue #5 R202: **G0–G5 PARTIAL; G6–G7 BLOCKED; independence UNPROVEN.** The technical reruns above are evidence only and do not upgrade any gate. Independent review, external audit, separate custody and long-term preservation remain distinct assurance work; their incomplete state is not hidden or converted to PASS.
-
-## Release prerequisite
-
-The requested `v1.0.0` cannot be issued again. A new version must be explicitly chosen and approved by the owner. After the local version-aware workflow patch is reviewed, merged, and passes exact-main CI, run candidate-only generation on that selected version, complete T3, verify the resulting assets and restore, and reassess T1–T7 on that exact source. No Release was published during this readback.
+**NO-GO.** Keep `v1.0.0` immutable. Do not publish another version until T1–T7 are evidenced on one exact final main SHA and the owner approves the exact unoccupied SemVer and release operation.

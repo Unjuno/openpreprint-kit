@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -29,6 +30,8 @@ from preflight import validate_repository
 from verify_release import EXPECTED_FILES, EVIDENCE_FILES, RESEARCH_FILES, sha256_file, unique_object, verify
 from timestamp import (load_policy, make_query_for_digest, post_query, read_regular,
                        verify_digest, verify_proof)
+from private_seal import (_require_private_key_directory, _require_windows_private_acl,
+                          ensure_outside_root)
 
 VERSION_RE = re.compile(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){0,2}\Z', re.ASCII)
 SHA_RE = re.compile(r'[0-9a-f]{64}\Z', re.ASCII)
@@ -110,6 +113,15 @@ def fetch_asset(repository: str, version: str, name: str) -> bytes:
 def sign(private_key: Path, source: Path, dest: Path) -> None:
     if private_key.is_symlink() or not private_key.is_file():
         raise ValueError('witness signing key is unavailable or a symlink')
+    ensure_outside_root(private_key)
+    _require_private_key_directory(private_key.parent)
+    if os.name == 'nt':
+        _require_windows_private_acl(private_key)
+    else:
+        info = private_key.stat()
+        if (not hasattr(os, 'geteuid') or info.st_uid != os.geteuid()
+                or stat.S_IMODE(info.st_mode) & 0o077):
+            raise ValueError('witness signing key ownership or permissions are unsafe')
     cmd=['openssl', 'pkeyutl', '-sign', '-inkey', str(private_key), '-rawin', '-in', str(source), '-out', str(dest)]
     result = subprocess.run(cmd, capture_output=True, timeout=30, check=False)
     if result.returncode:
