@@ -60,12 +60,19 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$GH_TOKEN" || { echo 'GitHub Actions token is unavailable for check-run readback.' >&2; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/required-checks.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/required-checks-pages.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
-          path=Path(os.environ['RUNNER_TEMP'])/'required-checks.json'
-          checks=json.loads(path.read_text('utf-8'))['check_runs']
+          path=Path(os.environ['RUNNER_TEMP'])/'required-checks-pages.json'
+          pages=json.loads(path.read_text('utf-8'))
+          if not pages or any(not isinstance(page,dict) or not isinstance(page.get('check_runs'),list)
+                              or not isinstance(page.get('total_count'),int) for page in pages):
+              raise SystemExit('GitHub check-run pagination response is malformed or empty')
+          totals={page['total_count'] for page in pages}
+          if len(totals)!=1 or sum(len(page['check_runs']) for page in pages)!=next(iter(totals)):
+              raise SystemExit('GitHub check-run pagination is incomplete or inconsistent')
+          checks=[check for page in pages for check in page['check_runs']]
           required=('validate (3.10)','validate (3.12)','audit','lean',
                     'windows-regression (3.10)','windows-regression (3.12)',
                     'macos-regression (3.10)','macos-regression (3.12)','CodeQL Python')

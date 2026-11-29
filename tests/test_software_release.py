@@ -89,6 +89,20 @@ class SoftwareReleaseTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'unsafe or duplicate path'):
                     software_release._validate_source_archive(unsafe, 'v1.0.0')
 
+        collision_sets = (
+            ('openpreprint-kit-v1.0.0/Module.py', 'openpreprint-kit-v1.0.0/module.py'),
+            ('openpreprint-kit-v1.0.0/Dir/one.txt', 'openpreprint-kit-v1.0.0/dir/two.txt'),
+            ('openpreprint-kit-v1.0.0/caf\u00e9.txt', 'openpreprint-kit-v1.0.0/cafe\u0301.txt'),
+            ('openpreprint-kit-v1.0.0/folder', 'openpreprint-kit-v1.0.0/folder/child.txt'),
+        )
+        for members in collision_sets:
+            with self.subTest(members=members):
+                with zipfile.ZipFile(unsafe, 'w') as archive:
+                    for member in members:
+                        archive.writestr(member, 'content')
+                with self.assertRaisesRegex(ValueError, 'unsafe or duplicate path'):
+                    software_release._validate_source_archive(unsafe, 'v1.0.0')
+
         with zipfile.ZipFile(unsafe, 'w') as archive:
             info = zipfile.ZipInfo('openpreprint-kit-v1.0.0/secret')
             info.create_system = 3
@@ -155,6 +169,9 @@ class SoftwareReleaseTests(unittest.TestCase):
         self.assertEqual(preflight_step['env']['GH_TOKEN'], '${{ secrets.OPK_ADMIN_READ_TOKEN }}')
         check_script = check_step['run']
         self.assertIn('latest=max(matching', check_script)
+        self.assertIn('--paginate --slurp', check_script)
+        self.assertIn("page['total_count']", check_script)
+        self.assertIn("sum(len(page['check_runs']) for page in pages)", check_script)
         self.assertIn('GitHub Actions token is unavailable', check_script)
         for context in ('windows-regression (3.10)','windows-regression (3.12)',
                         'macos-regression (3.10)','macos-regression (3.12)'):

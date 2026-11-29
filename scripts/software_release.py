@@ -79,10 +79,16 @@ def _validate_source_archive(path: Path, version: str) -> None:
             if not entries or len(entries) > MAX_ARCHIVE_ENTRIES:
                 raise ValueError('source archive has an invalid entry count')
             seen: set[str] = set()
+            portable_paths: dict[tuple[str, ...], bool] = {}
+            portable_spellings: dict[tuple[str, ...], tuple[str, ...]] = {}
             expanded = 0
             for entry in entries:
                 name = entry.filename
                 parts = name.rstrip('/').split('/')
+                portable_parts = tuple(unicodedata.normalize('NFKC', part).casefold()
+                                       for part in parts)
+                is_directory = entry.is_dir()
+                original_parts = tuple(parts)
                 windows_unsafe = any(
                     (part.endswith((' ', '.'))
                      or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
@@ -93,9 +99,24 @@ def _validate_source_archive(path: Path, version: str) -> None:
                 if (not isinstance(name, str) or not name.startswith(prefix)
                         or name.startswith('/') or '\\' in name or '\x00' in name
                         or any(part in ('', '.', '..') for part in parts)
-                        or windows_unsafe or name in seen):
+                        or windows_unsafe or name in seen or portable_parts in portable_paths):
                     raise ValueError('source archive contains an unsafe or duplicate path')
+                if any(not portable_paths[portable_parts[:length]]
+                       for length in range(1, len(portable_parts))
+                       if portable_parts[:length] in portable_paths):
+                    raise ValueError('source archive contains an unsafe or duplicate path')
+                if (not is_directory and any(existing[:len(portable_parts)] == portable_parts
+                                             for existing in portable_paths)):
+                    raise ValueError('source archive contains an unsafe or duplicate path')
+                for length in range(1, len(portable_parts) + 1):
+                    normalized_prefix = portable_parts[:length]
+                    original_prefix = original_parts[:length]
+                    if (normalized_prefix in portable_spellings
+                            and portable_spellings[normalized_prefix] != original_prefix):
+                        raise ValueError('source archive contains an unsafe or duplicate path')
+                    portable_spellings[normalized_prefix] = original_prefix
                 seen.add(name)
+                portable_paths[portable_parts] = is_directory
                 if entry.file_size < 0 or entry.file_size > MAX_ARCHIVE_EXPANDED - expanded:
                     raise ValueError('source archive expanded size exceeds limit')
                 expanded += entry.file_size
