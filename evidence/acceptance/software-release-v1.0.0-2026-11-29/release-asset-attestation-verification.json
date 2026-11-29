@@ -1,0 +1,26 @@
+[
+  {
+    "name": "openpreprint-kit-v1.0.0-source.zip",
+    "verification": "PASS"
+  },
+  {
+    "name": "RELEASE_NOTES_v1.0.0.md",
+    "verification": "PASS"
+  },
+  {
+    "name": "SHA256SUMS",
+    "verification": "PASS"
+  },
+  {
+    "name": "software-manifest.json",
+    "verification": "PASS"
+  },
+  {
+    "name": "timestamp.tsq",
+    "verification": "PASS"
+  },
+  {
+    "name": "timestamp.tsr",
+    "verification": "PASS"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "asset_count": 6,
+  "assets": [
+    {
+      "anonymous_download": true,
+      "name": "openpreprint-kit-v1.0.0-source.zip",
+      "sha256": "c234c39e8c1e312e92f8dfbea82a294079235d283838503f3540227e96b09e4f",
+      "size_bytes": 12991754
+    },
+    {
+      "anonymous_download": true,
+      "name": "RELEASE_NOTES_v1.0.0.md",
+      "sha256": "fc5ad7bcedfdbb852c76073e385902c07708f8f97a8edc632ab39d6d0bd1c40e",
+      "size_bytes": 1319
+    },
+    {
+      "anonymous_download": true,
+      "name": "SHA256SUMS",
+      "sha256": "ce9f4e4ce968da4ea7a3556d3f60d73b4d7263bf9b68ac004ee736709921f3a6",
+      "size_bytes": 440
+    },
+    {
+      "anonymous_download": true,
+      "name": "software-manifest.json",
+      "sha256": "bd7d28627644c2650acdc08bd00af0fbcef4f7f8e160f609c4ab7a62e49cca8b",
+      "size_bytes": 511
+    },
+    {
+      "anonymous_download": true,
+      "name": "timestamp.tsq",
+      "sha256": "fe1b5791f6c62b78cc6b3fd0325413462fd0eb964664036552dc45714f13128b",
+      "size_bytes": 84
+    },
+    {
+      "anonymous_download": true,
+      "name": "timestamp.tsr",
+      "sha256": "334fd5bb39e72c4c626718a5c73d096fc6f20dbb4d8794356c19f1b0c39e19f9",
+      "size_bytes": 4652
+    }
+  ],
+  "immutable": true,
+  "release_id": 462307265,
+  "source_commit": "ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25",
+  "status": "PASS",
+  "tag": "v1.0.0",
+  "timestamp_verified": true
+}

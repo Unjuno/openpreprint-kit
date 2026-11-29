@@ -1,0 +1,8 @@
+Follow-up race-fix full-suite environment (local Windows, same physical PC as WSL2)
+
+Caption     : Microsoft Windows 11 Home
+Version     : 10.0.26300
+BuildNumber : 26300
+
+Python 3.12.10
+OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
