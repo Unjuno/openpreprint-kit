@@ -61,8 +61,14 @@ $rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
     rules = $rules
 } | ConvertTo-Json -Compress -Depth 5
 '''
-    module_path = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules'
-    env = dict(os.environ, OPK_ACL_TARGET=str(path.resolve()), PSModulePath=str(module_path))
+    system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
+    module_paths = [system_root / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules']
+    program_files = os.environ.get('ProgramFiles', r'C:\Program Files')
+    module_paths.append(Path(program_files) / 'WindowsPowerShell' / 'Modules')
+    # Keep module resolution limited to administrator-protected Windows
+    # locations, while supporting both Windows runner layouts.
+    module_path = os.pathsep.join(str(candidate) for candidate in module_paths if candidate.is_dir())
+    env = dict(os.environ, OPK_ACL_TARGET=str(path.resolve()), PSModulePath=module_path)
     try:
         result = subprocess.run(
             [str(powershell), '-NoProfile', '-NonInteractive', '-Command', command],
