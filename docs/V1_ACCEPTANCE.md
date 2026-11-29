@@ -1,4 +1,6 @@
-# OpenPreprint Kit v1.0 — 唯一の受入基準 G0〜G7
+# OpenPreprint Kit — 運用・学術保証の受入基準 G0〜G7
+
+> **技術ソフトウェアReleaseの基準は分離されています。** 所有者の2026-11-29指示により、Kit本体の `v1.0.0` 技術Releaseは [`TECHNICAL_RELEASE_POLICY_2026-11-29.md`](TECHNICAL_RELEASE_POLICY_2026-11-29.md) のT1〜T7で判定します。この文書のG0〜G7の条件・証拠・状態は変更せず、運用・学術・独立性の保証記録として維持します。技術ReleaseはG0〜G7の未達をPASSにせず、独立監査・学術査読・長期保存保証が完了したとも主張しません。
 
 基準版: 2026-11-21（所有者承認による緩和）。作業順は[ROADMAP.md](ROADMAP.md)、現在の結果は[RELEASE_READINESS.md](RELEASE_READINESS.md)、緩和の決定記録は[ACCEPTANCE_RELAXATION_2026-11-21.md](ACCEPTANCE_RELAXATION_2026-11-21.md)。本書は合格条件であり、未実施の作業を完了させるものではない。
 

@@ -1,5 +1,7 @@
 # OpenPreprint Kit — TECHNICAL_ACCEPTANCE
 
+> **Historical snapshot, superseded for current release decisions.** The SHA, test counts, audit statuses, dependency versions, and G0–G7 PASS claim below refer to the 2026-11-17/21 checkpoint and are not current facts. Use [`docs/TECHNICAL_RELEASE_POLICY_2026-11-29.md`](docs/TECHNICAL_RELEASE_POLICY_2026-11-29.md) for the current T1–T7 software-release criteria and [`docs/TECHNICAL_ACCEPTANCE_FINAL.md`](docs/TECHNICAL_ACCEPTANCE_FINAL.md) for the final SHA-specific verdict when available. The historical record is retained without rewriting.
+
 作成日: 2026-11-17 (JST)
 **対象SHA: `afbd55b475b7b583bc319a0f76c3555f0539b5fa`**（main 最新、PR #51 マージ後 2026-11-21 同期）
 正式受入基準: [docs/V1_ACCEPTANCE.md](docs/V1_ACCEPTANCE.md) — **緩和・置換していない**。本文書は技術品質の補助記録であり、G0〜G7 の合格判定を代行しない。

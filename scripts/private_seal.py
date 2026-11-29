@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import stat
 import subprocess
 import sys
 
@@ -317,6 +318,13 @@ def verify(source: Path, key_path: Path, receipt_path: Path) -> bool:
     data = receipt_data(receipt_path)
     if key_path.is_symlink() or not key_path.is_file():
         raise ValueError('private key missing or unsafe')
+    if os.name == 'nt':
+        _require_windows_private_acl(key_path)
+    else:
+        key_stat = key_path.stat()
+        if (not hasattr(os, 'geteuid') or key_stat.st_uid != os.geteuid()
+                or stat.S_IMODE(key_stat.st_mode) & 0o077):
+            raise ValueError('private key ownership or permissions are unsafe')
     if key_path.stat().st_size != 32:
         raise ValueError('private key must be exactly 32 bytes')
     with key_path.open('rb') as handle:

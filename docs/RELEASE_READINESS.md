@@ -1,5 +1,9 @@
 # OpenPreprint Kit — 現在の受入状態
 
+> **2026-11-29 technical release status:** Software `v1.0.0` is evaluated separately against [T1–T7](TECHNICAL_RELEASE_POLICY_2026-11-29.md). Current detailed reports: [technical audit](TECHNICAL_AUDIT_FINAL.md) and [technical acceptance](TECHNICAL_ACCEPTANCE_FINAL.md). The pre-change main is `39346736ce91371b957ddbfa9b045cbe9409494f`; PR #80 `89095e03583722e529aa2ad9a69b780b775e2978` has 18/18 checks passing. A code review found the old private-key verification path did not re-check filesystem permissions. A fix and regression tests are in the current candidate and still require targeted verification and exact-main CI. **Kit `v1.0.0` remains NO-GO.** The Kit Release inventory is empty. G0–G5 remain PARTIAL and G6–G7 BLOCKED in the separately maintained operational/scholarly ledger; this report does not alter their criteria or mark them PASS. Issue #5 remains the evidence index.
+
+The dated records below are preserved as historical snapshots unless explicitly labelled current. Do not reuse an older SHA or test result as evidence for the current candidate.
+
 更新日: **2026-11-27 JST**。基準は [V1_ACCEPTANCE.md](V1_ACCEPTANCE.md) (G0–G7)。完了台帳は [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5)。
 
 ## Latest fixed-main checkpoint — PR #77
