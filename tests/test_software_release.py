@@ -182,6 +182,8 @@ class SoftwareReleaseTests(unittest.TestCase):
         self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['release_version']['type'], 'string')
         self.assertTrue(workflow['on']['workflow_dispatch']['inputs']['release_version']['required'])
         self.assertEqual(workflow['jobs']['build-candidate']['env']['VERSION'], '${{ inputs.release_version }}')
+        self.assertEqual(workflow['jobs']['fresh-offline-verify']['env']['VERSION'],
+                         '${{ inputs.release_version }}')
         self.assertEqual(workflow['jobs']['publish']['env']['VERSION'], '${{ inputs.release_version }}')
         candidate_steps = workflow['jobs']['build-candidate']['steps']
         validation_index = next(i for i, step in enumerate(candidate_steps)
