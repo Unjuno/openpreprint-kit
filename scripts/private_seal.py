@@ -40,26 +40,35 @@ def _windows_acl_snapshot(path: Path) -> dict:
         raise ValueError('Windows ACL inspection runtime is unavailable')
     command = r'''
 $ErrorActionPreference = 'Stop'
-Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
-$path = $env:OPK_ACL_TARGET
-$acl = Get-Acl -LiteralPath $path
-$sidType = [System.Security.Principal.SecurityIdentifier]
-$rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
+try {
+    Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
+    $path = $env:OPK_ACL_TARGET
+    $acl = Get-Acl -LiteralPath $path
+    $sidType = [System.Security.Principal.SecurityIdentifier]
+    $rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
+        [pscustomobject]@{
+            sid = $_.IdentityReference.Value
+            type = $_.AccessControlType.ToString()
+            rights = [int64]$_.FileSystemRights
+            inherited = [bool]$_.IsInherited
+            inheritance = [int]$_.InheritanceFlags
+            propagation = [int]$_.PropagationFlags
+        }
+    })
     [pscustomobject]@{
-        sid = $_.IdentityReference.Value
-        type = $_.AccessControlType.ToString()
-        rights = [int64]$_.FileSystemRights
-        inherited = [bool]$_.IsInherited
-        inheritance = [int]$_.InheritanceFlags
-        propagation = [int]$_.PropagationFlags
+        ownerSid = $acl.GetOwner($sidType).Value
+        currentUserSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        protected = [bool]$acl.AreAccessRulesProtected
+        rules = $rules
+    } | ConvertTo-Json -Compress -Depth 5
+} catch {
+    [pscustomobject]@{
+        opkError = [string]$_.FullyQualifiedErrorId
+        opkCommand = [string]$_.InvocationInfo.MyCommand.Name
+        opkCategory = [string]$_.CategoryInfo.Category
     }
-})
-[pscustomobject]@{
-    ownerSid = $acl.GetOwner($sidType).Value
-    currentUserSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    protected = [bool]$acl.AreAccessRulesProtected
-    rules = $rules
-} | ConvertTo-Json -Compress -Depth 5
+    exit 1
+}
 '''
     system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
     module_paths = [system_root / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules']
@@ -75,7 +84,21 @@ $rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
             capture_output=True, text=True, encoding='utf-8', errors='strict',
             check=False, timeout=15, env=env,
         )
-        if result.returncode != 0 or not result.stdout.strip():
+        if result.returncode != 0:
+            try:
+                diagnostic = json.loads(result.stdout)
+            except json.JSONDecodeError:
+                diagnostic = None
+            if isinstance(diagnostic, dict) and diagnostic.get('opkError'):
+                error = str(diagnostic['opkError'])[:160]
+                command_name = str(diagnostic.get('opkCommand', ''))[:64]
+                category = str(diagnostic.get('opkCategory', ''))[:64]
+                raise ValueError(
+                    f'cannot inspect Windows security descriptor '
+                    f'({category}/{command_name}/{error})'
+                )
+            raise ValueError('cannot inspect Windows security descriptor')
+        if not result.stdout.strip():
             raise ValueError('cannot inspect Windows security descriptor')
         snapshot = json.loads(result.stdout)
         if not isinstance(snapshot, dict):
