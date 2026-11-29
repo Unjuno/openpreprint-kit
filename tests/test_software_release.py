@@ -199,7 +199,14 @@ class SoftwareReleaseTests(unittest.TestCase):
         readback = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                         'Verify public metadata and anonymously download every asset')['run']
         self.assertEqual(publish_verify_step['shell'], 'bash')
-        self.assertIn('--draft --target "$GITHUB_SHA"', publish)
+        self.assertIn('git/refs', publish)
+        self.assertIn("ref=refs/tags/v1.0.0", publish)
+        self.assertIn('--verify-tag', publish)
+        self.assertNotIn('--target', publish)
+        self.assertLess(publish.index('git/refs'), publish.index('gh release create'))
+        self.assertIn('--verify-tag', publish[publish.index('python scripts/software_release.py verify'):])
+        self.assertLess(make_public.index('--verify-tag'),
+                        make_public.index('gh release edit v1.0.0 --draft=false'))
         self.assertLess(make_public.index('gh release edit v1.0.0 --draft=false'),
                         make_public.index('gh release verify v1.0.0'))
         self.assertIn('for delay in 0 2 5 10 20', make_public)
