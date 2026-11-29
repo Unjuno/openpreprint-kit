@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-29",
+  "purpose": "Regression evidence for the post-release private-key cleanup fix; not evidence for immutable v1.0.0 source",
+  "published_release": {
+    "tag": "v1.0.0",
+    "release_id": "462307265",
+    "source_sha": "ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25",
+    "immutable": true
+  },
+  "candidate_changes": [
+    "scripts/private_seal.py",
+    "tests/test_private_seal.py",
+    ".github/workflows/software-release.yml",
+    "tests/test_software_release.py"
+  ],
+  "runs": [
+    {
+      "environment": "Windows 11 Home build 26300; CPython 3.12.10; OpenSSL 3.5.6",
+      "command": "python -m unittest discover -s tests -v",
+      "total": 466,
+      "passed": 446,
+      "skipped": 20,
+      "failed": 0,
+      "errors": 0,
+      "log": "windows-current-race-fix-suite.log",
+      "log_sha256": "b0972fe0a557185853f658dc9a20f20fa607437d82d4f7b716a928dd61b48b92",
+      "skip_groups": {
+        "posix_only": 10,
+        "windows_symlink_creation_not_available_to_token": 10
+      }
+    },
+    {
+      "environment": "WSL2 Ubuntu 24.04.4; CPython 3.10.19; OpenSSL 3.0.13; ext4",
+      "source_basis": "Exact published source ZIP plus overlay of the four listed candidate files",
+      "command": "python -m unittest discover -s tests -v",
+      "total": 466,
+      "passed": 450,
+      "skipped": 16,
+      "failed": 0,
+      "errors": 0,
+      "log": "linux-current-race-fix-suite.log",
+      "log_sha256": "2bf6211a72030ba5ae21e93e9abe2b86a6fd47dabc52ff18ba5ce05ef692adea",
+      "skip_groups": {
+        "optional_hypothesis_not_installed_on_python_3_10": 7,
+        "windows_dacl_tests": 6,
+        "windows_junction_or_win32_tests": 3
+      }
+    }
+  ],
+  "limitations": [
+    "Both systems are on one physical PC; WSL2 is not independent of Windows.",
+    "The new source has not yet passed full hosted PR CI or exact-main CI.",
+    "The fix is not in the immutable v1.0.0 source or tag.",
+    "The full repository security review remains incomplete."
+  ]
+}

@@ -194,11 +194,17 @@ class SoftwareReleaseTests(unittest.TestCase):
                        'Create draft and compare exact release assets')['run']
         make_public = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                            'Publish the verified draft as immutable v1.0.0')['run']
+        publish_verify_step = next(step for step in jobs['publish']['steps'] if step.get('name') ==
+                                   'Publish the verified draft as immutable v1.0.0')
         readback = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                         'Verify public metadata and anonymously download every asset')['run']
+        self.assertEqual(publish_verify_step['shell'], 'bash')
         self.assertIn('--draft --target "$GITHUB_SHA"', publish)
         self.assertLess(make_public.index('gh release edit v1.0.0 --draft=false'),
                         make_public.index('gh release verify v1.0.0'))
+        self.assertIn('for delay in 0 2 5 10 20', make_public)
+        self.assertIn('Release attestation is not available yet', make_public)
+        self.assertIn('preserve it and inspect verification manually', make_public)
         self.assertIn('software_release.py verify-public', readback)
 
     def test_timestamp_and_sums_bind_the_bundle_and_detect_asset_changes(self):

@@ -167,6 +167,38 @@ class PrivateSealTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.key.read_bytes(), b'existing')
 
+    def test_failed_exclusive_key_create_preserves_competing_key(self):
+        if os.name != 'posix':
+            self.skipTest('POSIX exclusive-create collision regression requires POSIX')
+
+        def competing_create(path, *_args, **_kwargs):
+            # Simulate another invocation winning after seal()'s preliminary
+            # exists() check but before this invocation's O_EXCL open.
+            Path(path).write_bytes(b'key created by competing invocation')
+            raise FileExistsError('simulated O_EXCL collision')
+
+        with patch.object(private_seal_module, 'ROOT', self.root), \
+                patch.object(private_seal_module.os, 'open', side_effect=competing_create):
+            with self.assertRaisesRegex(FileExistsError, 'simulated O_EXCL collision'):
+                private_seal_module.seal(self.original, self.key)
+        self.assertEqual(self.key.read_bytes(), b'key created by competing invocation')
+        self.assertEqual(list((self.root / 'evidence' / 'commitments').glob('*.json')), [])
+
+    def test_windows_create_collision_preserves_competing_key(self):
+        if not self.win_acl:
+            self.skipTest('Windows CREATE_NEW collision regression requires Windows')
+
+        def competing_create(path, _key, _sid):
+            Path(path).write_bytes(b'key created by competing invocation')
+            raise FileExistsError('simulated CREATE_NEW collision')
+
+        with patch.object(private_seal_module, 'ROOT', self.root), \
+                patch.object(private_seal_module, '_write_windows_private_key', side_effect=competing_create):
+            with self.assertRaisesRegex(FileExistsError, 'simulated CREATE_NEW collision'):
+                private_seal_module.seal(self.original, self.key)
+        self.assertEqual(self.key.read_bytes(), b'key created by competing invocation')
+        self.assertEqual(list((self.root / 'evidence' / 'commitments').glob('*.json')), [])
+
     def test_verify_rejects_key_with_broad_read_permissions(self):
         if os.name != 'posix':
             self.skipTest('POSIX key mode check requires POSIX')
