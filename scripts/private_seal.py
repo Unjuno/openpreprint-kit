@@ -164,6 +164,19 @@ def _require_windows_private_acl(path: Path, *, allow_trusted_inheritance: bool 
     return snapshot
 
 
+def _require_private_key_directory(path: Path) -> dict | None:
+    """Reject a key directory that lets another local principal replace its entries."""
+    if path.is_symlink() or not path.is_dir():
+        raise ValueError('private key directory is unsafe')
+    if os.name == 'nt':
+        return _require_windows_private_acl(path, allow_trusted_inheritance=True)
+    info = path.stat()
+    if (not hasattr(os, 'geteuid') or info.st_uid != os.geteuid()
+            or stat.S_IMODE(info.st_mode) & 0o022):
+        raise ValueError('private key directory ownership or write permissions are unsafe')
+    return None
+
+
 def _write_windows_private_key(path: Path, key: bytes, user_sid: str) -> None:
     """Create a key file atomically with a protected SID-based DACL from byte zero."""
     from ctypes import wintypes
@@ -273,14 +286,13 @@ def receipt_data(receipt: Path) -> dict:
 def seal(source: Path, key_path: Path) -> Path:
     ensure_outside_root(source)
     ensure_outside_root(key_path)
-    if key_path.parent.is_symlink() or not key_path.parent.is_dir():
-        raise ValueError('secret directory must already exist and must not be a symlink')
     windows_user_sid = None
     if os.name == 'nt':
         # Display names from icacls are localized. Require an exact protected
         # DACL by SID and reject inherited or unrecognized access rules.
-        windows_user_sid = _require_windows_private_acl(
-            key_path.parent, allow_trusted_inheritance=True)['currentUserSid']
+        windows_user_sid = _require_private_key_directory(key_path.parent)['currentUserSid']
+    else:
+        _require_private_key_directory(key_path.parent)
     key = secrets.token_bytes(32)
     commitment = commit_file(source, key)
     rid = secrets.token_hex(16)
@@ -319,8 +331,10 @@ def verify(source: Path, key_path: Path, receipt_path: Path) -> bool:
     if key_path.is_symlink() or not key_path.is_file():
         raise ValueError('private key missing or unsafe')
     if os.name == 'nt':
+        _require_private_key_directory(key_path.parent)
         _require_windows_private_acl(key_path)
     else:
+        _require_private_key_directory(key_path.parent)
         key_stat = key_path.stat()
         if (not hasattr(os, 'geteuid') or key_stat.st_uid != os.geteuid()
                 or stat.S_IMODE(key_stat.st_mode) & 0o077):

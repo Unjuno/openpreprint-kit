@@ -87,6 +87,12 @@ class Iteration4FixTests(unittest.TestCase):
         import private_seal as ps
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
+            if os.name == "nt":
+                user_sid = ps._windows_acl_snapshot(base)["currentUserSid"]
+                sddl = (f"O:{user_sid}G:{user_sid}D:P"
+                        f"(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)"
+                        "(A;;FA;;;S-1-5-32-544)")
+                ps._windows_replace_acl(base, sddl)
             source = base / "rec"
             source.write_bytes(b"synthetic")
             key = b"K" * 32

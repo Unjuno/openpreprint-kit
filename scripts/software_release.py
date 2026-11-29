@@ -19,6 +19,7 @@ import sys
 import stat
 import urllib.error
 import urllib.request
+import unicodedata
 import zipfile
 from urllib.parse import urlsplit
 
@@ -81,10 +82,18 @@ def _validate_source_archive(path: Path, version: str) -> None:
             expanded = 0
             for entry in entries:
                 name = entry.filename
+                parts = name.rstrip('/').split('/')
+                windows_unsafe = any(
+                    (part.endswith((' ', '.'))
+                     or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
+                     or unicodedata.normalize('NFKC', part.split('.', 1)[0].rstrip(' .')).upper()
+                     in {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)),
+                         *(f'LPT{i}' for i in range(1, 10))})
+                    for part in parts)
                 if (not isinstance(name, str) or not name.startswith(prefix)
                         or name.startswith('/') or '\\' in name or '\x00' in name
-                        or any(part in ('', '.', '..') for part in name.rstrip('/').split('/'))
-                        or ':' in name.split('/', 1)[0] or name in seen):
+                        or any(part in ('', '.', '..') for part in parts)
+                        or windows_unsafe or name in seen):
                     raise ValueError('source archive contains an unsafe or duplicate path')
                 seen.add(name)
                 if entry.file_size < 0 or entry.file_size > MAX_ARCHIVE_EXPANDED - expanded:

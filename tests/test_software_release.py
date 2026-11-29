@@ -79,6 +79,16 @@ class SoftwareReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsafe or duplicate path'):
             software_release._validate_source_archive(unsafe, 'v1.0.0')
 
+        for member in ('openpreprint-kit-v1.0.0/.. /outside.txt',
+                       'openpreprint-kit-v1.0.0/dir./outside.txt',
+                       'openpreprint-kit-v1.0.0/dir/file:stream',
+                       'openpreprint-kit-v1.0.0/CON.txt'):
+            with self.subTest(member=member):
+                with zipfile.ZipFile(unsafe, 'w') as archive:
+                    archive.writestr(member, 'bad')
+                with self.assertRaisesRegex(ValueError, 'unsafe or duplicate path'):
+                    software_release._validate_source_archive(unsafe, 'v1.0.0')
+
         with zipfile.ZipFile(unsafe, 'w') as archive:
             info = zipfile.ZipInfo('openpreprint-kit-v1.0.0/secret')
             info.create_system = 3
