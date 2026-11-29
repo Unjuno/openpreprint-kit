@@ -17,6 +17,8 @@ import re
 import subprocess
 import sys
 import stat
+import urllib.error
+import urllib.request
 import zipfile
 from urllib.parse import urlsplit
 
@@ -284,16 +286,24 @@ def verify(directory: Path, policy_path: Path, version: str | None = None,
             'timestamp': timestamp_report}
 
 
+class _NoApiRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+        raise ValueError('GitHub API redirect refused; publication state requires inspection')
+
+
 def _api_json(repository: str, path: str, token: str) -> dict:
     import urllib.error
     import urllib.request
     request = urllib.request.Request('https://api.github.com/repos/' + repository + path,
         headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
                  'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'OpenPreprint-Kit-software-release-verify'})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoApiRedirect())
     try:
-        response = urllib.request.urlopen(request, timeout=30)
+        response = opener.open(request, timeout=30)
     except urllib.error.HTTPError as exc:
         response = exc
+    except (urllib.error.URLError, TimeoutError):
+        raise ValueError('GitHub release readback unavailable; publication state requires inspection') from None
     with response:
         if response.status != 200:
             raise ValueError('GitHub release readback failed; publication state requires inspection')

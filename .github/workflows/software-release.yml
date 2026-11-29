@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$GH_TOKEN" || { echo 'OPK_ADMIN_READ_TOKEN is not configured.' >&2; exit 1; }
+          test -n "$GH_TOKEN" || { echo 'GitHub Actions token is unavailable for check-run readback.' >&2; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/required-checks.json"
           python - <<'PY'
           import json, os
@@ -72,7 +72,8 @@ jobs:
           failures=[]
           for name in required:
               matching=[c for c in checks if c.get('name')==name]
-              if not matching or any(c.get('status')!='completed' or c.get('conclusion')!='success' for c in matching):
+              latest=max(matching,key=lambda c:(c.get('started_at') or '',c.get('id') or 0),default=None)
+              if latest is None or latest.get('status')!='completed' or latest.get('conclusion')!='success':
                   failures.append(name)
           if failures:
               raise SystemExit('Required check missing or unsuccessful on exact release SHA: '+', '.join(failures))

@@ -114,6 +114,17 @@ class SoftwareReleaseTests(unittest.TestCase):
         self.assertEqual(software_release._public_asset_url('https://github.com/owner/repo/releases/download/v1/a.zip'),
                          'https://github.com/owner/repo/releases/download/v1/a.zip')
 
+    def test_authenticated_github_api_client_disables_proxies_and_redirects(self):
+        with patch('software_release.urllib.request.build_opener') as build_opener:
+            build_opener.return_value.open.side_effect = ValueError('redirect refused')
+            with self.assertRaisesRegex(ValueError, 'redirect refused'):
+                software_release._api_json('owner/repo', '/releases/tags/v1.0.0', 'test-token')
+
+        handlers = build_opener.call_args.args
+        self.assertIsInstance(handlers[0], software_release.urllib.request.ProxyHandler)
+        self.assertEqual(handlers[0].proxies, {})
+        self.assertIsInstance(handlers[1], software_release._NoApiRedirect)
+
     def test_software_release_workflow_is_gated_and_least_privilege(self):
         workflow_path = ROOT / '.github' / 'workflows' / 'software-release.yml'
         workflow = yaml.load(workflow_path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
@@ -133,6 +144,8 @@ class SoftwareReleaseTests(unittest.TestCase):
         self.assertEqual(check_step['env']['GH_TOKEN'], '${{ github.token }}')
         self.assertEqual(preflight_step['env']['GH_TOKEN'], '${{ secrets.OPK_ADMIN_READ_TOKEN }}')
         check_script = check_step['run']
+        self.assertIn('latest=max(matching', check_script)
+        self.assertIn('GitHub Actions token is unavailable', check_script)
         for context in ('windows-regression (3.10)','windows-regression (3.12)',
                         'macos-regression (3.10)','macos-regression (3.12)'):
             self.assertIn(context, check_script)
