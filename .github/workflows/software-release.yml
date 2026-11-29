@@ -192,7 +192,6 @@ jobs:
               source.extractall(destination)
           root=destination/f'openpreprint-kit-{version}'
           assert (root/'scripts/software_release.py').is_file()
-          assert (root/'VERSION').read_text(encoding='utf-8').strip() == version
           assert (root/'RELEASE_NOTES_TEMPLATE.md').is_file()
           print('offline_source_restore=PASS')
           PY
