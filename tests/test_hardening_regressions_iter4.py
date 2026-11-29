@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -86,6 +87,12 @@ class Iteration4FixTests(unittest.TestCase):
         import private_seal as ps
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
+            if os.name == "nt":
+                user_sid = ps._windows_acl_snapshot(base)["currentUserSid"]
+                sddl = (f"O:{user_sid}G:{user_sid}D:P"
+                        f"(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)"
+                        "(A;;FA;;;S-1-5-32-544)")
+                ps._windows_replace_acl(base, sddl)
             source = base / "rec"
             source.write_bytes(b"synthetic")
             key = b"K" * 32
@@ -98,6 +105,20 @@ class Iteration4FixTests(unittest.TestCase):
             huge = base / "huge.key"
             with huge.open("wb") as handle:
                 handle.truncate(ps.MAX_BYTES + 1)
+            if os.name == "nt":
+                # Verification now checks the actual key DACL before inspecting
+                # its length. Give this oversized-file fixture the same narrow
+                # protected DACL as a normally created key so the assertion
+                # reaches the bounded-size guard on Windows too.
+                user_sid = ps._windows_acl_snapshot(base)["currentUserSid"]
+                sddl = (f"O:{user_sid}G:{user_sid}D:P"
+                        f"(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)"
+                        "(A;;FA;;;S-1-5-32-544)")
+                ps._windows_replace_acl(huge, sddl)
+            else:
+                # Exercise the bounded-size guard after the POSIX key-mode
+                # guard; the fixture must model a private key file.
+                huge.chmod(0o600)
             seen = {}
             real = ps.commit_file
             ps.commit_file = lambda p, k: (seen.setdefault("n", len(k)), commitment)[1]

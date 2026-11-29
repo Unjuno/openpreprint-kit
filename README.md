@@ -23,12 +23,12 @@ not by itself prove independent custody or full-site disaster recovery. Such
 claims require an operator-controlled offline export, independently held hashes
 and an actual restore test. The v1.0 acceptance gates remain strict.
 
-**v1.0 release decision:** [objective acceptance gates](docs/V1_ACCEPTANCE.md) · [current readiness](docs/RELEASE_READINESS.md) · [2026-11-21 relaxation](docs/ACCEPTANCE_RELAXATION_2026-11-21.md). First **paper** Release v1 is public. Toolkit **software** v1.0.0 has all gates assessed PASS by the owner under the relaxed criteria, with `独立性=UNPROVEN` (no independent human review was performed). Publication proceeds on the owner's final approval.
+**Toolkit software release decision:** [technical release policy](docs/TECHNICAL_RELEASE_POLICY_2026-11-29.md) · [current readiness](docs/RELEASE_READINESS.md). Technical release eligibility is evaluated against T1–T7. The operational and scholarly assurance gates G0–G7 remain recorded in [V1_ACCEPTANCE.md](docs/V1_ACCEPTANCE.md); they are not silently changed or marked PASS by a software release. The first-paper v1/v2 releases are separate from a toolkit software release.
 
 **GitHubを論文公開の本体にする、再利用可能なプレプリント公開キット。**
 
-現行ソフトウェアは受入試験中の開発版です。**一般利用向けv1.0の運用受入は未完了**です。
-[完成判定表](docs/RELEASE_READINESS.md)と[ロードマップ](docs/ROADMAP.md)に未達条件を示します。
+現行ソフトウェアの技術リリース可否と、運用・学術保証の状態は分けて記録します。
+[技術Release判定](docs/TECHNICAL_ACCEPTANCE_FINAL.md)、[G0〜G7の現状](docs/RELEASE_READINESS.md)、[ロードマップ](docs/ROADMAP.md)を参照してください。
 論文の版番号（v1、v2）とキットのソフトウェア版番号は別です。
 
 ## One-command offline verification (two explicit evidence scopes)

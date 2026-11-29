@@ -1,0 +1,271 @@
+name: OpenPreprint Kit software release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the immutable v1.0.0 after all checks pass (leave false for candidate-only verification).'
+        type: boolean
+        required: true
+        default: false
+      acknowledge_immutable_enabled:
+        description: 'Confirm immutable Releases are enabled in repository settings.'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: opk-software-release-v1.0.0
+  cancel-in-progress: false
+
+jobs:
+  build-candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Require the protected default branch and enabled immutable Releases
+        env:
+          ACK: ${{ inputs.acknowledge_immutable_enabled }}
+          REF_NAME: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          IS_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          test "$REF_NAME" = "refs/heads/$DEFAULT_BRANCH"
+          test "$IS_PRIVATE" = "false"
+          test "$ACK" = "true" || { echo 'Confirm immutable Release configuration first.' >&2; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install hash-locked dependencies
+        run: |
+          python -m pip install --require-hashes -r requirements-build.lock
+          python -m pip install --require-hashes --no-build-isolation -r requirements.lock
+          python -m pip install --require-hashes -r requirements-hypothesis.lock
+      - name: Require all mandatory CI checks on this exact main SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo 'GitHub Actions token is unavailable for check-run readback.' >&2; exit 1; }
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/required-checks-pages.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'required-checks-pages.json'
+          pages=json.loads(path.read_text('utf-8'))
+          if not pages or any(not isinstance(page,dict) or not isinstance(page.get('check_runs'),list)
+                              or not isinstance(page.get('total_count'),int) for page in pages):
+              raise SystemExit('GitHub check-run pagination response is malformed or empty')
+          totals={page['total_count'] for page in pages}
+          if len(totals)!=1 or sum(len(page['check_runs']) for page in pages)!=next(iter(totals)):
+              raise SystemExit('GitHub check-run pagination is incomplete or inconsistent')
+          checks=[check for page in pages for check in page['check_runs']]
+          required=('validate (3.10)','validate (3.12)','audit','lean',
+                    'windows-regression (3.10)','windows-regression (3.12)',
+                    'macos-regression (3.10)','macos-regression (3.12)','CodeQL Python')
+          failures=[]
+          for name in required:
+              matching=[c for c in checks if c.get('name')==name]
+              latest=max(matching,key=lambda c:(c.get('started_at') or '',c.get('id') or 0),default=None)
+              if latest is None or latest.get('status')!='completed' or latest.get('conclusion')!='success':
+                  failures.append(name)
+          if failures:
+              raise SystemExit('Required check missing or unsuccessful on exact release SHA: '+', '.join(failures))
+          print(json.dumps({'status':'PASS','source_commit':os.environ['GITHUB_SHA'],
+                            'required_checks':list(required)},sort_keys=True))
+          PY
+      - name: Confirm publication preconditions without changing repository settings
+        env:
+          GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
+        run: python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA"
+      - name: Run complete test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/software-release-tests.log"
+      - name: Fetch pinned TSA certificate and verify the signed current CRL
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trust"
+          curl --proto '=https' --tlsv1.2 --fail --max-time 45 https://freetsa.org/files/cacert.pem -o "$RUNNER_TEMP/trust/ca.pem"
+          echo '2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438' "$RUNNER_TEMP/trust/ca.pem" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 --fail --max-time 45 https://www.freetsa.org/crl/root_ca.crl -o "$RUNNER_TEMP/trust/crl.pem"
+          openssl crl -in "$RUNNER_TEMP/trust/crl.pem" -noout -verify -CAfile "$RUNNER_TEMP/trust/ca.pem"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'trust'/'policy.json'
+          path.write_text(json.dumps({
+            'schema_version':1,'tsa_url':'https://freetsa.org/tsr','ca_file':'ca.pem',
+            'ca_sha256':'2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438',
+            'crl_file':'crl.pem','policy_oid':'1.2.3.4.1','timeout_seconds':45
+          },sort_keys=True,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Build exact-SHA software source ZIP and manifest
+        env:
+          VERSION: v1.0.0
+        run: >-
+          python scripts/software_release.py build
+          --source-root . --version "$VERSION" --source-commit "$GITHUB_SHA"
+          --notes-path RELEASE_NOTES_v1.0.0.md --out "$RUNNER_TEMP/software-bundle"
+      - name: Obtain RFC 3161 timestamp, checksums, and verify candidate
+        run: |
+          set -euo pipefail
+          python scripts/software_release.py stamp --directory "$RUNNER_TEMP/software-bundle" --policy "$RUNNER_TEMP/trust/policy.json"
+          python scripts/software_release.py finalize --directory "$RUNNER_TEMP/software-bundle" --policy "$RUNNER_TEMP/trust/policy.json" --version v1.0.0 --source-commit "$GITHUB_SHA"
+          python scripts/software_release.py verify --directory "$RUNNER_TEMP/software-bundle" --policy "$RUNNER_TEMP/trust/policy.json" --version v1.0.0 --source-commit "$GITHUB_SHA" | tee "$RUNNER_TEMP/software-candidate-verification.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: software-release-candidate-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/software-bundle/
+            ${{ runner.temp }}/trust/
+            ${{ runner.temp }}/software-release-tests.log
+            ${{ runner.temp }}/software-candidate-verification.json
+          if-no-files-found: error
+          retention-days: 14
+
+  fresh-offline-verify:
+    needs: build-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the hash-locked verifier
+        run: |
+          python -m pip install --require-hashes -r requirements-build.lock
+          python -m pip install --require-hashes --no-build-isolation -r requirements.lock
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: software-release-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/received/
+      - name: Restore and verify with network proxies disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          BUNDLE="$RUNNER_TEMP/received/software-bundle"
+          POLICY="$RUNNER_TEMP/received/trust/policy.json"
+          python scripts/software_release.py verify --directory "$BUNDLE" --policy "$POLICY" --version v1.0.0 --source-commit "$GITHUB_SHA" | tee "$RUNNER_TEMP/offline-verification.json"
+          mkdir "$RUNNER_TEMP/restored-source"
+          python - "$BUNDLE/openpreprint-kit-v1.0.0-source.zip" "$RUNNER_TEMP/restored-source" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          archive=Path(sys.argv[1]); destination=Path(sys.argv[2])
+          with zipfile.ZipFile(archive) as source:
+              source.extractall(destination)
+          root=destination/'openpreprint-kit-v1.0.0'
+          assert (root/'scripts/software_release.py').is_file()
+          assert (root/'RELEASE_NOTES_v1.0.0.md').is_file()
+          print('offline_source_restore=PASS')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: software-release-offline-verification-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/offline-verification.json
+            ${{ runner.temp }}/restored-source/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: inputs.publish == true
+    needs: fresh-offline-verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the hash-locked verifier
+        run: |
+          python -m pip install --require-hashes -r requirements-build.lock
+          python -m pip install --require-hashes --no-build-isolation -r requirements.lock
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: software-release-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/received/
+      - name: Recheck candidate and immutable-release preconditions
+        env:
+          GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/software_release.py verify --directory "$RUNNER_TEMP/received/software-bundle" --policy "$RUNNER_TEMP/received/trust/policy.json" --version v1.0.0 --source-commit "$GITHUB_SHA"
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA"
+      - name: Create draft and compare exact release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUNDLE="$RUNNER_TEMP/received/software-bundle"
+          gh release create v1.0.0 \
+            "$BUNDLE/openpreprint-kit-v1.0.0-source.zip" \
+            "$BUNDLE/RELEASE_NOTES_v1.0.0.md" \
+            "$BUNDLE/software-manifest.json" \
+            "$BUNDLE/timestamp.tsq" "$BUNDLE/timestamp.tsr" \
+            "$BUNDLE/SHA256SUMS" \
+            --draft --target "$GITHUB_SHA" \
+            --title 'OpenPreprint Kit v1.0.0 (technical software release)' \
+            --notes-file "$BUNDLE/RELEASE_NOTES_v1.0.0.md"
+          mkdir "$RUNNER_TEMP/draft-readback"
+          gh release download v1.0.0 --dir "$RUNNER_TEMP/draft-readback"
+          diff -qr "$BUNDLE" "$RUNNER_TEMP/draft-readback"
+          python scripts/software_release.py verify --directory "$RUNNER_TEMP/draft-readback" --policy "$RUNNER_TEMP/received/trust/policy.json" --version v1.0.0 --source-commit "$GITHUB_SHA"
+      - name: Publish the verified draft as immutable v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release edit v1.0.0 --draft=false
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq .immutable)" = true
+          gh release verify v1.0.0 --repo "$GITHUB_REPOSITORY"
+      - name: Verify public metadata and anonymously download every asset
+        env:
+          GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/software_release.py verify-public \
+            --directory "$RUNNER_TEMP/received/software-bundle" \
+            --policy "$RUNNER_TEMP/received/trust/policy.json" \
+            --repository "$GITHUB_REPOSITORY" --version v1.0.0 \
+            --source-commit "$GITHUB_SHA" | tee "$RUNNER_TEMP/software-release-readback.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: software-release-final-readback-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/software-release-readback.json
+            ${{ runner.temp }}/received/software-bundle/SHA256SUMS
+            ${{ runner.temp }}/received/software-bundle/software-manifest.json
+            ${{ runner.temp }}/received/software-candidate-verification.json
+            ${{ runner.temp }}/received/software-release-tests.log
+          if-no-files-found: error
+          retention-days: 90

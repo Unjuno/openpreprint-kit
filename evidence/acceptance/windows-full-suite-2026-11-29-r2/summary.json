@@ -1,0 +1,31 @@
+{
+  "candidate_source_commit": "5b0e4a87836a9a249e1b6cb4be909785aed5d3a2",
+  "environment": {
+    "os": "Microsoft Windows 11 Home",
+    "os_build": "26300",
+    "python": "3.12.10",
+    "openssl_cli": "3.5.6",
+    "dependency_environment": "isolated venv with hash-locked requirements"
+  },
+  "command": "python -m unittest discover -s tests -v",
+  "exit_code": 0,
+  "elapsed_seconds": 753.613,
+  "total": 464,
+  "passed": 445,
+  "skipped": 19,
+  "failed": 0,
+  "errors": 0,
+  "raw_log": "windows-full-suite.log",
+  "raw_log_sha256": "ef63e38fcd11716de6e3d5d5a7914f019f6edc8d97eb91338902602bb80c6c54",
+  "skip_groups": {
+    "windows_symlink_privilege_unavailable": 10,
+    "posix_shell_launcher": 6,
+    "posix_key_or_directory_permissions": 3
+  },
+  "limitations": [
+    "Windows result covers one local Windows/Python pair only.",
+    "Windows symlink privilege skips require a suitably privileged hosted Windows runner.",
+    "POSIX launcher and filesystem-permission skips require Linux/macOS CI.",
+    "No skip is counted as a pass."
+  ]
+}

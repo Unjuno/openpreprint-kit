@@ -2,12 +2,14 @@
 from __future__ import annotations
 import json
 import os
+import copy
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -89,19 +91,23 @@ class PrivateSealTests(unittest.TestCase):
     def test_localized_group_display_names_cannot_bypass_wide_read_sid(self):
         if not self.win_acl:
             self.skipTest('Windows localized trustee-name scenario requires Windows')
-        # Display labels deliberately vary; the actual DACL trustee stays the
-        # stable Builtin Users SID, which is what the implementation inspects.
+        # Simulate the localized labels that a name-based ACL parser would see.
+        # The SID remains stable, so each broad-read ACL must be rejected before
+        # key creation, regardless of the Windows display language.
         labels = ('BUILTIN\\Users [en-US]', 'BUILTIN\\Benutzer [de-DE]',
                   'BUILTIN\\利用者 [ja-JP]', 'BUILTIN\\Utilisateurs [fr-FR]')
+        safe = private_seal_module._windows_acl_snapshot(self.acl_root)
         for label in labels:
             with self.subTest(display_name=label):
-                self._set_test_acl(self.acl_root, extra_sids=(('S-1-5-32-545', 'RX'),))
-                with self.assertRaisesRegex(ValueError, 'Windows ACL is unsafe or unknown'):
-                    private_seal_module._require_windows_private_acl(
-                        self.acl_root, allow_trusted_inheritance=True)
-                result = self.seal()
-                self.assertNotEqual(result.returncode, 0, result.stdout)
-                self.assertIn('ValueError', result.stderr)
+                snapshot = copy.deepcopy(safe)
+                snapshot['rules'].append({
+                    'sid':'S-1-5-32-545','displayName':label,'type':'Allow',
+                    'rights':1179817,'inherited':False,'inheritance':0,'propagation':0,
+                })
+                with patch.object(private_seal_module, 'ROOT', self.root), \
+                        patch.object(private_seal_module, '_windows_acl_snapshot', return_value=snapshot):
+                    with self.assertRaisesRegex(ValueError, 'Windows ACL is unsafe or unknown'):
+                        private_seal_module.seal(self.original, self.key)
                 self.assertFalse(self.key.exists(), 'secret key must not be created under a broad read ACE')
                 self.assertFalse((self.root / 'evidence' / 'commitments').exists())
 
@@ -160,6 +166,70 @@ class PrivateSealTests(unittest.TestCase):
         result = self.seal()
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.key.read_bytes(), b'existing')
+
+    def test_verify_rejects_key_with_broad_read_permissions(self):
+        if os.name != 'posix':
+            self.skipTest('POSIX key mode check requires POSIX')
+        self.assertEqual(self.seal().returncode, 0)
+        receipt = next((self.root / 'evidence' / 'commitments').glob('*.json'))
+        self.key.chmod(0o644)
+        result = self.run_cli('verify', self.original, '--key', self.key, '--receipt', receipt)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('ValueError', result.stderr)
+
+    def test_windows_verify_rejects_key_with_broad_read_sid(self):
+        if not self.win_acl:
+            self.skipTest('Windows key DACL test requires Windows')
+        self.assertEqual(self.seal().returncode, 0)
+        receipt = next((self.root / 'evidence' / 'commitments').glob('*.json'))
+        self._set_test_acl(self.key, extra_sids=(('S-1-5-32-545', 'RX'),))
+        result = self.run_cli('verify', self.original, '--key', self.key, '--receipt', receipt)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('ValueError', result.stderr)
+
+    def test_windows_verify_rejects_key_directory_with_broad_read_sid(self):
+        if not self.win_acl:
+            self.skipTest('Windows key directory DACL test requires Windows')
+        self.assertEqual(self.seal().returncode, 0)
+        receipt = next((self.root / 'evidence' / 'commitments').glob('*.json'))
+        self._set_test_acl(self.key.parent, extra_sids=(('S-1-5-32-545', 'RX'),))
+        result = self.run_cli('verify', self.original, '--key', self.key, '--receipt', receipt)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('ValueError', result.stderr)
+
+    def test_posix_key_directory_with_broad_write_is_rejected_before_creation(self):
+        if os.name != 'posix':
+            self.skipTest('POSIX private-key directory permissions require POSIX')
+        original_mode = self.outside.stat().st_mode & 0o777
+        try:
+            self.outside.chmod(0o777)
+            with self.assertRaisesRegex(ValueError,
+                    'private key directory ownership or write permissions are unsafe'):
+                private_seal_module._require_private_key_directory(self.outside)
+            result = self.seal()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('FAIL: confidential record seal/verification rejected: ValueError', result.stderr)
+            self.assertFalse(self.key.exists())
+            self.assertFalse((self.root / 'evidence' / 'commitments').exists())
+        finally:
+            self.outside.chmod(original_mode)
+
+    def test_posix_verify_rejects_key_directory_after_permissions_widen(self):
+        if os.name != 'posix':
+            self.skipTest('POSIX private-key directory permissions require POSIX')
+        self.assertEqual(self.seal().returncode, 0)
+        receipt = next((self.root / 'evidence' / 'commitments').glob('*.json'))
+        original_mode = self.outside.stat().st_mode & 0o777
+        try:
+            self.outside.chmod(0o777)
+            with self.assertRaisesRegex(ValueError,
+                    'private key directory ownership or write permissions are unsafe'):
+                private_seal_module._require_private_key_directory(self.outside)
+            result = self.run_cli('verify', self.original, '--key', self.key, '--receipt', receipt)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('FAIL: confidential record seal/verification rejected: ValueError', result.stderr)
+        finally:
+            self.outside.chmod(original_mode)
 
 
 if __name__ == '__main__': unittest.main()

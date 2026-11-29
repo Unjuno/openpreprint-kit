@@ -9,6 +9,7 @@ an original and its per-record secret can establish a match to an anchored recei
 from __future__ import annotations
 
 import argparse
+import codecs
 import ctypes
 import hashlib
 import hmac
@@ -17,6 +18,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import stat
 import subprocess
 import sys
 
@@ -39,42 +41,98 @@ def _windows_acl_snapshot(path: Path) -> dict:
         raise ValueError('Windows ACL inspection runtime is unavailable')
     command = r'''
 $ErrorActionPreference = 'Stop'
-Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
-$path = $env:OPK_ACL_TARGET
-$acl = Get-Acl -LiteralPath $path
-$sidType = [System.Security.Principal.SecurityIdentifier]
-$rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
-    [pscustomobject]@{
-        sid = $_.IdentityReference.Value
-        type = $_.AccessControlType.ToString()
-        rights = [int64]$_.FileSystemRights
-        inherited = [bool]$_.IsInherited
-        inheritance = [int]$_.InheritanceFlags
-        propagation = [int]$_.PropagationFlags
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+try {
+    $securityModule = Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1'
+    if (-not (Test-Path -LiteralPath $securityModule -PathType Leaf)) {
+        throw 'Windows Security module manifest is unavailable'
     }
-})
-[pscustomobject]@{
-    ownerSid = $acl.GetOwner($sidType).Value
-    currentUserSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    protected = [bool]$acl.AreAccessRulesProtected
-    rules = $rules
-} | ConvertTo-Json -Compress -Depth 5
+    Import-Module -Name $securityModule -ErrorAction Stop
+    $path = $env:OPK_ACL_TARGET
+    $acl = Get-Acl -LiteralPath $path
+    $sidType = [System.Security.Principal.SecurityIdentifier]
+    $rules = @($acl.GetAccessRules($true, $true, $sidType) | ForEach-Object {
+        [pscustomobject]@{
+            sid = $_.IdentityReference.Value
+            type = $_.AccessControlType.ToString()
+            rights = [int64]$_.FileSystemRights
+            inherited = [bool]$_.IsInherited
+            inheritance = [int]$_.InheritanceFlags
+            propagation = [int]$_.PropagationFlags
+        }
+    })
+    [pscustomobject]@{
+        ownerSid = $acl.GetOwner($sidType).Value
+        currentUserSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        protected = [bool]$acl.AreAccessRulesProtected
+        rules = $rules
+    } | ConvertTo-Json -Compress -Depth 5
+} catch {
+    [pscustomobject]@{
+        opkError = [string]$_.FullyQualifiedErrorId
+        opkCommand = [string]$_.InvocationInfo.MyCommand.Name
+        opkCategory = [string]$_.CategoryInfo.Category
+    } | ConvertTo-Json -Compress -Depth 3
+}
 '''
-    module_path = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules'
-    env = dict(os.environ, OPK_ACL_TARGET=str(path.resolve()), PSModulePath=str(module_path))
+    system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
+    module_paths = [system_root / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules']
+    # Limit module auto-loading to Windows-managed built-in modules. The
+    # Security module itself is imported by its exact PSHOME manifest above.
+    module_path = os.pathsep.join(str(candidate) for candidate in module_paths if candidate.is_dir())
+    env = dict(os.environ, OPK_ACL_TARGET=str(path.resolve()), PSModulePath=module_path)
     try:
         result = subprocess.run(
             [str(powershell), '-NoProfile', '-NonInteractive', '-Command', command],
-            capture_output=True, text=True, encoding='utf-8', errors='strict',
-            check=False, timeout=15, env=env,
+            capture_output=True, check=False, timeout=15, env=env,
         )
-        if result.returncode != 0 or not result.stdout.strip():
+        raw_stdout = result.stdout
+        if raw_stdout.startswith(codecs.BOM_UTF16_LE):
+            response_text = raw_stdout[len(codecs.BOM_UTF16_LE):].decode('utf-16-le', errors='strict')
+        elif raw_stdout.startswith(codecs.BOM_UTF16_BE):
+            response_text = raw_stdout[len(codecs.BOM_UTF16_BE):].decode('utf-16-be', errors='strict')
+        elif b'\x00' in raw_stdout[:16]:
+            # Windows PowerShell may use UTF-16LE for redirected stdout on
+            # hosted Python 3.10 even when Console.OutputEncoding is UTF-8.
+            response_text = raw_stdout.decode('utf-16-le', errors='strict')
+        else:
+            response_text = raw_stdout.decode('utf-8-sig', errors='strict')
+        if result.returncode != 0:
+            try:
+                diagnostic = json.loads(response_text)
+            except json.JSONDecodeError:
+                diagnostic = None
+            if isinstance(diagnostic, dict) and diagnostic.get('opkError'):
+                error = str(diagnostic['opkError'])[:160]
+                command_name = str(diagnostic.get('opkCommand', ''))[:64]
+                category = str(diagnostic.get('opkCategory', ''))[:64]
+                raise ValueError(
+                    f'cannot inspect Windows security descriptor '
+                    f'({category}/{command_name}/{error})'
+                )
             raise ValueError('cannot inspect Windows security descriptor')
-        snapshot = json.loads(result.stdout)
+        if not response_text.strip():
+            raise ValueError('cannot inspect Windows security descriptor')
+        snapshot = json.loads(response_text)
         if not isinstance(snapshot, dict):
             raise ValueError('invalid Windows security descriptor response')
+        if snapshot.get('opkError'):
+            error = str(snapshot['opkError'])[:160]
+            command_name = str(snapshot.get('opkCommand', ''))[:64]
+            category = str(snapshot.get('opkCategory', ''))[:64]
+            raise ValueError(
+                f'cannot inspect Windows security descriptor '
+                f'({category}/{command_name}/{error})'
+            )
         return snapshot
-    except (OSError, subprocess.SubprocessError, UnicodeError, json.JSONDecodeError, TypeError):
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            'cannot inspect Windows security descriptor '
+            f'(invalid PowerShell JSON: {exc.msg} at offset {exc.pos})'
+        ) from None
+    except UnicodeError:
+        raise ValueError('cannot inspect Windows security descriptor (invalid PowerShell text encoding)') from None
+    except (OSError, subprocess.SubprocessError, TypeError):
         raise ValueError('cannot inspect Windows security descriptor') from None
 
 
@@ -161,6 +219,19 @@ def _require_windows_private_acl(path: Path, *, allow_trusted_inheritance: bool 
     if not _windows_acl_is_private(snapshot, allow_trusted_inheritance=allow_trusted_inheritance):
         raise ValueError('Windows ACL is unsafe or unknown; use a protected owner/SYSTEM/Administrators-only directory')
     return snapshot
+
+
+def _require_private_key_directory(path: Path) -> dict | None:
+    """Reject a key directory that lets another local principal replace its entries."""
+    if path.is_symlink() or not path.is_dir():
+        raise ValueError('private key directory is unsafe')
+    if os.name == 'nt':
+        return _require_windows_private_acl(path, allow_trusted_inheritance=True)
+    info = path.stat()
+    if (not hasattr(os, 'geteuid') or info.st_uid != os.geteuid()
+            or stat.S_IMODE(info.st_mode) & 0o022):
+        raise ValueError('private key directory ownership or write permissions are unsafe')
+    return None
 
 
 def _write_windows_private_key(path: Path, key: bytes, user_sid: str) -> None:
@@ -272,14 +343,13 @@ def receipt_data(receipt: Path) -> dict:
 def seal(source: Path, key_path: Path) -> Path:
     ensure_outside_root(source)
     ensure_outside_root(key_path)
-    if key_path.parent.is_symlink() or not key_path.parent.is_dir():
-        raise ValueError('secret directory must already exist and must not be a symlink')
     windows_user_sid = None
     if os.name == 'nt':
         # Display names from icacls are localized. Require an exact protected
         # DACL by SID and reject inherited or unrecognized access rules.
-        windows_user_sid = _require_windows_private_acl(
-            key_path.parent, allow_trusted_inheritance=True)['currentUserSid']
+        windows_user_sid = _require_private_key_directory(key_path.parent)['currentUserSid']
+    else:
+        _require_private_key_directory(key_path.parent)
     key = secrets.token_bytes(32)
     commitment = commit_file(source, key)
     rid = secrets.token_hex(16)
@@ -317,6 +387,15 @@ def verify(source: Path, key_path: Path, receipt_path: Path) -> bool:
     data = receipt_data(receipt_path)
     if key_path.is_symlink() or not key_path.is_file():
         raise ValueError('private key missing or unsafe')
+    if os.name == 'nt':
+        _require_private_key_directory(key_path.parent)
+        _require_windows_private_acl(key_path)
+    else:
+        _require_private_key_directory(key_path.parent)
+        key_stat = key_path.stat()
+        if (not hasattr(os, 'geteuid') or key_stat.st_uid != os.geteuid()
+                or stat.S_IMODE(key_stat.st_mode) & 0o077):
+            raise ValueError('private key ownership or permissions are unsafe')
     if key_path.stat().st_size != 32:
         raise ValueError('private key must be exactly 32 bytes')
     with key_path.open('rb') as handle:
