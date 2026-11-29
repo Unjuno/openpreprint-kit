@@ -14,7 +14,7 @@ The self-application and publication staging paths used `shutil.copytree` after 
 
 **Repair:** manuscript staging now enumerates regular files without following symlinks/junctions, applies file-count and aggregate-byte limits, and reopens every input via `research_package.safe_read_bytes` immediately before copying. The same helper is used in both first-paper paths and the generic manuscript publisher. Generic publication re-parses staged metadata and rejects a difference from the metadata previously approved. The first-paper path rechecks the approved author, license, version and supplementary license in staged bytes.
 
-**Regression evidence:** safe nested-file copy passed; a deterministic Windows junction swap between enumeration and safe-read was rejected, and the outside sentinel was absent from staging. Final-tree local Windows 11 build 26300 / CPython 3.12.10 / OpenSSL 3.5.6 targeted first-paper publisher tests: 17 run, 16 passed, 1 symlink-privilege skip, 0 failures/errors. Generic publisher preflight tests: 4/4 passed, including metadata replacement rejection. The earlier work-in-progress Windows full suite completed 480 run / 459 pass / 21 skip / 0 fail / 0 error; its log predates the final aggregate-copy-limit and metadata-snapshot changes, so the exact final tree has only targeted results locally. The JSON ledger lists every skip and pins all logs.
+**Regression evidence:** safe nested-file copy passed; a deterministic Windows junction swap between enumeration and safe-read was rejected, and the outside sentinel was absent from staging. Final local Windows 11 build 26300 / CPython 3.12.10 / OpenSSL 3.5.6 full suite: 482 run, 461 passed, 21 skipped, 0 failures/errors on tested source commit `2923c554e4d456da9828cf3de11fd859a2710de6`. Log SHA-256: `c7f51e6bbf289b36758b4e52aaaac71c9a1473a52f1d7ce4c2a8a182ae378884`. The exact skip names and reasons are in that raw log and the JSON evidence ledger. Focused PDF/publisher/hardening regressions: 28/28 passed.
 
 ### F-02 — publication Git blob creation reopened a staged path unsafely
 
@@ -30,11 +30,19 @@ The observation signing path could invoke OpenSSL without checking private key d
 
 **Targeted evidence:** 11/11 evidence verification tests passed; 76 related release/package/publisher/observation/hardening tests gave 71 PASS, 5 environment-specific SKIP, 0 FAIL, 0 ERROR before the final manuscript staging regressions. A later work-in-progress full run completed 480/480 execution outcomes (459 PASS, 21 SKIP, zero failures/errors); see the exact-scope caveat above and [local repair evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/LOCAL_REPAIR_README.md).
 
+### F-04 — PDF validation and publication staging reopened different bytes
+
+PDF preflight used a check-then-open path operation, while first-paper and generic publisher staging opened the PDF again after validation. A raced parent junction or replaced file could cause the parser, report hash and staged artifact to refer to different bytes.
+
+**Repair:** `inspect_pdf()` now reads a bounded snapshot through `research_package.safe_read_bytes`. First-paper self-application and publication parse and stage that same byte snapshot; the report hashes that snapshot. Generic publication revalidates its staged bytes and checks them against the owner-retained fingerprint before continuing. A regression confirms reparse-point read failure stops PDF validation.
+
+The complete local Windows suite passed on commit `2923c554e4d456da9828cf3de11fd859a2710de6`: 482 run, 461 passed, 21 skipped, zero failures/errors. This is one local Windows environment and not cross-OS or hosted evidence. See [local repair evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/LOCAL_REPAIR_README.md).
+
 ## Open findings / limits
 
 1. The managed Codex Security diff scan did not run: its service rejected the worktree because it could not resolve a non-bare Git `HEAD`. Per the security tool's operating instructions, this was not replaced with a shell-authored scan result. Manual review and repository CodeQL evidence are separate; no claim of completed automated independent security assessment is made.
 2. The fixed code has not yet run on GitHub Actions or on Linux/macOS. The successful 9/9 main checks and candidate run `46296817234` target the pre-fix `d709a38` SHA, not this branch.
-3. The local Windows full-suite run must be checked for completed totals and its log hash. Windows 11 is one physical environment and does not substitute for hosted Windows Server/macOS/Linux runs.
+3. The 482-test local Windows suite completed. Windows 11 is one physical environment and does not substitute for hosted Windows Server/macOS/Linux runs; 21 local tests were skipped for documented platform/privilege reasons.
 4. The source tag `v1.0.0` is occupied by an immutable older build. A new release needs a new version and explicit owner approval of that exact version. No tag or Release was created by this audit.
 5. Issue #5 currently records G0–G5 PARTIAL and G6–G7 BLOCKED, with independence UNPROVEN. Technical fixes do not complete G0–G7.
 
@@ -42,7 +50,7 @@ The observation signing path could invoke OpenSSL without checking private key d
 
 - **H — falsifiable requirement:** manuscript files copied into a publication stage must be regular, bounded files under the selected manuscript tree; a raced junction must never stage or transmit bytes from outside.
 - **T — tests:** Windows focused staging regressions and publisher integration; Windows full suite; after PR creation, GitHub Python 3.10/3.12 and Windows/Linux/macOS required matrices; exact-SHA candidate build and fresh offline restore.
-- **D — observed decision:** F-01/F-02/F-03 repairs pass their targeted Windows regressions. Full-source acceptance is not yet PASS because full-suite completion, hosted matrices, managed scan, and final exact-SHA candidate evidence remain outstanding.
+- **D — observed decision:** F-01/F-02/F-03/F-04 repairs and the full Windows suite pass locally. Full-source acceptance is not yet PASS because hosted matrices, managed scan, and final exact-main candidate evidence remain outstanding.
 - **C — failure modes:** junction replacement during enumeration/read, wide key ACL, replacement of validated metadata, missing OpenSSL on PATH, timestamp trust mismatch, and immutable tag collision.
 - **U — uncertainty:** a single local Windows host does not establish OS/runner independence. CodeQL success on the old main SHA and the incomplete managed scan do not establish zero unresolved HIGH defects on the repaired tree. RFC 3161 time is the TSA statement time; no accuracy or authorship claim follows from it.
 

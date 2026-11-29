@@ -22,10 +22,10 @@ No new Release was created, and no existing immutable Release was modified.
 
 ## Local repair and test evidence
 
-The local change set hardens Windows private observation signing ACL checks, uses safe bounded reads for manuscript staging and Git blob creation, rejects metadata changes between validation and staging, and binds PDF parsing/hashing/bundling to the same byte snapshot. Regression tests exercise Windows junction races and broad ACL rejection.
+The local change set hardens Windows private observation signing ACL checks, uses safe bounded reads for manuscript staging and Git blob creation, rejects metadata changes between validation and staging, and binds PDF parsing/hashing/bundling to the same byte snapshot. Regression tests exercise Windows junction races and broad ACL rejection. The tested source commit is `2923c554e4d456da9828cf3de11fd859a2710de6`, local-only and not a GitHub PR head.
 
-- Local Windows 11 build 26300 / CPython 3.12.10 / OpenSSL 3.5.6 full work-in-progress suite: 480 run, 459 passed, 21 skipped, 0 failed, 0 errors. Its raw log is `evidence/acceptance/technical-final-d709a38-2026-11-30/windows-full-suite-final-attempt.log`, SHA-256 `be4c606cf89441605cc65d29569d93006b24f6df5d330cc15a542db54244e8cb`. This snapshot preceded the final aggregate copy-size cap, bounded generic metadata read and one staged-metadata regression.
-- Current-tree affected suites were rerun after those edits: first-paper publisher 17 total / 16 passed / 1 Windows symlink-privilege skip / 0 fail / 0 error; generic manuscript preflight 4/4 passed. Exact logs and hashes are in [local repair evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/LOCAL_REPAIR_README.md) and its JSON ledger.
+- Final local Windows 11 build 26300 / CPython 3.12.10 / OpenSSL 3.5.6 full suite: 482 run, 461 passed, 21 skipped, 0 failed, 0 errors. Log SHA-256: `c7f51e6bbf289b36758b4e52aaaac71c9a1473a52f1d7ce4c2a8a182ae378884`. The exact 21 skips and reasons are in the raw log and JSON evidence ledger.
+- Focused PDF/publisher/hardening tests passed 28/28; first-paper publisher subset: 17 run, 16 passed, 1 Windows symlink-privilege skip. Prior full-run failures and corrected reruns are retained. Windows 11 is one local environment; no cross-OS claim follows.
 - `compileall`, `git diff --check`, draft metadata validation, and `research_package.py --check` pass on the current worktree. Draft metadata validation reports six expected root-template placeholders and missing `paper/paper.pdf`; the approved manuscript is under `manuscripts/openpreprint-kit` and has its separate self-application workflow.
 - The managed Codex Security diff scan did not complete because its service could not resolve this worktree as a non-bare Git repository with a resolvable HEAD. This is not reported as a clean security scan. Current main CodeQL success is pre-patch evidence only.
 
@@ -33,8 +33,8 @@ The local change set hardens Windows private observation signing ACL checks, use
 
 | Gate | State | Evidence boundary |
 |---|---|---|
-| T1 — required features | **UNKNOWN** | Existing features and local regressions are exercised, but the complete repaired source lacks hosted acceptance. |
-| T2 — Python/OS matrix | **UNKNOWN** | Old main had 9/9 checks; current repair has only local Windows tests. Exact patched SHA must pass Python 3.10/3.12 on applicable Linux, Windows and macOS CI, with skips enumerated. |
+| T1 — required features | **UNKNOWN for release** | Full Windows suite and affected regressions pass on tested source commit `2923c55…`; exact hosted release source is not fixed. |
+| T2 — Python/OS matrix | **UNKNOWN** | Exact patched source still needs Python 3.10/3.12 on applicable Linux, Windows and macOS CI. Local suite recorded 21 documented environment-specific skips. |
 | T3 — no unresolved CRITICAL/HIGH defect | **UNKNOWN** | Several boundary findings were repaired and regression-tested. The managed security scan did not run, and the unpushed patch has not received exact-head review/CI. |
 | T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **UNKNOWN** | Candidate run 46296817234 passed only for old main `d709a38…`; rebuild and fresh offline verification are required for the repair SHA. |
 | T5 — Lean and differential vectors | **UNKNOWN** | Old main succeeded; no exact repaired-source CI result exists. |

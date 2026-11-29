@@ -5,7 +5,7 @@ This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_
 ## Target and result
 
 - Live Kit `main` at readback: `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`.
-- Local change set: branch `codex/technical-audit-evidence-2026-11-30`, based on that SHA; it contains Windows ACL/signature hardening, race-safe file staging, bounded PDF validation, and regressions. It is not yet an accepted GitHub head.
+- Local change set: tested source commit `2923c554e4d456da9828cf3de11fd859a2710de6` on branch `codex/technical-audit-evidence-2026-11-30`, based on that SHA; it contains Windows ACL/signature hardening, race-safe file staging, bounded PDF validation, and regressions. It is not yet an accepted GitHub head.
 - Existing immutable Kit Release: `v1.0.0`, ID `462307265`, source SHA `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not edit, delete, or reuse it.
 - Previous candidate-only `v1.0.1` run `46296817234` is based on pre-fix SHA `d709a38`; it is not evidence for this change set. It did not publish a Release.
 
@@ -13,9 +13,9 @@ This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_
 
 | Gate | Result | Evidence and remaining proof |
 |---|---|---|
-| T1 — required features | **UNKNOWN** | Existing workflow and package behavior are exercised by old-main CI and local regressions. Exact repaired source has not passed its complete hosted acceptance suite. |
-| T2 — Python/OS test matrix | **UNKNOWN** | Old main `d709a38` had 9/9 required checks, 473 tests per row, no failures/errors. This patch has local Windows targeted tests; full-suite run must complete and exact patched SHA must pass Python 3.10/3.12 on Linux, Windows and macOS. Every skip must be accounted for in the final evidence. |
-| T3 — no unresolved CRITICAL/HIGH defects | **UNKNOWN** | Three code paths were hardened with regressions. The managed Codex Security diff scan did not execute because the service rejected the worktree's resolvable-HEAD state. Manual review is not an independent scan. Resolve remaining review and run repository CI/security checks on the exact patched SHA. |
+| T1 — required features | **UNKNOWN for release** | Tested source commit `2923c55…` passed the full local Windows suite: 482 run, 461 passed, 21 skipped, 0 fail/error. Focused PDF/publisher/hardening set: 28/28 passed. Exact hosted release source is not yet fixed. |
+| T2 — Python/OS test matrix | **UNKNOWN** | Old main `d709a38` had 9/9 required checks, 473 tests per row, no failures/errors. The repair passed local Windows, but exact patched source still needs Python 3.10/3.12 on Linux, Windows and macOS hosted runners. Every local skip is enumerated in the pinned full-suite log. |
+| T3 — no unresolved CRITICAL/HIGH defects | **UNKNOWN** | Four boundary findings were repaired with regressions. The managed Codex Security diff scan did not execute because the service rejected the worktree's resolvable-HEAD state. Manual review is not an independent scan. Resolve remaining review and run repository CI/security checks on the exact patched SHA. |
 | T4 — integrity, timestamp, attestation, anonymous download and restore | **UNKNOWN** | Old-main candidate-only run `46296817234` passed RFC 3161 and fresh-runner offline restoration, but its six assets cover the pre-fix source. Rebuild and reverify after changes are merged. |
 | T5 — Lean and differential vectors | **UNKNOWN** | Old main's Lean check succeeded. No exact repaired-source check run exists yet. |
 | T6 — dependency, workflow, asset and version consistency | **FAIL for requested `v1.0.0`** | The requested immutable tag already exists and targets older code. It cannot be reused. A different exact SemVer must be selected and approved before publication. Dependency and workflow checks on this patch remain pending. |
@@ -29,7 +29,7 @@ The [G0–G7 acceptance ledger](V1_ACCEPTANCE.md) is unchanged. Current Issue #5
 
 - **H:** exact release source and assets pass required tests, cryptographic verification, offline restore, and rejection regressions without unresolved critical/high defects.
 - **T:** Windows local focused/full test logs; exact PR head hosted Python 3.10/3.12 and Windows/Linux/macOS checks; CodeQL/Lean checks; candidate RFC 3161 and fresh offline verification; anonymous asset/hash readback.
-- **D:** not eligible for Release while any T-gate is UNKNOWN/BLOCKED or the requested tag is already immutable. The existing tag remains untouched.
+- **D:** Local functional tests pass; formal T1/T2/T3/T4/T5/T7 remain UNKNOWN or BLOCKED and T6 FAILS for requested `v1.0.0`. Not eligible for Release. The existing tag remains untouched.
 - **C:** test pass on old SHA substituted for new SHA; candidate artifact mismatch; public tag collision; incomplete scan described as clean; unsupported skip counted as PASS.
 - **U:** currently limited by absent hosted evidence for this patch, managed security scan startup failure, finite 14-day workflow artifact retention, and lack of independent custody. No numerical TSA accuracy is asserted.
 

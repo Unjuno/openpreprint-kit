@@ -1,0 +1,33 @@
+test_attached_file_fails (tests.test_pdf_validation.PdfPublicationTests.test_attached_file_fails) ... ok
+test_dependency_manifest_uses_known_patched_pypdf (tests.test_pdf_validation.PdfPublicationTests.test_dependency_manifest_uses_known_patched_pypdf) ... ok
+test_encrypted_pdf_fails (tests.test_pdf_validation.PdfPublicationTests.test_encrypted_pdf_fails) ... ok
+test_javascript_open_action_fails (tests.test_pdf_validation.PdfPublicationTests.test_javascript_open_action_fails) ... ok
+test_magic_only_fake_pdf_fails (tests.test_pdf_validation.PdfPublicationTests.test_magic_only_fake_pdf_fails) ... ok
+test_page_limit_fails (tests.test_pdf_validation.PdfPublicationTests.test_page_limit_fails) ... ok
+test_pdf_without_pages_fails (tests.test_pdf_validation.PdfPublicationTests.test_pdf_without_pages_fails) ... ok
+test_size_limit_fails_before_parsing (tests.test_pdf_validation.PdfPublicationTests.test_size_limit_fails_before_parsing) ... ok
+test_valid_structural_pdf_passes (tests.test_pdf_validation.PdfPublicationTests.test_valid_structural_pdf_passes) ... ok
+test_ancestor_swap_after_collect_is_rejected (tests.test_hardening_regressions.AuditFixTests.test_ancestor_swap_after_collect_is_rejected) ... ok
+test_duplicate_metadata_keys_rejected (tests.test_hardening_regressions.AuditFixTests.test_duplicate_metadata_keys_rejected) ... ok
+test_hypothesis_module_imports_without_dependency (tests.test_hardening_regressions.AuditFixTests.test_hypothesis_module_imports_without_dependency) ... ok
+test_immutable_public_release_reports_readback (tests.test_hardening_regressions.AuditFixTests.test_immutable_public_release_reports_readback) ... ok
+test_mismatched_bibtex_is_rejected (tests.test_hardening_regressions.AuditFixTests.test_mismatched_bibtex_is_rejected) ... ok
+test_mutable_public_release_is_rejected (tests.test_hardening_regressions.AuditFixTests.test_mutable_public_release_is_rejected) ... ok
+test_occupied_git_tag_blocks_before_write (tests.test_hardening_regressions.AuditFixTests.test_occupied_git_tag_blocks_before_write) ... ok
+test_owner_setup_readback_flip_is_rejected (tests.test_hardening_regressions.AuditFixTests.test_owner_setup_readback_flip_is_rejected) ... ok
+test_plan_cannot_be_combined_with_publish (tests.test_hardening_regressions.AuditFixTests.test_plan_cannot_be_combined_with_publish) ... ok
+test_metadata_changed_after_approval_is_rejected_during_staging (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging) ... ok
+test_public_confirmed_false_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected) ... ok
+test_undeclared_file_in_research_area_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected) ... ok
+test_valid_input_reaches_first_github_call (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call) ... ok
+test_oversized_key_is_bounded (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_oversized_key_is_bounded) ... ok
+test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes) ... ok
+test_pdf_af_embedded_file_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_af_embedded_file_is_rejected) ... ok
+test_pdf_annotation_launch_action_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_annotation_launch_action_is_rejected) ... ok
+test_pdf_validation_uses_race_safe_byte_snapshot (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_validation_uses_race_safe_byte_snapshot) ... ok
+test_raced_metadata_cannot_leak_outside_file (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_raced_metadata_cannot_leak_outside_file) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 14.432s
+
+OK

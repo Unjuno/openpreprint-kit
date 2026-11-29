@@ -1,0 +1,191 @@
+test_oversized_key_is_bounded (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_oversized_key_is_bounded) ... ok
+test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes) ... ok
+test_pdf_af_embedded_file_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_af_embedded_file_is_rejected) ... ok
+test_pdf_annotation_launch_action_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_annotation_launch_action_is_rejected) ... ok
+test_pdf_validation_uses_race_safe_byte_snapshot (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_validation_uses_race_safe_byte_snapshot) ... ok
+test_raced_metadata_cannot_leak_outside_file (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_raced_metadata_cannot_leak_outside_file) ... ok
+test_attestation_failure_preserves_public_pending_state (tests.test_first_paper_publish.FirstPaperPublishTests.test_attestation_failure_preserves_public_pending_state) ... ERROR
+test_corrupt_draft_never_promoted (tests.test_first_paper_publish.FirstPaperPublishTests.test_corrupt_draft_never_promoted) ... ERROR
+test_default_plan_has_no_network_or_side_effects (tests.test_first_paper_publish.FirstPaperPublishTests.test_default_plan_has_no_network_or_side_effects) ... ok
+test_existing_output_untouched (tests.test_first_paper_publish.FirstPaperPublishTests.test_existing_output_untouched) ... ok
+test_existing_repository_never_modified (tests.test_first_paper_publish.FirstPaperPublishTests.test_existing_repository_never_modified) ... ok
+test_first_paper_staging_rechecks_approved_metadata (tests.test_first_paper_publish.FirstPaperPublishTests.test_first_paper_staging_rechecks_approved_metadata) ... ok
+test_forbidden_destinations (tests.test_first_paper_publish.FirstPaperPublishTests.test_forbidden_destinations) ... ok
+test_immutable_setting_failure_stops_release (tests.test_first_paper_publish.FirstPaperPublishTests.test_immutable_setting_failure_stops_release) ... ERROR
+test_manuscript_tree_copy_preserves_nested_regular_files (tests.test_first_paper_publish.FirstPaperPublishTests.test_manuscript_tree_copy_preserves_nested_regular_files) ... ok
+test_manuscript_tree_copy_rejects_junction_swap_before_copying_bytes (tests.test_first_paper_publish.FirstPaperPublishTests.test_manuscript_tree_copy_rejects_junction_swap_before_copying_bytes) ... ok
+test_only_declared_paper_files_are_uploaded (tests.test_first_paper_publish.FirstPaperPublishTests.test_only_declared_paper_files_are_uploaded) ... ERROR
+test_pdf_symlink_rejected (tests.test_first_paper_publish.FirstPaperPublishTests.test_pdf_symlink_rejected) ... skipped 'Windows symlink privilege unavailable'
+test_published_paper_proves_anonymous_source_bytes_match_versioned_bundle (tests.test_first_paper_publish.FirstPaperPublishTests.test_published_paper_proves_anonymous_source_bytes_match_versioned_bundle) ... ERROR
+test_staged_parent_swapped_before_blob_read_cannot_upload_outside_bytes (tests.test_first_paper_publish.FirstPaperPublishTests.test_staged_parent_swapped_before_blob_read_cannot_upload_outside_bytes) ... ok
+test_success_binds_real_manuscript_data_and_source_commit (tests.test_first_paper_publish.FirstPaperPublishTests.test_success_binds_real_manuscript_data_and_source_commit) ... ERROR
+test_wrong_pdf_pin_stops_before_any_network (tests.test_first_paper_publish.FirstPaperPublishTests.test_wrong_pdf_pin_stops_before_any_network) ... ok
+test_wrong_public_git_source_blocks_public_promotion (tests.test_first_paper_publish.FirstPaperPublishTests.test_wrong_public_git_source_blocks_public_promotion) ... ERROR
+test_metadata_changed_after_approval_is_rejected_during_staging (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging) ... ok
+test_public_confirmed_false_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected) ... ok
+test_undeclared_file_in_research_area_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected) ... ok
+test_valid_input_reaches_first_github_call (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call) ... ok
+
+======================================================================
+ERROR: test_attestation_failure_preserves_public_pending_state (tests.test_first_paper_publish.FirstPaperPublishTests.test_attestation_failure_preserves_public_pending_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 246, in test_attestation_failure_preserves_public_pending_state
+    with self.assertRaisesRegex(ValueError,'attestation'): self.execute()
+                                                           ^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-2k0r5gsv\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_corrupt_draft_never_promoted (tests.test_first_paper_publish.FirstPaperPublishTests.test_corrupt_draft_never_promoted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 240, in test_corrupt_draft_never_promoted
+    with self.assertRaisesRegex(ValueError,'bytes differ'): self.execute()
+                                                            ^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-yius7bmt\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_immutable_setting_failure_stops_release (tests.test_first_paper_publish.FirstPaperPublishTests.test_immutable_setting_failure_stops_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 215, in test_immutable_setting_failure_stops_release
+    with self.assertRaisesRegex(ValueError, 'immutable'): self.execute()
+                                                          ^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-f5jolhs0\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_only_declared_paper_files_are_uploaded (tests.test_first_paper_publish.FirstPaperPublishTests.test_only_declared_paper_files_are_uploaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 275, in test_only_declared_paper_files_are_uploaded
+    self.execute()
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-qa5luze4\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_published_paper_proves_anonymous_source_bytes_match_versioned_bundle (tests.test_first_paper_publish.FirstPaperPublishTests.test_published_paper_proves_anonymous_source_bytes_match_versioned_bundle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 256, in test_published_paper_proves_anonymous_source_bytes_match_versioned_bundle
+    report = self.execute()
+             ^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-k8ty3k5z\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_success_binds_real_manuscript_data_and_source_commit (tests.test_first_paper_publish.FirstPaperPublishTests.test_success_binds_real_manuscript_data_and_source_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 219, in test_success_binds_real_manuscript_data_and_source_commit
+    report=self.execute()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-w7ashzuw\\source\\paper\\paper.pdf'
+
+======================================================================
+ERROR: test_wrong_public_git_source_blocks_public_promotion (tests.test_first_paper_publish.FirstPaperPublishTests.test_wrong_public_git_source_blocks_public_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 264, in test_wrong_public_git_source_blocks_public_promotion
+    self.execute()
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 125, in execute
+    return module().execute('example/kit', 'example/opk-first-paper',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_publish.py", line 168, in execute
+    selftest = perform(DEFAULT_MANUSCRIPT, paper)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\scripts\first_paper_selftest.py", line 209, in perform
+    (root / 'paper' / 'paper.pdf').write_bytes(paper_bytes)
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\junny\\AppData\\Local\\Temp\\opk-first-paper-_qru7e8p\\source\\paper\\paper.pdf'
+
+----------------------------------------------------------------------
+Ran 27 tests in 9.438s
+
+FAILED (errors=7, skipped=1)

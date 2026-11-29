@@ -11,10 +11,13 @@ Environment: Windows 11 Home build 26300, CPython 3.12.10, OpenSSL 3.5.6.
 - `git diff --check`: PASS on the current worktree.
 
 Logs and SHA-256 pins are recorded in `local-repair-evidence.json`.
+Copyable Issue #5 update text is in `ISSUE_5_COMMENT_DRAFT.md`; it was prepared locally but not posted because the sidebar account is read-only for this repository and the owner forbids use of `Unjuno` credentials.
 
-## Full work-in-progress suite
+## Full local Windows suite
 
-The full Windows run completed **480 total / 459 pass / 21 skip / 0 fail / 0 error**. The exact 21 skip test names and explanations are in the JSON ledger. That test run began before the final aggregate size cap, bounded generic metadata read, and last first-paper staged-metadata regression were added. Therefore the full-suite count is retained as an honest intermediate snapshot; the affected final-tree publisher suites above were rerun after those changes. This local result is not a substitute for exact-head GitHub Actions on Windows, Linux, macOS, Python 3.10 and 3.12.
+Tested source commit: `2923c554e4d456da9828cf3de11fd859a2710de6`, based on `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`. The final full Windows run completed **482 total / 461 pass / 21 skip / 0 fail / 0 error**. The raw log is `windows-full-suite-final-2026-11-30.log`; SHA-256: `c7f51e6bbf289b36758b4e52aaaac71c9a1473a52f1d7ce4c2a8a182ae378884`. The exact 21 skip test names and explanations are also included in `local-repair-evidence.json`.
+
+A prior final-tree attempt reported 7 failures/errors. Those raw results remain in `windows-full-suite-final-885820d-locked.log`; the fixes were rerun in the clean final suite. The prior no-lock environment failure and 481-test pre-final run are preserved as intermediate evidence. This Windows 11 result is not a substitute for exact-head GitHub Actions on Windows Server, Linux, macOS, Python 3.10 and 3.12.
 
 The 21 skips are environment-specific: POSIX shell/permission tests are not applicable on Windows, and symlink tests requiring Windows symlink privilege could not run under this local token. The corresponding platform-specific suites remain required in their applicable CI environments.
 
@@ -23,7 +26,7 @@ The 21 skips are environment-specific: POSIX shell/permission tests are not appl
 1. Windows observation signing now checks the key's SID-based DACL and protected parent directory before OpenSSL reads the key. Broad `BUILTIN\Users` read access is rejected; a safe protected DACL remains a positive control.
 2. Manuscript staging reopens bounded bytes through `safe_read_bytes` and rejects link/reparse races. Tree copies share aggregate file-count and byte limits.
 3. Generic publication refuses a preprint metadata change between validation and staging.
-4. Release PDF validation now hashes and parses the same bounded byte snapshot before placing it in the bundle.
+4. Release PDF validation, first-paper self-application, and publisher staging now parse and stage the same bounded byte snapshot. The report hashes the bytes actually staged, and generic publication verifies the staged bytes against the owner-retained fingerprint.
 
 ## Next proof boundary
 

@@ -44,10 +44,86 @@
       {"test": "test_symlink_evidence_is_rejected", "reason": "Windows symlink privilege unavailable; OPK_WINDOWS_SYMLINK_TESTS requires a privileged Windows runner"}
     ]
   },
+  "final_full_suite": {
+    "total": 482,
+    "passed": 461,
+    "skipped": 21,
+    "failed": 0,
+    "errors": 0,
+    "exact_tested_source_commit": "2923c554e4d456da9828cf3de11fd859a2710de6",
+    "os": "Windows 11 Home 10.0.26300",
+    "python": "3.12.10",
+    "openssl": "3.5.6",
+    "dependencies": "requirements.lock and requirements-hypothesis.lock, installed with --require-hashes",
+    "physical_environment_count": 1,
+    "elapsed_seconds": 631.252,
+    "log": "windows-full-suite-final-2026-11-30.log",
+    "log_sha256": "c7f51e6bbf289b36758b4e52aaaac71c9a1473a52f1d7ce4c2a8a182ae378884",
+    "supersedes": "The earlier 482-test attempt failed and is preserved as windows-full-suite-final-885820d-locked.log.",
+    "skips": [
+      {"test": "test_wrong_preview_pdf_is_rejected_before_authentication", "reason": "tests the POSIX owner shell launcher"},
+      {"test": "test_bibtex_symlink_is_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_audit_rejects_symlink", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_auth_failure_does_not_start_work", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_default_is_offline_plan", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_fixed_inputs_and_trust_are_explicit", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_shell_syntax", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_unknown_flag_rejected", "reason": "POSIX shell launcher integration test"},
+      {"test": "test_pdf_symlink_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlinked_target_does_not_escape_or_get_overwritten", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlink_pdf_is_refused", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_group_readable_posix_signing_key_is_rejected_before_output", "reason": "POSIX key mode check is platform-specific"},
+      {"test": "test_failed_exclusive_key_create_preserves_competing_key", "reason": "POSIX exclusive-create collision regression requires POSIX"},
+      {"test": "test_posix_key_directory_with_broad_write_is_rejected_before_creation", "reason": "POSIX private-key directory permissions require POSIX"},
+      {"test": "test_posix_verify_rejects_key_directory_after_permissions_widen", "reason": "POSIX private-key directory permissions require POSIX"},
+      {"test": "test_verify_rejects_key_with_broad_read_permissions", "reason": "POSIX key mode check requires POSIX"},
+      {"test": "test_symlink_is_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_unknown_files_and_links_rejected", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_safe_read_rejects_leaf_symlink", "reason": "Windows symlink privilege unavailable"},
+      {"test": "test_symlinked_dataset_is_rejected", "reason": "Windows symlink privilege unavailable; OPK_WINDOWS_SYMLINK_TESTS requires a privileged Windows runner"},
+      {"test": "test_symlink_evidence_is_rejected", "reason": "Windows symlink privilege unavailable; OPK_WINDOWS_SYMLINK_TESTS requires a privileged Windows runner"}
+    ]
+  },
+  "intermediate_attempts": [
+    {
+      "log": "windows-full-suite-exact-885820d-locked.log",
+      "sha256": "b60a4374363487f9015b7daa1a19f82d6f766190b9e6da16c29b864ed893c326",
+      "total": 481,
+      "passed": 460,
+      "skipped": 21,
+      "failed": 0,
+      "errors": 0,
+      "note": "Locked dependencies on the code commit before the final race-safe PDF staging change."
+    },
+    {
+      "log": "windows-full-suite-final-885820d-locked.log",
+      "sha256": "02ab5e6f3e1abc9013e00d13aadc6bd4c457be31da83e2a3add20f7ec1509bab",
+      "total": 482,
+      "passed": 454,
+      "skipped": 21,
+      "failed": 4,
+      "errors": 3,
+      "note": "Found an import compatibility regression, an error-message regression and a test-order interaction; corrected changes passed the final exact-source run and targeted rerun."
+    },
+    {
+      "log": "windows-full-suite-exact-885820d.log",
+      "sha256": "f892b5e8c76c5f642ae029821ddc87901c5f915ec03d89a2c51166d1b328a086",
+      "result": "FAIL — missing OpenSSL on PATH and an unlocked bibtexparser version; retained as an environment-mismatch record."
+    }
+  ],
   "current_tree_focused_regressions": [
     {"suite": "tests/test_first_paper_publish.py", "total": 17, "passed": 16, "skipped": 1, "failed": 0, "errors": 0, "skip": "Windows symlink creation privilege unavailable", "log": "final-first-paper-publish.log", "log_sha256": "70f6fee9fb34baa756b68808cb4a638e0fbb2ec3d06dce028b3cf7f93b62f564"},
     {"suite": "tests/test_publish_manuscript_preflight.py", "total": 4, "passed": 4, "skipped": 0, "failed": 0, "errors": 0, "log": "final-publish-manuscript-preflight.log", "log_sha256": "98306ce188fbbbcaa449ae76e2498dde7bc7350b93011d5eeb58f5e01368de17c"}
   ],
+  "final_focused_pdf_publisher_hardening": {
+    "total": 28,
+    "passed": 28,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "log": "targeted-pdf-and-publisher-final.log",
+    "log_sha256": "add34c99020dd4969cd4667668e8c383bb9e3024590b2a1e44a1574cbd159596"
+  },
   "github_release_created": false,
   "existing_immutable_release_modified": false,
   "formal_g0_g7_changed": false

@@ -1,0 +1,20 @@
+test_failed_exclusive_key_create_preserves_competing_key (test_private_seal.PrivateSealTests.test_failed_exclusive_key_create_preserves_competing_key) ... skipped 'POSIX exclusive-create collision regression requires POSIX'
+test_inherited_broad_read_ace_is_rejected_before_key_creation (test_private_seal.PrivateSealTests.test_inherited_broad_read_ace_is_rejected_before_key_creation) ... ok
+test_key_is_never_overwritten (test_private_seal.PrivateSealTests.test_key_is_never_overwritten) ... ok
+test_localized_group_display_names_cannot_bypass_wide_read_sid (test_private_seal.PrivateSealTests.test_localized_group_display_names_cannot_bypass_wide_read_sid) ... ok
+test_modified_record_is_rejected (test_private_seal.PrivateSealTests.test_modified_record_is_rejected) ... ok
+test_posix_key_directory_with_broad_write_is_rejected_before_creation (test_private_seal.PrivateSealTests.test_posix_key_directory_with_broad_write_is_rejected_before_creation) ... skipped 'POSIX private-key directory permissions require POSIX'
+test_posix_verify_rejects_key_directory_after_permissions_widen (test_private_seal.PrivateSealTests.test_posix_verify_rejects_key_directory_after_permissions_widen) ... skipped 'POSIX private-key directory permissions require POSIX'
+test_seal_creates_anonymous_receipt_and_private_key (test_private_seal.PrivateSealTests.test_seal_creates_anonymous_receipt_and_private_key) ... ok
+test_source_and_key_must_be_outside_public_repo (test_private_seal.PrivateSealTests.test_source_and_key_must_be_outside_public_repo) ... ok
+test_unknown_trustee_sid_is_rejected_before_key_creation (test_private_seal.PrivateSealTests.test_unknown_trustee_sid_is_rejected_before_key_creation) ... ok
+test_verify_rejects_key_with_broad_read_permissions (test_private_seal.PrivateSealTests.test_verify_rejects_key_with_broad_read_permissions) ... skipped 'POSIX key mode check requires POSIX'
+test_windows_create_collision_preserves_competing_key (test_private_seal.PrivateSealTests.test_windows_create_collision_preserves_competing_key) ... ok
+test_windows_verify_rejects_key_directory_with_broad_read_sid (test_private_seal.PrivateSealTests.test_windows_verify_rejects_key_directory_with_broad_read_sid) ... ok
+test_windows_verify_rejects_key_with_broad_read_sid (test_private_seal.PrivateSealTests.test_windows_verify_rejects_key_with_broad_read_sid) ... ok
+test_wrong_key_is_rejected (test_private_seal.PrivateSealTests.test_wrong_key_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 39.192s
+
+OK (skipped=4)
