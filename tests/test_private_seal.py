@@ -203,9 +203,12 @@ class PrivateSealTests(unittest.TestCase):
         original_mode = self.outside.stat().st_mode & 0o777
         try:
             self.outside.chmod(0o777)
+            with self.assertRaisesRegex(ValueError,
+                    'private key directory ownership or write permissions are unsafe'):
+                private_seal_module._require_private_key_directory(self.outside)
             result = self.seal()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('private key directory ownership or write permissions are unsafe', result.stderr)
+            self.assertIn('FAIL: confidential record seal/verification rejected: ValueError', result.stderr)
             self.assertFalse(self.key.exists())
             self.assertFalse((self.root / 'evidence' / 'commitments').exists())
         finally:
@@ -219,9 +222,12 @@ class PrivateSealTests(unittest.TestCase):
         original_mode = self.outside.stat().st_mode & 0o777
         try:
             self.outside.chmod(0o777)
+            with self.assertRaisesRegex(ValueError,
+                    'private key directory ownership or write permissions are unsafe'):
+                private_seal_module._require_private_key_directory(self.outside)
             result = self.run_cli('verify', self.original, '--key', self.key, '--receipt', receipt)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('private key directory ownership or write permissions are unsafe', result.stderr)
+            self.assertIn('FAIL: confidential record seal/verification rejected: ValueError', result.stderr)
         finally:
             self.outside.chmod(original_mode)
 

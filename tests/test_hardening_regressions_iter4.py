@@ -115,6 +115,10 @@ class Iteration4FixTests(unittest.TestCase):
                         f"(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)"
                         "(A;;FA;;;S-1-5-32-544)")
                 ps._windows_replace_acl(huge, sddl)
+            else:
+                # Exercise the bounded-size guard after the POSIX key-mode
+                # guard; the fixture must model a private key file.
+                huge.chmod(0o600)
             seen = {}
             real = ps.commit_file
             ps.commit_file = lambda p, k: (seen.setdefault("n", len(k)), commitment)[1]
