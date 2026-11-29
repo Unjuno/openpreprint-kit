@@ -1,72 +1,87 @@
 # OpenPreprint Kit — Technical Audit
 
-**State:** candidate audit; not a release authorization.
+**State:** candidate audit; this is not release authorization or an independent audit.
 **Readback date:** 2026-11-29 JST.
-**Fixed main before candidate changes:** `39346736ce91371b957ddbfa9b045cbe9409494f`.
-**Evidence candidate:** PR #80 head `89095e03583722e529aa2ad9a69b780b775e2978`.
-**Release status:** no Kit `v1.0.0` Release exists.
+**Latest fixed main:** `2380fcc46d8b4108f1a0862b9bf394437cb626ca` (PR #80 merged).
+**Current candidate code tree:** `a56f48e5f21e458c3ae6cb27b45f7feea03a5cd7`, based on that main and local merge commits for PR #81/#79/#75/#76. Evidence-only commits follow it. The candidate is not yet a PR or main.
+**Kit Release inventory:** zero. Existing immutable Releases in the two paper repositories were read and left unchanged.
 
-This report evaluates the Kit software against [`TECHNICAL_RELEASE_POLICY_2026-11-29.md`](TECHNICAL_RELEASE_POLICY_2026-11-29.md). G0–G7 remain separate and retain the statuses recorded in [`RELEASE_READINESS.md`](RELEASE_READINESS.md). This is an owner-directed engineering audit, not an independent human security audit, academic peer review, or long-term custody certification.
+This report separates technical Release criteria T1–T7 from G0–G7. Current G0–G5 remain **PARTIAL**, G6–G7 **BLOCKED**, and P4 **NO-GO** according to the fixed-criteria ledger and Issue #5. A code/test result does not change a formal gate. This review is owner-directed engineering work and does not substitute for independent human audit or scholarly review.
+
+## FACT
+
+- The local candidate was tested on Microsoft Windows 11 Home build 26300, CPython 3.12.10, OpenSSL 3.5.6. Dependencies were installed from the build, runtime, and Hypothesis lock files with hash checking.
+- Full suite result: **461 total = 444 passed + 17 skipped + 0 failed + 0 errors**. The complete log, summary, SHA-256, exact skip IDs, reasons, and applicable environments are in [`windows-full-suite-2026-11-29`](../evidence/acceptance/windows-full-suite-2026-11-29/). The raw-log SHA-256 is `a856dc8f742dc79e599129483d1dacc2c9c512287e61e791db3b803c91571452`.
+- Skip breakdown: ten symlink privilege tests could not run on this interactive Windows host and must execute on the GitHub Windows runner; six POSIX launcher tests and one POSIX key-mode test must execute on Linux/macOS. None is counted as a pass.
+- Focused release/ACL/tag regression set: **29 total, 28 passed, 1 POSIX-only skip, 0 failed/errors**. This focused run preceded the full suite; the full suite includes the same changes.
+- The candidate updates Windows private-key verification to check SID-based DACLs before reading the key. Tests cover the safe case, unsafe broad-read SID, localized display names mapped to that SID, inherited ACE rejection, unknown trustee rejection, and verify-time ACL recheck. The local Windows ACL cases passed.
+- The new software Release path is manual-only, defaults to candidate-only (`publish=false`), checks required exact-SHA contexts, confirms the repository is public and immutable Releases are enabled, builds from `git archive`, signs the manifest digest using RFC 3161, creates SHA256SUMS, verifies the bundle on a separate runner with proxies unset, and delays the write-permission job until explicit publish input. Public verification checks immutable metadata, exact tag commit, and anonymous byte equality.
+- Authenticated GitHub API readback now uses an opener with environment proxies disabled and redirects refused. Anonymous asset download does not carry the GitHub token.
+- Candidate integrates the paired CodeQL action update (#81), SemVer guard (#79), and dependency updates (#75/#76). Local test environment now uses PyYAML 6.0.4 and pypdf 7.1.1 from the updated locks.
+- GitHub readback found zero open CodeQL, Dependabot, and secret-scanning alerts. This is alert status only; it is not a source audit.
+
+## FAIL
+
+- The preceding main had a confirmed high-priority key-handling defect: the verification path read a private record key without re-checking its filesystem ACL. The candidate adds that check and local regression evidence, but because the fix is not yet reviewed/validated on GitHub CI, the previous main still fails this security criterion. Do not record T3 as PASS yet.
+- The Kit has no software `v1.0.0` Release, attestation, live software-bundle RFC 3161 proof, public anonymous readback, or public archive restore. T4 and T7 therefore remain incomplete.
 
 ## H / T / D / C / U record
 
-Each finding uses the requested falsifiable format: **H**ypothesis, **T**est, **D**ata, **C**onclusion, **U**ncertainty.
+### H1 — Exact source and distribution identity
 
-### H1 — Release and package identity
+- **H:** The software package can be bound to one full source SHA and detect changed, unsafe, or incomplete archive members.
+- **T:** 29 focused tests and the full 461-test local Windows suite; archive traversal, duplicate/path shape, special files, CRC corruption, manifest mismatch, source-SHA binding, and timestamp/SHA256SUMS mutation cases.
+- **D:** Focused result 28 pass / 1 POSIX skip; full result 444 pass / 17 skips / 0 failures/errors. The raw full-run log hash is listed above.
+- **C:** The local implementation behavior passed on Windows. The report does not yet establish final PR CI or the behavior of an actual Kit public Release.
+- **U:** Network TSA, GitHub Release attestation and anonymous restore have not run for the Kit software package.
 
-- **H:** A release package identifies one exact source commit and detects changed or incomplete assets.
-- **T:** Main CI and PR #80 CI; self-application; offline preservation restore; anonymous asset readback; asset manifest and separate paper fingerprint checks.
-- **D:** Main SHA `39346736ce91371b957ddbfa9b045cbe9409494f` has all 7/7 required workflows successful (Validate, Quality, CodeQL, Lean). PR #80 head `89095e03583722e529aa2ad9a69b780b775e2978` has 18/18 checks successful. Its hosted read-only workflow downloaded 55/55 assets from five immutable Releases and SHA-256 checked them; a fresh GitHub-hosted Linux runner restored 5/5 preservation archives with proxies blocked and byte-compared the assets. Source run [46208897072](https://github.com/Unjuno/openpreprint-kit/actions/runs/46208897072); raw-log SHA-256 `A36D602F58C7C48CBA84DC9A5CFACB7F18B2DDED8107FDC277B13D2D23AF3C90`.
-- **C:** The tested release and preservation paths detect corruption and bind evidence to source/release identities for the exercised inputs.
-- **U:** A Kit software Release has not yet been built or published, so post-publication verification of its own assets remains outstanding.
+### H2 — RFC 3161, X.509, CRL and publication order
 
-### H2 — Cryptographic timestamp and revocation checks
+- **H:** The bundle timestamp covers the final software manifest, and publication stops if its trust chain, current revocation state, or asset readback fails.
+- **T:** Existing timestamp/CRL tests; software-release workflow contract tests; prior hosted first-paper/Release verification evidence; local bundle mutation tests.
+- **D:** Existing paper workflow runs verified RFC 3161 proofs and current signed CRLs on their recorded SHAs. The candidate software workflow fetches the pinned FreeTSA CA, checks its fixed SHA-256, verifies the downloaded CRL signature, timestamps the software manifest, and blocks publication until fresh-runner verification succeeds.
+- **C:** The candidate release flow is structurally gated and the existing timestamp implementation tests pass locally. Its live TSA path remains unexecuted.
+- **U:** TSA accuracy and historical revocation evidence limits remain as documented by the existing timestamp policy; a software Release proof does not prove authorship or independent custody.
 
-- **H:** The verifier accepts only an RFC 3161 proof that matches the manifest digest, request nonce and policy, under an explicitly pinned CA and currently valid signed CRLs.
-- **T:** First-paper live timestamp and separate-runner workflows; PR #80 readback of all five immutable paper Releases; existing positive and negative regression tests.
-- **D:** PR #80 run `46208897072` reports five successful RFC 3161 verifications with the pinned FreeTSA CA, certificate chain and current CRL, and five offline restores on a fresh runner. The first-paper self-application run `46208897055` reports `verdict=PASS`, a 187,504-byte, 3-page PDF, four negative cases rejected, and an unapproved draft rejected. This workflow did not publish a Release.
-- **C:** The cryptographic verification workflow passed on the recorded candidate for the real published paper bundles and the approved manuscript self-application.
-- **U:** Current CRL checking is not historical archival validation; TSA time is not proof of authorship, independent review, or public-availability time.
+### H3 — Private-key ACL boundary
 
-### H3 — Secret key access control
+- **H:** A key with broad, inherited, or unknown access is rejected before it is read or created.
+- **T:** Windows safe create/verify and broad-read/inherited/unknown SID denial cases; localized group-name display values; POSIX owner/mode case on applicable runners.
+- **D:** All applicable local Windows ACL cases passed. One POSIX-only key-mode case skipped locally and must run on Linux/macOS. Ten Windows symlink privilege cases also require the hosted Windows runner.
+- **C:** The known defect is fixed in the candidate and the tested Windows path is sound for the covered ACEs. T3 remains UNKNOWN until exact candidate CI and the source security review finish.
+- **U:** Same-user/admin compromise and host kernel compromise are outside the filesystem ACL guarantee.
 
-- **H:** Private record keys are created with least-privilege ACLs and are rejected if their access controls later become broad or unknown.
-- **T:** Windows SID-based ACL positive and negative tests (including broad-read and inherited ACE rejection); POSIX permission test; safe-key creation and verification tests.
-- **D:** Main and PR #80 CI previously exercised creation-time tests on Windows. During this audit, review found the verification path did not re-check permissions after key creation. The candidate change now checks Windows DACLs by SID and POSIX owner/mode before reading the key and adds regression tests. The two focused Windows cases (safe create-and-verify; unsafe broad-read SID rejected during verify) passed locally: `2 tests, 0 failures, 0 errors`, log SHA-256 `4A27BA406E1F8EF812FB4860100AAAB128954772A5107E449E84A4A5E0081900`. The POSIX negative test correctly skips on Windows and still needs Linux CI.
-- **C:** The focused Windows regression passes. Full candidate CI and Linux execution of the POSIX case are still required before this hypothesis is accepted.
-- **U:** Same-user or administrator compromise remains outside the protection supplied by filesystem ACLs.
+### H4 — API credentials and network boundary
 
-### H4 — Security findings and exposure
+- **H:** Authenticated release metadata reads cannot forward the owner token through proxy-selected or redirected destinations.
+- **T:** Source review and regression test that constructs a proxy-disabled opener and rejects redirects; anonymous download host validation tests.
+- **D:** Candidate uses `ProxyHandler({})`, a no-redirect handler, and does not attach the token to public asset downloads. The local test passed.
+- **C:** The explicit token-redirection path is blocked in the current implementation under tested behavior.
+- **U:** Hosted Actions execution and a final candidate CodeQL scan remain outstanding; this test is not a complete network security proof.
 
-- **H:** No known unresolved CRITICAL/HIGH issue remains in the tested candidate.
-- **T:** CodeQL and GitHub alert readback, dependency lock checks, publication-path review, direct source review of timestamp verification, release preflight, preservation restore, release manifest verification, and private-key handling.
-- **D:** At readback, open CodeQL, Dependabot and secret-scanning alert counts were each `0` on main. Main CodeQL run `45997741879` succeeded. The Kit’s repository-scoped immutable Release endpoint returned `{"enabled":true,"enforced_by_owner":false}`. Review discovered the key-verification permission defect above; a fix is pending validation.
-- **C:** The previous main does **not** satisfy this hypothesis until the ACL fix passes. No alert count is a substitute for source review. No unresolved CRITICAL/HIGH finding is currently recorded after the candidate fix, but this conclusion is provisional until CI and the remaining manual review finish.
-- **U:** The managed Deep Scan worker did not start because it requires a managed filesystem permission profile unavailable in this session. That scan was not represented as completed. The audit does not claim external security certification.
+### H5 — Cross-platform behavior and formal checks
 
-### H5 — Cross-platform behavior
+- **H:** Every required platform/interpreter pair executes the applicable tests and differential/formal checks on the candidate SHA.
+- **T:** Local Windows full suite and prior exact-head CI records.
+- **D:** Local Windows result is 461/444/17/0/0. The previous PR #80 head had 33/33 Python/Lean vectors and its supported Linux/macOS/Windows workflows passed; candidate CI is not yet available.
+- **C:** Windows local evidence is PASS for that environment. T2, T5 and T7 are not PASS for the candidate.
+- **U:** Windows symlink privilege and POSIX-only checks are unexercised locally; exact candidate Python 3.10/3.12 CI on Windows/Linux/macOS must close those gaps.
 
-- **H:** Applicable required tests pass on Python 3.10/3.12 and Windows, Linux and macOS; each skip is exercised on a platform where it applies.
-- **T:** Exact-head PR #80 platform CI and local Windows locked-dependency suite.
-- **D:** PR #80 head: Windows 3.12 `444 tests, 438 passed, 6 skipped, 0 failed, 0 errors`; macOS 3.12 `444/438/6/0/0`; Linux audit/Python 3.12 `444/438/6/0/0`; Python 3.10 `444/431/13/0/0`. Windows skips the six POSIX launcher cases; Linux/macOS skip the six Windows ACL/junction/Win32 cases; Python 3.10 additionally skips seven optional Hypothesis cases, which run under Python 3.12. Local locked Windows run on main source: `441 tests, 425 passed, 16 skipped, 0 failed, 0 errors`; 10 skips were local Windows symlink-privilege cases and 6 were POSIX-only. On the GitHub Windows runner, the six POSIX cases skip and the Windows-only ACL/symlink cases execute. Raw PR platform-log SHA-256: Quality `6447A70E3924D04573BF7F6E5658511755F98E9037080A064ECF54C5446679A1`; Validate `C5D742B5EA2E282C3AF45406246DA725702A495A827F35B2780544834A4C0090`; local locked suite `3C4327F6DB6D5AD100184ACE8904407A50E60862023D641A6A482916E73211F2`.
-- **C:** Cross-platform CI results are internally consistent and each skip category has a supporting environment. The new ACL verification fix still needs a fresh PR run.
-- **U:** Local Windows privilege-dependent symlink cases cannot be executed in the current interactive session; the Windows-hosted CI exercises them.
+### H6 — GitHub security posture and residual review
 
-### H6 — Formal vector consistency
+- **H:** No unresolved CRITICAL/HIGH defect remains in the candidate.
+- **T:** Alert readback, source review, dependency lock checks, candidate diff security review, full CI, and release-workflow execution.
+- **D:** Alert endpoints each returned 0 open alerts. A key verification defect was found and locally corrected. The dedicated Codex Security diff scan, PR CI, and live software-release exercise are pending.
+- **C:** **UNKNOWN.** Zero alerts cannot establish the H6 hypothesis; no severity-zero conclusion is recorded.
+- **U:** No independent human security audit or external certification is claimed.
 
-- **H:** Lean proofs and Python/Lean differential vectors agree for the checked corpus.
-- **T:** Main Lean workflow and PR #80 exact-head Lean workflow.
-- **D:** Main Lean run `45997741914` and PR #80 Lean run `46208897268` succeeded. The workflow checks `33/33` vectors and rejects `sorry`, `admit`, and `axiom` in the checked Lean source.
-- **C:** The formal-vector criterion passes for the checked corpus.
-- **U:** The Lean proof does not formally verify the production Python implementation.
+## UNKNOWN / BLOCKED / residual risk
 
-## Observed setup failure retained
+- **UNKNOWN:** Exact candidate Windows/macOS/Linux CI (Python 3.10 and 3.12), exact candidate Lean, CodeQL, and release-workflow success.
+- **UNKNOWN:** Live Kit software timestamp, final bundle hashes, GitHub release attestation, immutable flag, anonymous asset byte match, and fresh-runner restore.
+- **BLOCKED:** The final release cannot be published before T1–T7 pass, a normal protected merge is available, and the exact main SHA checks are green. No rule bypass is planned.
+- **Residual risk:** Independent human security review, academic review, independent custody, and long-term retention are separate G-gate/operational assurance tasks and remain incomplete. Technical release must state these limits.
 
-The first local Windows test attempt used globally installed packages rather than the repository's hash-locked dependencies. It produced `8 failures, 8 errors, 16 skips` because installed `bibtexparser==1.4.3` lacked the `bibtexparser.parse_string` API required by the locked `bibtexparser2.1.0`. This is a real failed run and is retained at `outputs/technical-audit-2026-11-29/windows-main-3934673-unittest.log` (SHA-256 `2BE0878F530B073EBECDAE70D72046F2928C0E877485DFFF79E5A8E13ABD2673`). It is classified as an environment/dependency mismatch, not a product pass. Re-running with all project lock files installed using `--require-hashes` gave the clean 441-test result recorded under H5. Do not delete or relabel the failed log.
+## Decision
 
-## Limitations and open work
-
-- PR #80, #79, #81 and dependency updates #75/#76 are not part of main yet. Their green checks do not equal a final-main result.
-- A current exact-SHA technical audit and acceptance result must be regenerated after the key-permission fix and PR integration.
-- The software source Release needs its own deterministic archive, `SHA256SUMS`, RFC 3161 evidence, immutable Release attestation, anonymous asset readback and restore evidence. Kit Releases are currently empty.
-- No external human audit, academic peer review, independent custody, authorship proof, scientific correctness, or long-term availability is claimed. G0–G7 findings stay separate and visible.
+**NO-GO.** Keep `v1.0.0` unpublished until all T1–T7 criteria have exact-SHA evidence. Existing immutable paper Releases are preserved. The readiness and audit records must be refreshed after candidate CI, protected main merge, and live software-bundle verification; G0–G7 must retain their actual formal status.
