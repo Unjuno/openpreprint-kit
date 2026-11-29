@@ -40,6 +40,7 @@ def _windows_acl_snapshot(path: Path) -> dict:
         raise ValueError('Windows ACL inspection runtime is unavailable')
     command = r'''
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 try {
     Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
     $path = $env:OPK_ACL_TARGET
@@ -81,7 +82,7 @@ try {
     try:
         result = subprocess.run(
             [str(powershell), '-NoProfile', '-NonInteractive', '-Command', command],
-            capture_output=True, text=True, encoding='utf-8', errors='strict',
+            capture_output=True, text=True, encoding='utf-8-sig', errors='strict',
             check=False, timeout=15, env=env,
         )
         if result.returncode != 0:
