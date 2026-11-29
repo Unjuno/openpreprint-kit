@@ -43,7 +43,11 @@ def _windows_acl_snapshot(path: Path) -> dict:
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 try {
-    Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
+    $securityModule = Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1'
+    if (-not (Test-Path -LiteralPath $securityModule -PathType Leaf)) {
+        throw 'Windows Security module manifest is unavailable'
+    }
+    Import-Module -Name $securityModule -ErrorAction Stop
     $path = $env:OPK_ACL_TARGET
     $acl = Get-Acl -LiteralPath $path
     $sidType = [System.Security.Principal.SecurityIdentifier]
@@ -73,10 +77,8 @@ try {
 '''
     system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
     module_paths = [system_root / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'Modules']
-    program_files = os.environ.get('ProgramFiles', r'C:\Program Files')
-    module_paths.append(Path(program_files) / 'WindowsPowerShell' / 'Modules')
-    # Keep module resolution limited to administrator-protected Windows
-    # locations, while supporting both Windows runner layouts.
+    # Limit module auto-loading to Windows-managed built-in modules. The
+    # Security module itself is imported by its exact PSHOME manifest above.
     module_path = os.pathsep.join(str(candidate) for candidate in module_paths if candidate.is_dir())
     env = dict(os.environ, OPK_ACL_TARGET=str(path.resolve()), PSModulePath=module_path)
     try:
