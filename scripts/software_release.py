@@ -131,9 +131,14 @@ def _validate_source_archive(path: Path, version: str) -> None:
         raise ValueError('source archive is malformed') from None
 
 
-def _expected_names(version: str) -> set[str]:
+def validate_version(version: str) -> str:
     if not VERSION_RE.fullmatch(version) or version == 'v0.0.0':
         raise ValueError('software release version must be a nonzero stable vMAJOR.MINOR.PATCH')
+    return version
+
+
+def _expected_names(version: str) -> set[str]:
+    validate_version(version)
     return {MANIFEST, ARCHIVE_TEMPLATE.format(version=version), NOTES_TEMPLATE.format(version=version),
             *TIMESTAMP_FILES, SUMS}
 
@@ -191,7 +196,13 @@ def build(source_root: Path, version: str, source_commit: str, notes_path: Path,
                                      cwd=root, capture_output=True, timeout=15, check=False)
         if notes_bytes.returncode or not notes_bytes.stdout:
             raise ValueError('release notes are absent from the fixed source commit')
-        (output / notes_name).write_bytes(notes_bytes.stdout)
+        try:
+            rendered_notes = notes_bytes.stdout.decode('utf-8').replace('{{VERSION}}', version).encode('utf-8')
+        except UnicodeDecodeError:
+            raise ValueError('release notes must be UTF-8 text') from None
+        if b'{{VERSION}}' in rendered_notes:
+            raise ValueError('release notes contain an unresolved version placeholder')
+        (output / notes_name).write_bytes(rendered_notes)
         manifest = {
             'schema_version': 1,
             'format': 'openpreprint-kit-software-source-1',
