@@ -82,10 +82,14 @@ jobs:
             echo "Release $TAG already exists. Use a NEW version instead of overwriting it." >&2
             exit 1
           fi
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
-            echo "Tag $TAG already exists. A release cannot reuse a historical tag." >&2
-            exit 1
+          # Create the tag at the reviewed source SHA with an exclusive API
+          # operation. If the request loses a race or its response is lost,
+          # continue only when read-back proves the existing tag is exact.
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA"; then
+            echo "Tag creation did not confirm success; verifying exact existing target." >&2
           fi
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version "$TAG" --commit "$GITHUB_SHA" --verify-tag
           RESEARCH_ASSETS=()
           if [ -f dist/research-assets.tar ]; then
             test -f dist/research-assets.json || { echo "Research catalog missing" >&2; exit 1; }
@@ -96,7 +100,7 @@ jobs:
             dist/citation.bib dist/manifest.json dist/SHA256SUMS dist/RELEASE_NOTES.md \
             "${RESEARCH_ASSETS[@]}" \
             dist/timestamp.tsq dist/timestamp.tsr \
-            --draft --target "$GITHUB_SHA" --title "$TITLE ($TAG)" \
+            --draft --verify-tag --title "$TITLE ($TAG)" \
             --notes-file dist/RELEASE_NOTES.md
           mkdir -p downloaded-release
           gh release download "$TAG" --dir downloaded-release
@@ -108,12 +112,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
         run: python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --immutable-only
+      - name: Recheck exact source tag immediately before promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="$(python -c 'import json; print(json.load(open("dist/preprint-metadata.json", encoding="utf-8"))["version"])')"
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version "$TAG" --commit "$GITHUB_SHA" --verify-tag
       - name: Publish verified draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           TAG="$(python -c 'import json; print(json.load(open("dist/preprint-metadata.json", encoding="utf-8"))["version"])')"
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version "$TAG" --commit "$GITHUB_SHA" --verify-tag
           gh release edit "$TAG" --draft=false
           if [ "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .immutable)" != "true" ]; then
             echo "::error::Release is already public, but GitHub did not confirm immutability. Inspect settings immediately."

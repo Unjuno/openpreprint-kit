@@ -227,25 +227,32 @@ jobs:
         run: |
           set -euo pipefail
           BUNDLE="$RUNNER_TEMP/received/software-bundle"
+          # Bind the new ref explicitly before creating the draft. If another
+          # writer wins the tag race, the exclusive create fails closed.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f 'ref=refs/tags/v1.0.0' -f "sha=$GITHUB_SHA"
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA" --verify-tag
           gh release create v1.0.0 \
             "$BUNDLE/openpreprint-kit-v1.0.0-source.zip" \
             "$BUNDLE/RELEASE_NOTES_v1.0.0.md" \
             "$BUNDLE/software-manifest.json" \
             "$BUNDLE/timestamp.tsq" "$BUNDLE/timestamp.tsr" \
             "$BUNDLE/SHA256SUMS" \
-            --draft --target "$GITHUB_SHA" \
+            --draft --verify-tag \
             --title 'OpenPreprint Kit v1.0.0 (technical software release)' \
             --notes-file "$BUNDLE/RELEASE_NOTES_v1.0.0.md"
           mkdir "$RUNNER_TEMP/draft-readback"
           gh release download v1.0.0 --dir "$RUNNER_TEMP/draft-readback"
           diff -qr "$BUNDLE" "$RUNNER_TEMP/draft-readback"
           python scripts/software_release.py verify --directory "$RUNNER_TEMP/draft-readback" --policy "$RUNNER_TEMP/received/trust/policy.json" --version v1.0.0 --source-commit "$GITHUB_SHA"
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA" --verify-tag
       - name: Publish the verified draft as immutable v1.0.0
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA" --verify-tag
           gh release edit v1.0.0 --draft=false
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq .immutable)" = true
           # GitHub creates the release attestation asynchronously after publishing.

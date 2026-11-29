@@ -91,6 +91,46 @@ def require_immutable(get: Get, attempts: int = 6, delay_seconds: float = 1.0) -
     raise ValueError('immutable releases are not enabled; publication stopped')
 
 
+def resolve_tag_commit(get: Get, version: str, max_depth: int = 5) -> str:
+    """Resolve a lightweight or annotated tag to its commit without guessing."""
+    path = '/git/ref/tags/' + urllib.parse.quote(version, safe='')
+    status, data = get(path)
+    if status != 200 or not isinstance(data, dict):
+        raise ValueError(f'cannot confirm tag ref {version} (HTTP {status})')
+    obj = data.get('object')
+    seen: set[str] = set()
+    for _ in range(max_depth):
+        if not isinstance(obj, dict):
+            raise ValueError(f'tag ref {version} has an invalid Git object')
+        kind, sha = obj.get('type'), obj.get('sha')
+        if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+            raise ValueError(f'tag ref {version} has an invalid Git object SHA')
+        if kind == 'commit':
+            return sha
+        if kind != 'tag' or sha in seen:
+            raise ValueError(f'tag ref {version} is not a valid commit or annotated tag chain')
+        seen.add(sha)
+        status, tag = get('/git/tags/' + sha)
+        if status != 200 or not isinstance(tag, dict):
+            raise ValueError(f'cannot resolve annotated tag {version} (HTTP {status})')
+        obj = tag.get('object')
+    raise ValueError(f'tag ref {version} exceeds the annotated tag depth limit')
+
+
+def verify_tag_target(repository: str, version: str, commit: str, get: Get) -> dict:
+    """Require a public tag to resolve to the exact candidate commit."""
+    validate_repository(repository)
+    if not re.fullmatch(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){0,2}', version) or not any(int(x) for x in version[1:].split('.')):
+        raise ValueError('invalid or draft release version')
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('expected a complete lowercase source commit SHA')
+    target = resolve_tag_commit(get, version)
+    if target != commit:
+        raise ValueError('tag does not resolve to the exact candidate source commit')
+    return {'status': 'PASS', 'repository': repository, 'version': version,
+            'commit': commit, 'tag_commit': target, 'publication_performed': False}
+
+
 def preflight(repository: str, version: str, commit: str, get: Get) -> dict:
     validate_repository(repository)
     if not re.fullmatch(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){0,2}', version) or not any(int(x) for x in version[1:].split('.')):
@@ -107,10 +147,20 @@ def preflight(repository: str, version: str, commit: str, get: Get) -> dict:
     head = require_object(get, '/commits/' + urllib.parse.quote(branch, safe=''))
     if head.get('sha') != commit:
         raise ValueError('default branch moved; inspect changes and restart from its current commit')
-    for path in (f'/releases/tags/{version}', f'/git/ref/tags/{version}'):
-        status, _ = get(path)
-        if status != 404:
-            raise ValueError(f'version is occupied or cannot be checked (HTTP {status}): {path}')
+    release_path = f'/releases/tags/{version}'
+    status, _ = get(release_path)
+    if status != 404:
+        raise ValueError(f'version is occupied or cannot be checked (HTTP {status}): {release_path}')
+    tag_path = f'/git/ref/tags/{version}'
+    status, _ = get(tag_path)
+    if status == 200:
+        # A previous interrupted attempt may have created the exact tag before
+        # failing to create its draft. Resuming is safe only when that tag is
+        # already bound to this reviewed commit and no Release exists.
+        if resolve_tag_commit(get, version) != commit:
+            raise ValueError('version tag already exists at a different source commit')
+    elif status != 404:
+        raise ValueError(f'version is occupied or cannot be checked (HTTP {status}): {tag_path}')
     return {'status': 'PASS', 'repository': repository, 'version': version,
             'commit': commit, 'immutable': True, 'publication_performed': False}
 
@@ -121,12 +171,18 @@ def main() -> int:
     parser.add_argument('--version')
     parser.add_argument('--commit')
     parser.add_argument('--immutable-only', action='store_true')
+    parser.add_argument('--verify-tag', action='store_true',
+                        help='require the existing tag to resolve to --commit')
     args = parser.parse_args()
     try:
         get = api_client(args.repository)
         if args.immutable_only:
             require_immutable(get)
             result = {'status': 'PASS', 'immutable': True, 'publication_performed': False}
+        elif args.verify_tag:
+            if args.version is None or args.commit is None:
+                raise ValueError('--version and --commit are required with --verify-tag')
+            result = verify_tag_target(args.repository, args.version, args.commit, get)
         else:
             if args.version is None or args.commit is None:
                 raise ValueError('--version and --commit are required')

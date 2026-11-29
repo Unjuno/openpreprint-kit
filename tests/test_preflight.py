@@ -66,3 +66,37 @@ class PreflightTests(unittest.TestCase):
         module=self.module()
         with self.assertRaises(ValueError):
             module.preflight('../private/secrets','v1','a'*40,lambda _:self.fail('must not request'))
+
+    def test_exact_lightweight_tag_target_is_accepted(self):
+        module=self.module()
+        result=module.verify_tag_target('example/paper','v1','a'*40,
+            lambda path:(200,{'object':{'type':'commit','sha':'a'*40}}))
+        self.assertEqual(result['tag_commit'],'a'*40)
+
+    def test_wrong_tag_target_is_rejected(self):
+        module=self.module()
+        with self.assertRaisesRegex(ValueError,'exact candidate source commit'):
+            module.verify_tag_target('example/paper','v1','a'*40,
+                lambda path:(200,{'object':{'type':'commit','sha':'b'*40}}))
+
+    def test_annotated_tag_is_followed_to_commit(self):
+        module=self.module()
+        mapping={
+            '/git/ref/tags/v1':(200,{'object':{'type':'tag','sha':'c'*40}}),
+            '/git/tags/'+'c'*40:(200,{'object':{'type':'commit','sha':'a'*40}}),
+        }
+        result=module.verify_tag_target('example/paper','v1','a'*40,lambda path:mapping[path])
+        self.assertEqual(result['tag_commit'],'a'*40)
+
+    def test_unresolvable_or_cyclic_annotated_tag_is_rejected(self):
+        module=self.module()
+        with self.assertRaisesRegex(ValueError,'cannot resolve annotated tag'):
+            module.verify_tag_target('example/paper','v1','a'*40,
+                lambda path:(404,{}) if path.startswith('/git/tags/') else
+                (200,{'object':{'type':'tag','sha':'c'*40}}))
+        mapping={
+            '/git/ref/tags/v1':(200,{'object':{'type':'tag','sha':'c'*40}}),
+            '/git/tags/'+'c'*40:(200,{'object':{'type':'tag','sha':'c'*40}}),
+        }
+        with self.assertRaisesRegex(ValueError,'valid commit or annotated tag chain'):
+            module.verify_tag_target('example/paper','v1','a'*40,lambda path:mapping[path])
