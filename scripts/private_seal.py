@@ -9,6 +9,7 @@ an original and its per-record secret can establish a match to an anchored recei
 from __future__ import annotations
 
 import argparse
+import codecs
 import ctypes
 import hashlib
 import hmac
@@ -81,12 +82,22 @@ try {
     try:
         result = subprocess.run(
             [str(powershell), '-NoProfile', '-NonInteractive', '-Command', command],
-            capture_output=True, text=True, encoding='utf-8-sig', errors='strict',
-            check=False, timeout=15, env=env,
+            capture_output=True, check=False, timeout=15, env=env,
         )
+        raw_stdout = result.stdout
+        if raw_stdout.startswith(codecs.BOM_UTF16_LE):
+            response_text = raw_stdout[len(codecs.BOM_UTF16_LE):].decode('utf-16-le', errors='strict')
+        elif raw_stdout.startswith(codecs.BOM_UTF16_BE):
+            response_text = raw_stdout[len(codecs.BOM_UTF16_BE):].decode('utf-16-be', errors='strict')
+        elif b'\x00' in raw_stdout[:16]:
+            # Windows PowerShell may use UTF-16LE for redirected stdout on
+            # hosted Python 3.10 even when Console.OutputEncoding is UTF-8.
+            response_text = raw_stdout.decode('utf-16-le', errors='strict')
+        else:
+            response_text = raw_stdout.decode('utf-8-sig', errors='strict')
         if result.returncode != 0:
             try:
-                diagnostic = json.loads(result.stdout)
+                diagnostic = json.loads(response_text)
             except json.JSONDecodeError:
                 diagnostic = None
             if isinstance(diagnostic, dict) and diagnostic.get('opkError'):
@@ -98,9 +109,9 @@ try {
                     f'({category}/{command_name}/{error})'
                 )
             raise ValueError('cannot inspect Windows security descriptor')
-        if not result.stdout.strip():
+        if not response_text.strip():
             raise ValueError('cannot inspect Windows security descriptor')
-        snapshot = json.loads(result.stdout)
+        snapshot = json.loads(response_text)
         if not isinstance(snapshot, dict):
             raise ValueError('invalid Windows security descriptor response')
         if snapshot.get('opkError'):
