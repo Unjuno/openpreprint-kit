@@ -243,11 +243,27 @@ jobs:
       - name: Publish the verified draft as immutable v1.0.0
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
           set -euo pipefail
           gh release edit v1.0.0 --draft=false
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq .immutable)" = true
-          gh release verify v1.0.0 --repo "$GITHUB_REPOSITORY"
+          # GitHub creates the release attestation asynchronously after publishing.
+          # Retry read-only verification for a bounded period; never republish or
+          # mutate the already-immutable release when the attestation is delayed.
+          verified=false
+          for delay in 0 2 5 10 20; do
+            if (( delay > 0 )); then sleep "$delay"; fi
+            if gh release verify v1.0.0 --repo "$GITHUB_REPOSITORY"; then
+              verified=true
+              break
+            fi
+            echo "Release attestation is not available yet; retrying read-only verification." >&2
+          done
+          if [[ "$verified" != true ]]; then
+            echo 'The immutable Release is already published; preserve it and inspect verification manually.' >&2
+            exit 1
+          fi
       - name: Verify public metadata and anonymously download every asset
         env:
           GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
