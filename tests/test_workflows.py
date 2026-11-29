@@ -79,7 +79,11 @@ class WorkflowTests(unittest.TestCase):
         for job in jobs.values():
             self.assertLessEqual(int(job['timeout-minutes']), 15)
         self.assertEqual(jobs['fresh-offline-restore']['needs'], ['retrieve-and-verify'])
-        self.assertIn('authorization_header_sent', text)
+        self.assertIn('GH_TOKEN: ${{ github.token }}', text)
+        self.assertIn("'Authorization':f'Bearer {os.environ[\"GH_TOKEN\"]}'", text)
+        self.assertIn("'anonymous_asset_downloads':True", text)
+        self.assertIn("'asset_authorization_header_sent':False", text)
+        self.assertIn("Request(asset['browser_download_url'],headers={'User-Agent':", text)
         self.assertIn('gh release verify', text)
         self.assertIn('sha256sum -c', text)
         offline_step = next(
