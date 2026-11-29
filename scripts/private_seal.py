@@ -68,7 +68,7 @@ try {
         opkError = [string]$_.FullyQualifiedErrorId
         opkCommand = [string]$_.InvocationInfo.MyCommand.Name
         opkCategory = [string]$_.CategoryInfo.Category
-    }
+    } | ConvertTo-Json -Compress -Depth 3
 }
 '''
     system_root = Path(os.environ.get('SystemRoot', r'C:\Windows'))
