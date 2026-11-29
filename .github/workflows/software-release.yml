@@ -192,7 +192,7 @@ jobs:
               source.extractall(destination)
           root=destination/f'openpreprint-kit-{version}'
           assert (root/'scripts/software_release.py').is_file()
-          assert (root/f'RELEASE_NOTES_{version}.md').is_file()
+          assert (root/'RELEASE_NOTES_TEMPLATE.md').is_file()
           print('offline_source_restore=PASS')
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

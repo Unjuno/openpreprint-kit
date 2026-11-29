@@ -227,6 +227,8 @@ class SoftwareReleaseTests(unittest.TestCase):
                        'Restore and verify with network proxies disabled')['run']
         self.assertIn('unset HTTP_PROXY HTTPS_PROXY ALL_PROXY', offline)
         self.assertIn('software_release.py verify', offline)
+        self.assertIn("assert (root/'RELEASE_NOTES_TEMPLATE.md').is_file()", offline)
+        self.assertNotIn("root/f'RELEASE_NOTES_{version}.md'", offline)
         publish = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                        'Create draft and compare exact release assets')['run']
         make_public = next(step for step in jobs['publish']['steps'] if step.get('name') ==
