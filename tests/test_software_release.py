@@ -25,6 +25,9 @@ class SoftwareReleaseTests(unittest.TestCase):
         (self.root / 'scripts').mkdir()
         (self.root / 'scripts' / 'hello.py').write_text('print("hello")\n', encoding='utf-8')
         (self.root / 'RELEASE_NOTES_v1.0.0.md').write_text('# software release\n', encoding='utf-8')
+        (self.root / 'RELEASE_NOTES_TEMPLATE.md').write_text(
+            '# OpenPreprint Kit software {{VERSION}}\nVerify with `gh release verify {{VERSION}}`\n',
+            encoding='utf-8')
         subprocess.run(['git', 'init', '--quiet', '-b', 'main'], cwd=self.root, check=True)
         subprocess.run(['git', 'config', 'user.name', 'OpenPreprint Kit test'], cwd=self.root, check=True)
         subprocess.run(['git', 'config', 'user.email', 'opk-test@example.invalid'], cwd=self.root, check=True)
@@ -65,6 +68,28 @@ class SoftwareReleaseTests(unittest.TestCase):
             software_release.build(self.root, 'v1.0.0', '0' * 40,
                                    Path('RELEASE_NOTES_v1.0.0.md'), self.out)
         self.assertFalse(self.out.exists())
+
+    def test_build_renders_new_semver_into_versioned_release_notes(self):
+        output = Path(self.tmp.name) / 'new-version-bundle'
+        report = software_release.build(self.root, 'v1.0.1', self.commit,
+                                        Path('RELEASE_NOTES_TEMPLATE.md'), output)
+        notes = (output / 'RELEASE_NOTES_v1.0.1.md').read_text(encoding='utf-8')
+        self.assertEqual(report['version'], 'v1.0.1')
+        self.assertIn('# OpenPreprint Kit software v1.0.1', notes)
+        self.assertIn('gh release verify v1.0.1', notes)
+        self.assertNotIn('{{VERSION}}', notes)
+        manifest = json.loads((output / software_release.MANIFEST).read_text(encoding='utf-8'))
+        self.assertEqual(manifest['release_notes']['sha256'],
+                         hashlib.sha256(notes.encode('utf-8')).hexdigest())
+
+    def test_release_version_is_stable_semver_only(self):
+        for version in ('v0.1.0', 'v1.0.1', 'v12.34.56'):
+            with self.subTest(version=version):
+                self.assertEqual(software_release.validate_version(version), version)
+        for version in ('v0.0.0', '1.0.0', 'v1.0', 'v01.0.0', 'v1.0.0-rc.1', 'v1.0.0;echo bad'):
+            with self.subTest(version=version):
+                with self.assertRaisesRegex(ValueError, 'nonzero stable'):
+                    software_release.validate_version(version)
 
     def test_build_refuses_to_overwrite_existing_bundle(self):
         self.build()
@@ -154,6 +179,16 @@ class SoftwareReleaseTests(unittest.TestCase):
         workflow = yaml.load(workflow_path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
         self.assertEqual(set(workflow['on']), {'workflow_dispatch'})
         self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['publish']['default'], 'false')
+        self.assertEqual(workflow['on']['workflow_dispatch']['inputs']['release_version']['type'], 'string')
+        self.assertTrue(workflow['on']['workflow_dispatch']['inputs']['release_version']['required'])
+        self.assertEqual(workflow['jobs']['build-candidate']['env']['VERSION'], '${{ inputs.release_version }}')
+        self.assertEqual(workflow['jobs']['publish']['env']['VERSION'], '${{ inputs.release_version }}')
+        candidate_steps = workflow['jobs']['build-candidate']['steps']
+        validation_index = next(i for i, step in enumerate(candidate_steps)
+                                if step.get('name') == 'Validate the requested stable SemVer before release operations')
+        dependency_index = next(i for i, step in enumerate(candidate_steps)
+                                if step.get('name') == 'Install hash-locked dependencies')
+        self.assertGreater(validation_index, dependency_index)
         self.assertEqual(workflow['permissions'], {'contents':'read','checks':'read'})
         self.assertEqual(workflow['jobs']['build-candidate']['permissions'],
                          {'contents':'read','checks':'read'})
@@ -168,7 +203,7 @@ class SoftwareReleaseTests(unittest.TestCase):
         check_step = next(step for step in candidate_steps if step.get('name') ==
                           'Require all mandatory CI checks on this exact main SHA')
         preflight_step = next(step for step in candidate_steps if step.get('name') ==
-                              'Confirm publication preconditions without changing repository settings')
+                              'Confirm unused version preconditions without changing repository settings')
         self.assertEqual(check_step['env']['GH_TOKEN'], '${{ github.token }}')
         self.assertEqual(preflight_step['env']['GH_TOKEN'], '${{ secrets.OPK_ADMIN_READ_TOKEN }}')
         check_script = check_step['run']
@@ -182,8 +217,8 @@ class SoftwareReleaseTests(unittest.TestCase):
             self.assertIn(context, check_script)
 
     def test_publishing_waits_for_offline_verify_and_anonymous_readback(self):
-        workflow = yaml.load((ROOT / '.github' / 'workflows' / 'software-release.yml').read_text(encoding='utf-8'),
-                             Loader=yaml.BaseLoader)
+        workflow_text = (ROOT / '.github' / 'workflows' / 'software-release.yml').read_text(encoding='utf-8')
+        workflow = yaml.load(workflow_text, Loader=yaml.BaseLoader)
         jobs = workflow['jobs']
         self.assertEqual(jobs['fresh-offline-verify']['needs'], 'build-candidate')
         offline = next(step for step in jobs['fresh-offline-verify']['steps'] if step.get('name') ==
@@ -193,26 +228,28 @@ class SoftwareReleaseTests(unittest.TestCase):
         publish = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                        'Create draft and compare exact release assets')['run']
         make_public = next(step for step in jobs['publish']['steps'] if step.get('name') ==
-                           'Publish the verified draft as immutable v1.0.0')['run']
+                           'Publish the verified draft as an immutable Release')['run']
         publish_verify_step = next(step for step in jobs['publish']['steps'] if step.get('name') ==
-                                   'Publish the verified draft as immutable v1.0.0')
+                                   'Publish the verified draft as an immutable Release')
         readback = next(step for step in jobs['publish']['steps'] if step.get('name') ==
                         'Verify public metadata and anonymously download every asset')['run']
         self.assertEqual(publish_verify_step['shell'], 'bash')
         self.assertIn('git/refs', publish)
-        self.assertIn("ref=refs/tags/v1.0.0", publish)
+        self.assertIn('ref=refs/tags/$VERSION', publish)
+        self.assertIn('gh release create "$VERSION"', publish)
         self.assertIn('--verify-tag', publish)
         self.assertNotIn('--target', publish)
         self.assertLess(publish.index('git/refs'), publish.index('gh release create'))
         self.assertIn('--verify-tag', publish[publish.index('python scripts/software_release.py verify'):])
         self.assertLess(make_public.index('--verify-tag'),
-                        make_public.index('gh release edit v1.0.0 --draft=false'))
-        self.assertLess(make_public.index('gh release edit v1.0.0 --draft=false'),
-                        make_public.index('gh release verify v1.0.0'))
+                        make_public.index('gh release edit "$VERSION" --draft=false'))
+        self.assertLess(make_public.index('gh release edit "$VERSION" --draft=false'),
+                        make_public.index('gh release verify "$VERSION"'))
         self.assertIn('for delay in 0 2 5 10 20', make_public)
         self.assertIn('Release attestation is not available yet', make_public)
         self.assertIn('preserve it and inspect verification manually', make_public)
         self.assertIn('software_release.py verify-public', readback)
+        self.assertNotIn('v1.0.0', workflow_text)
 
     def test_timestamp_and_sums_bind_the_bundle_and_detect_asset_changes(self):
         self.build()
