@@ -105,7 +105,14 @@ try {
         if not isinstance(snapshot, dict):
             raise ValueError('invalid Windows security descriptor response')
         return snapshot
-    except (OSError, subprocess.SubprocessError, UnicodeError, json.JSONDecodeError, TypeError):
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            'cannot inspect Windows security descriptor '
+            f'(invalid PowerShell JSON: {exc.msg} at offset {exc.pos})'
+        ) from None
+    except UnicodeError:
+        raise ValueError('cannot inspect Windows security descriptor (invalid PowerShell text encoding)') from None
+    except (OSError, subprocess.SubprocessError, TypeError):
         raise ValueError('cannot inspect Windows security descriptor') from None
 
 
