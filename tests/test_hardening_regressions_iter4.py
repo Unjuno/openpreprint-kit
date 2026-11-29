@@ -55,6 +55,18 @@ class Iteration4FixTests(unittest.TestCase):
                     pr.create_bundle(output, None, None)
             self.assertFalse(output.exists())
 
+    def test_pdf_validation_uses_race_safe_byte_snapshot(self):
+        import pdf_validation
+        with tempfile.TemporaryDirectory() as td:
+            pdf = Path(td) / "paper.pdf"
+            pdf.write_bytes(b"%PDF-1.4\nnot-relevant")
+            with mock.patch.object(pdf_validation, "safe_read_bytes",
+                                   side_effect=OSError("reparse-point race")) as safe_read:
+                with self.assertRaisesRegex(ValueError, "could not be read safely"):
+                    pdf_validation.inspect_pdf(pdf)
+            safe_read.assert_called_once_with(pdf.parent, pdf.name,
+                                              pdf_validation.MAX_PDF_BYTES)
+
     def test_raced_metadata_cannot_leak_outside_file(self):
         import prepare_release as pr
         with tempfile.TemporaryDirectory() as td:

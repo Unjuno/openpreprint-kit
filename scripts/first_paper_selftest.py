@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-from pdf_validation import inspect_pdf
+from pdf_validation import inspect_pdf_bytes
 from research_package import safe_read_bytes
 from verify_research import MAX_FILES, MAX_SINGLE_BYTES, MAX_TOTAL_BYTES, path_ok
 from verify_release import verify as verify_bundle
@@ -186,7 +186,8 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
     validate_input_tree(manuscript)
     if paper.is_symlink() or not paper.is_file():
         raise ValueError('paper PDF must be a real, non-symlink file')
-    paper_bytes, pages = inspect_pdf(paper)
+    paper_bytes = safe_read_bytes(paper.parent, paper.name, 25 * 1024 * 1024)
+    paper_size, pages = inspect_pdf_bytes(paper_bytes)
 
     with tempfile.TemporaryDirectory(prefix='opk-first-paper-') as location:
         workspace = Path(location)
@@ -205,7 +206,9 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
         copy_manuscript_file(manuscript, 'LICENSE-NOTICE.txt', root / 'supplements' / 'LICENSE-NOTICE.txt')
         copy_manuscript_file(manuscript, 'research-assets.yaml', root / 'research-assets.yaml')
         copy_manuscript_file(manuscript, 'preprint.yaml', root / 'preprint.yaml')
-        copy_regular(paper, root / 'paper' / 'paper.pdf')
+        paper_destination = root / 'paper' / 'paper.pdf'
+        paper_destination.parent.mkdir(parents=True, exist_ok=True)
+        paper_destination.write_bytes(paper_bytes)
 
         baseline = subprocess.run(
             [sys.executable, str(root / 'analysis' / 'summarize_ci.py'),
@@ -223,12 +226,13 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
         # User explicitly confirmed author display name, licence and v1. This
         # software can check the declaration, not the account holder's identity.
         config_path = root / 'preprint.yaml'
-        approved_text = config_path.read_text(encoding='utf-8')
+        approved_text = safe_read_bytes(root, 'preprint.yaml', MAX_SINGLE_BYTES).decode('utf-8')
         metadata = safe_load_unique(approved_text)
         if (not isinstance(metadata, dict) or metadata.get('authors') != [{'name': CONFIRMED_AUTHOR, 'orcid': None}]
                 or metadata.get('license') != CONFIRMED_LICENSE or metadata.get('version') != CONFIRMED_VERSION):
             raise ValueError('first-paper author, license or version differs from approved publication metadata')
-        asset_declaration = safe_load_unique((root / 'research-assets.yaml').read_text(encoding='utf-8'))
+        asset_declaration = safe_load_unique(
+            safe_read_bytes(root, 'research-assets.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
         if (not isinstance(asset_declaration, dict)
                 or any(item.get('license') != CONFIRMED_LICENSE
                        for item in asset_declaration.get('public_assets', [])
@@ -288,8 +292,8 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
             'baseline_commit': PINNED_BASELINE,
             'baseline_tests': summary['tests'],
             'baseline_modules': len(summary['modules']),
-            'paper_pdf_sha256': digest_file(paper),
-            'paper_pdf_bytes': paper_bytes,
+            'paper_pdf_sha256': hashlib.sha256(paper_bytes).hexdigest(),
+            'paper_pdf_bytes': paper_size,
             'paper_pdf_pages': pages,
             'manifest_sha256': digest_file(root / 'bundle' / 'manifest.json'),
             'public_research_assets': len(assets['entries']),

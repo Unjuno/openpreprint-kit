@@ -21,7 +21,7 @@ import sys
 import urllib.parse
 
 from first_paper_selftest import (DEFAULT_MANUSCRIPT, ROOT, copy_manuscript_file,
-                                  copy_manuscript_tree, copy_regular, digest_file, perform)
+                                  copy_manuscript_tree, digest_file, perform)
 from pilot import GitHub, _files, _get, _same
 from preflight import preflight, require_immutable, validate_repository
 from research_package import collect, safe_read_bytes
@@ -62,19 +62,24 @@ def _stage(paper: Path, source: Path) -> list[str]:
         copy_manuscript_file(manuscript, name, source / name)
     for name in ('paper.md', 'LICENSE-NOTICE.txt'):
         copy_manuscript_file(manuscript, name, source / 'supplements' / name)
-    metadata = safe_load_unique((source / 'preprint.yaml').read_text(encoding='utf-8'))
+    metadata = safe_load_unique(safe_read_bytes(source, 'preprint.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
     if (not isinstance(metadata, dict)
             or metadata.get('authors') != [{'name': 'Unjuno', 'orcid': None}]
             or metadata.get('license') != 'CC-BY-4.0'
             or metadata.get('version') != VERSION):
         raise ValueError('staged manuscript metadata differs from the approved author/license/version')
-    declaration = safe_load_unique((source / 'research-assets.yaml').read_text(encoding='utf-8'))
+    declaration = safe_load_unique(safe_read_bytes(source, 'research-assets.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
     if (not isinstance(declaration, dict)
             or any(item.get('license') != 'CC-BY-4.0'
                    for item in declaration.get('public_assets', [])
                    if isinstance(item, dict) and item.get('role') == 'supplementary')):
         raise ValueError('staged supplementary asset license differs from the approved license')
-    copy_regular(paper, source / 'paper' / 'paper.pdf')
+    paper_bytes = safe_read_bytes(paper.parent, paper.name, 25 * 1024 * 1024)
+    from pdf_validation import inspect_pdf_bytes
+    inspect_pdf_bytes(paper_bytes)
+    paper_destination = source / 'paper' / 'paper.pdf'
+    paper_destination.parent.mkdir(parents=True, exist_ok=True)
+    paper_destination.write_bytes(paper_bytes)
     research = collect(source)
     if research is None or len(research[0]) != 7:
         raise ValueError('first paper must contain exactly seven approved public inputs')

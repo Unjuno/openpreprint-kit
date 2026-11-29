@@ -37,9 +37,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from acceptance import run
 from first_paper_publish import _commit_inputs, require_template_origin
 from first_paper_selftest import (copy_manuscript_file, copy_manuscript_tree,
-                                  copy_regular, digest_file, validate_input_tree)
+                                  digest_file, validate_input_tree)
 from observation import download_bundle
-from pdf_validation import inspect_pdf
+from pdf_validation import inspect_pdf, inspect_pdf_bytes
 from pilot import GitHub, _files, _get, _same
 from preflight import preflight, require_immutable, validate_repository
 from preserve import pack, restore
@@ -76,7 +76,7 @@ def read_metadata(manuscript: Path, expected: dict) -> dict:
 
 
 def expected_assets_in(stage_dir: Path) -> list[str]:
-    assets = safe_load_unique((stage_dir / 'research-assets.yaml').read_text(encoding='utf-8'))
+    assets = safe_load_unique(safe_read_bytes(stage_dir, 'research-assets.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
     if not isinstance(assets, dict) or not isinstance(assets.get('public_assets'), list):
         raise ValueError('research-assets.yaml malformed')
     seen, declared = set(), []
@@ -109,10 +109,14 @@ def stage(manuscript: Path, paper_pdf: Path, source: Path, metadata: dict) -> tu
     copy_manuscript_file(manuscript, 'research-assets.yaml', source / 'research-assets.yaml')
     copy_manuscript_file(manuscript, 'paper.md', source / 'supplements' / 'paper.md')
     copy_manuscript_file(manuscript, 'LICENSE-NOTICE.txt', source / 'supplements' / 'LICENSE-NOTICE.txt')
-    staged_metadata = safe_load_unique((source / 'preprint.yaml').read_text(encoding='utf-8'))
+    staged_metadata = safe_load_unique(safe_read_bytes(source, 'preprint.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
     if staged_metadata != metadata:
         raise ValueError('manuscript metadata changed after validation; refusing publication staging')
-    copy_regular(paper_pdf, source / 'paper' / 'paper.pdf')
+    paper_bytes = safe_read_bytes(paper_pdf.parent, paper_pdf.name, 25 * 1024 * 1024)
+    inspect_pdf_bytes(paper_bytes)
+    paper_destination = source / 'paper' / 'paper.pdf'
+    paper_destination.parent.mkdir(parents=True, exist_ok=True)
+    paper_destination.write_bytes(paper_bytes)
     copied_files = copied_bytes = 0
     for area in ('data', 'analysis'):
         count, size = copy_manuscript_tree(
@@ -188,7 +192,7 @@ def execute(manuscript: Path, version: str, repository: str, new_repo: bool,
     try:
         validate_input_tree(manuscript)
         metadata = read_metadata(manuscript, {'version': version})
-        paper_bytes, pages = inspect_pdf(paper_pdf)
+        paper_size, pages = inspect_pdf(paper_pdf)
         report['paper_pages'] = pages
 
         policy = load_policy(policy_path)
@@ -367,12 +371,16 @@ def main() -> int:
                 raise ValueError('paper PDF SHA-256 mismatch')
             validate_input_tree(a.manuscript)
             metadata = read_metadata(a.manuscript, {'version': a.version})
-            paper_bytes, pages = inspect_pdf(paper_pdf)
-            paper_sha = a.paper_sha256 or sha256_file(paper_pdf)
+            paper_bytes = safe_read_bytes(paper_pdf.parent, paper_pdf.name, 25 * 1024 * 1024)
+            paper_size, pages = inspect_pdf_bytes(paper_bytes)
+            paper_sha = a.paper_sha256 or hashlib.sha256(paper_bytes).hexdigest()
             stage_dir = a.out / 'stage'
             if stage_dir.exists():
                 shutil.rmtree(stage_dir)
             names, _ = stage(a.manuscript, paper_pdf, stage_dir, metadata)
+            staged_paper = safe_read_bytes(stage_dir, 'paper/paper.pdf', 25 * 1024 * 1024)
+            if hashlib.sha256(staged_paper).hexdigest() != paper_sha:
+                raise ValueError('paper fingerprint changed during staging')
             asset_sha = validate_assets_in(stage_dir)
             scripts_out = stage_dir / 'scripts'
             shutil.copytree(ROOT / 'scripts', scripts_out,

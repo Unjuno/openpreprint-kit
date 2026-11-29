@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject
+from research_package import safe_read_bytes
 
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PAGES = 500
@@ -96,11 +97,12 @@ def inspect_pdf_bytes(data: bytes) -> tuple[int, int]:
 
 def inspect_pdf(path: Path) -> tuple[int, int]:
     """Read a bounded regular file and validate the exact bytes that were read."""
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("PDF must be a regular non-symlink file")
     try:
-        with path.open("rb") as stream:
-            data = stream.read(MAX_PDF_BYTES + 1)
+        data = safe_read_bytes(path.parent, path.name, MAX_PDF_BYTES)
+    except ValueError as exc:
+        if 'exceeds the permitted byte limit' in str(exc):
+            raise ValueError("PDF file must be nonempty and at most 25 MiB") from None
+        raise ValueError("PDF could not be read safely") from None
     except OSError:
         raise ValueError("PDF could not be read safely") from None
     return inspect_pdf_bytes(data)
