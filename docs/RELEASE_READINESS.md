@@ -36,7 +36,7 @@ The local change set hardens Windows private observation signing ACL checks, use
 | T1 — required features | **UNKNOWN for release** | Full Windows suite and affected regressions pass on tested source commit `2923c55…`; exact hosted release source is not fixed. |
 | T2 — Python/OS matrix | **UNKNOWN** | Exact patched source still needs Python 3.10/3.12 on applicable Linux, Windows and macOS CI. Local suite recorded 21 documented environment-specific skips. |
 | T3 — no unresolved CRITICAL/HIGH defect | **UNKNOWN** | Several boundary findings were repaired and regression-tested. The managed security scan did not run, and the unpushed patch has not received exact-head review/CI. |
-| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **UNKNOWN** | Candidate run 46296817234 passed only for old main `d709a38…`; rebuild and fresh offline verification are required for the repair SHA. |
+| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **UNKNOWN** | Local candidate from `3ccf5ef…` passed bundle verification, RFC 3161/CA/CRL checks and offline ZIP restore (566 members). Its archive SHA-256 is `532da8e1…00803e`, manifest SHA-256 `9cc4937a…adddcc5`. No exact-final-main GitHub attestation, immutable Release or anonymous readback exists. The hosted run `46296817234` targets old `d709a38…`. |
 | T5 — Lean and differential vectors | **UNKNOWN** | Old main succeeded; no exact repaired-source CI result exists. |
 | T6 — release/version consistency | **FAIL for `v1.0.0`** | The requested tag is occupied by an immutable older source. It cannot be reused. |
 | T7 — exact final main and distribution | **BLOCKED** | The local repair has no PR head or final main SHA. |

@@ -41,7 +41,7 @@ The complete local Windows suite passed on commit `2923c554e4d456da9828cf3de11fd
 ## Open findings / limits
 
 1. The managed Codex Security diff scan did not run: its service rejected the worktree because it could not resolve a non-bare Git `HEAD`. Per the security tool's operating instructions, this was not replaced with a shell-authored scan result. Manual review and repository CodeQL evidence are separate; no claim of completed automated independent security assessment is made.
-2. The fixed code has not yet run on GitHub Actions or on Linux/macOS. The successful 9/9 main checks and candidate run `46296817234` target the pre-fix `d709a38` SHA, not this branch.
+2. The fixed code has not yet run on GitHub Actions or on Linux/macOS. A local source candidate was timestamped and restored offline at `3ccf5ef…`, but this is not hosted CI, an attestation, public immutable release, or anonymous readback. The successful 9/9 main checks and candidate run `46296817234` target pre-fix `d709a38`.
 3. The 482-test local Windows suite completed. Windows 11 is one physical environment and does not substitute for hosted Windows Server/macOS/Linux runs; 21 local tests were skipped for documented platform/privilege reasons.
 4. The source tag `v1.0.0` is occupied by an immutable older build. A new release needs a new version and explicit owner approval of that exact version. No tag or Release was created by this audit.
 5. Issue #5 currently records G0–G5 PARTIAL and G6–G7 BLOCKED, with independence UNPROVEN. Technical fixes do not complete G0–G7.

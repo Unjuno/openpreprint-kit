@@ -28,6 +28,10 @@ The 21 skips are environment-specific: POSIX shell/permission tests are not appl
 3. Generic publication refuses a preprint metadata change between validation and staging.
 4. Release PDF validation, first-paper self-application, and publisher staging now parse and stage the same bounded byte snapshot. The report hashes the bytes actually staged, and generic publication verifies the staged bytes against the owner-retained fingerprint.
 
+## Local technical candidate (not published)
+
+Source commit `3ccf5efeb890da6935801305da82f683a142b4fe` was packaged as a local-only `v1.0.1` candidate because the immutable `v1.0.0` tag is already attached to older source. The candidate bundle verified with the pinned TSA CA and signed current CRL. TSA statement time: `2026-11-29T21:12:10Z`; RFC 3161 accuracy remains unknown, and authorship/public availability are not proven. Archive SHA-256 `532da8e189610df070d9b29968beb96bf731d33ff248023bba921a7f5200803e`; manifest SHA-256 `9cc4937a6d4c8ddc069ebbe0d18bbe7631816983fd8ee38c787255833adddcc5`. With proxy variables removed, local verification passed and the source ZIP restored to a temporary directory with CRC and required-file checks (566 members). The bundle was not uploaded, tagged, or published; this version is not approved for release. GitHub attestation and anonymous readback were not performed.
+
 ## Next proof boundary
 
 The patch still needs a PR, required hosted checks on its exact head, post-merge required checks on the final main SHA, and an exact-SHA candidate build plus fresh-runner offline verification. The previous candidate run 46296817234 and its TSA artifact target the old `d709a38` source and do not verify these repairs.
