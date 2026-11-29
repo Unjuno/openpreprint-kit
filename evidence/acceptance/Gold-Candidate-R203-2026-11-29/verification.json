@@ -1,0 +1,16 @@
+{
+  "candidate_id": "R203",
+  "zip": "Gold-Candidate-2026-11-29-R203-technical-audit-main-4442d40.zip",
+  "zip_sha256": "e61d7e66e856bc183c3d177bbf79f42791962b4606c8689a8401ea51b0e4625d",
+  "sidecar_matches": true,
+  "zip_members": 336,
+  "sha256sum_entries": 335,
+  "offline_restore": "PASS",
+  "crc": "PASS",
+  "manifest_inputs_verified": 333,
+  "fixed_main_sha": "4442d403fcc00a72c08534ca1b69451cd28cea71",
+  "decision": "NO-GO for current-source v1.0.0; existing v1.0.0 is immutable on older source and may not be changed or reused.",
+  "restored_at_utc": "2026-11-29T14:59:10Z",
+  "verification_method": "ZIP CRC + safe member path audit + SHA256SUMS membership/content validation excluding the SHA256SUMS self-reference + manifest input validation + offline extraction and re-hash; ZIP SHA computed independently with PowerShell Get-FileHash",
+  "powershell_get_file_hash_sha256": "e61d7e66e856bc183c3d177bbf79f42791962b4606c8689a8401ea51b0e4625d"
+}

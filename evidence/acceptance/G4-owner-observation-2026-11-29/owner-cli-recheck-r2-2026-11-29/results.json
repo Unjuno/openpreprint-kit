@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "source": "existing G4 evidence; read-only verification",
+  "environment": "Windows 11 owner-managed host; CPython 3.12.10; process-local Git for Windows OpenSSL PATH",
+  "independence": "UNPROVEN",
+  "setup_attempts_not_counted": [
+    "OpenSSL missing from initial shell PATH",
+    "wrong-CA negative-test fixture was initially paired with the correct policy pin"
+  ],
+  "trust_material_sha256": {
+    "policy": "7a92c225b9ef84ce5c68e86a4868b6704cf165fe7618a34b39753c87163c4783",
+    "ca": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "crl": "13d85acc0dd6a7ace445822b09dcba0de4236e84d60494dcbe6d7a6c97031935"
+  },
+  "results": [
+    {
+      "label": "paper-v1",
+      "repository": "Unjuno/openpreprint-kit-paper",
+      "version": "v1",
+      "exit_code": 0,
+      "stdout": "{\n  \"observation_accuracy_microseconds\": null,\n  \"observation_timestamp\": \"VERIFIED\",\n  \"observation_tsa_time_utc\": \"2026-11-28T20:10:19+00:00\",\n  \"observed_interval_end_utc\": \"2026-11-28T20:10:19.069225+00:00\",\n  \"observed_interval_start_utc\": \"2026-11-28T20:10:11.179254+00:00\",\n  \"observer_key_sha256\": \"ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007\",\n  \"public_observation\": \"WITNESS_CLAIM_NOT_FIRST_PUBLICATION_PROOF\",\n  \"repository\": \"Unjuno/openpreprint-kit-paper\",\n  \"signature\": \"VERIFIED\",\n  \"status\": \"PASS\",\n  \"timestamp\": \"VERIFIED\",\n  \"version\": \"v1\"\n}",
+      "stderr": "",
+      "command": [
+        "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "scripts/observation.py",
+        "verify",
+        "--observation",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\paper-v1",
+        "--public-key",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\witness-public.pem",
+        "--expected-public-key-sha256",
+        "ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007",
+        "--expected-repository",
+        "Unjuno/openpreprint-kit-paper",
+        "--expected-version",
+        "v1",
+        "--policy",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\owner-cli-recheck-r2-2026-11-29\\timestamp-policy.json",
+        "--require-observation-timestamp"
+      ]
+    },
+    {
+      "label": "paper-v2",
+      "repository": "Unjuno/openpreprint-kit-paper",
+      "version": "v2",
+      "exit_code": 0,
+      "stdout": "{\n  \"observation_accuracy_microseconds\": null,\n  \"observation_timestamp\": \"VERIFIED\",\n  \"observation_tsa_time_utc\": \"2026-11-28T20:10:50+00:00\",\n  \"observed_interval_end_utc\": \"2026-11-28T20:10:50.184721+00:00\",\n  \"observed_interval_start_utc\": \"2026-11-28T20:10:41.250001+00:00\",\n  \"observer_key_sha256\": \"ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007\",\n  \"public_observation\": \"WITNESS_CLAIM_NOT_FIRST_PUBLICATION_PROOF\",\n  \"repository\": \"Unjuno/openpreprint-kit-paper\",\n  \"signature\": \"VERIFIED\",\n  \"status\": \"PASS\",\n  \"timestamp\": \"VERIFIED\",\n  \"version\": \"v2\"\n}",
+      "stderr": "",
+      "command": [
+        "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "scripts/observation.py",
+        "verify",
+        "--observation",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\paper-v2",
+        "--public-key",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\witness-public.pem",
+        "--expected-public-key-sha256",
+        "ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007",
+        "--expected-repository",
+        "Unjuno/openpreprint-kit-paper",
+        "--expected-version",
+        "v2",
+        "--policy",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\owner-cli-recheck-r2-2026-11-29\\timestamp-policy.json",
+        "--require-observation-timestamp"
+      ]
+    },
+    {
+      "label": "robustness-v1.0.0",
+      "repository": "Unjuno/openpreprint-kit-robustness-eval",
+      "version": "v1.0.0",
+      "exit_code": 0,
+      "stdout": "{\n  \"observation_accuracy_microseconds\": null,\n  \"observation_timestamp\": \"VERIFIED\",\n  \"observation_tsa_time_utc\": \"2026-11-28T20:11:05+00:00\",\n  \"observed_interval_end_utc\": \"2026-11-28T20:11:05.510374+00:00\",\n  \"observed_interval_start_utc\": \"2026-11-28T20:11:00.571921+00:00\",\n  \"observer_key_sha256\": \"ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007\",\n  \"public_observation\": \"WITNESS_CLAIM_NOT_FIRST_PUBLICATION_PROOF\",\n  \"repository\": \"Unjuno/openpreprint-kit-robustness-eval\",\n  \"signature\": \"VERIFIED\",\n  \"status\": \"PASS\",\n  \"timestamp\": \"VERIFIED\",\n  \"version\": \"v1.0.0\"\n}",
+      "stderr": "",
+      "command": [
+        "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "scripts/observation.py",
+        "verify",
+        "--observation",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\robustness-v1.0.0",
+        "--public-key",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\witness-public.pem",
+        "--expected-public-key-sha256",
+        "ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007",
+        "--expected-repository",
+        "Unjuno/openpreprint-kit-robustness-eval",
+        "--expected-version",
+        "v1.0.0",
+        "--policy",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\owner-cli-recheck-r2-2026-11-29\\timestamp-policy.json",
+        "--require-observation-timestamp"
+      ]
+    },
+    {
+      "label": "robustness-v2.0.1",
+      "repository": "Unjuno/openpreprint-kit-robustness-eval",
+      "version": "v2.0.1",
+      "exit_code": 0,
+      "stdout": "{\n  \"observation_accuracy_microseconds\": null,\n  \"observation_timestamp\": \"VERIFIED\",\n  \"observation_tsa_time_utc\": \"2026-11-28T20:11:18+00:00\",\n  \"observed_interval_end_utc\": \"2026-11-28T20:11:18.143337+00:00\",\n  \"observed_interval_start_utc\": \"2026-11-28T20:11:13.209364+00:00\",\n  \"observer_key_sha256\": \"ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007\",\n  \"public_observation\": \"WITNESS_CLAIM_NOT_FIRST_PUBLICATION_PROOF\",\n  \"repository\": \"Unjuno/openpreprint-kit-robustness-eval\",\n  \"signature\": \"VERIFIED\",\n  \"status\": \"PASS\",\n  \"timestamp\": \"VERIFIED\",\n  \"version\": \"v2.0.1\"\n}",
+      "stderr": "",
+      "command": [
+        "C:\\Users\\junny\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "scripts/observation.py",
+        "verify",
+        "--observation",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\robustness-v2.0.1",
+        "--public-key",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\witness-public.pem",
+        "--expected-public-key-sha256",
+        "ea283c857ed4cc7963cb1f43767d2974b90e75fa01b67b5f151d56e6e5e3c007",
+        "--expected-repository",
+        "Unjuno/openpreprint-kit-robustness-eval",
+        "--expected-version",
+        "v2.0.1",
+        "--policy",
+        "C:\\Users\\junny\\Documents\\Codex\\2026-11-15\\files-mentioned-by-the-user-opk\\opk-pr80-readiness-refresh\\work\\technical-release-policy-20261129\\evidence\\acceptance\\G4-owner-observation-2026-11-29\\owner-cli-recheck-r2-2026-11-29\\timestamp-policy.json",
+        "--require-observation-timestamp"
+      ]
+    }
+  ]
+}

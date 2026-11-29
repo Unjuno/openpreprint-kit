@@ -1,0 +1,37 @@
+case  1 PASS  PDF改変 (bundle integrity)  checksum/size mismatch: paper.pdf; SHA256SUMS does not match the manifest and assets; metadata paper_sha256 is inconsistent with paper.pdf; research catalog is 
+case  2 PASS  データ改変 (a: verify)  checksum/size mismatch: research-assets.tar; SHA256SUMS does not match the manifest and assets; research member checksum mismatch: data/test-counts.csv
+case  2 PASS  データ改変 (b: TSA imprint) — variant  invalid RFC 3161 evidence: timestamp imprint does not match the expected SHA-256 digest
+case  3 PASS  コード改変 (a: verify)  checksum/size mismatch: research-assets.tar; SHA256SUMS does not match the manifest and assets; research member checksum mismatch: analysis/summarize_ci.py
+case  3 PASS  コード改変 (b: TSA imprint) — variant  invalid RFC 3161 evidence: timestamp imprint does not match the expected SHA-256 digest
+case  4 PASS  manifest改変 (a: verify)  checksum/size mismatch: CITATION.cff; SHA256SUMS does not match the manifest and assets
+case  4 PASS  manifest改変 (b: TSA imprint) — variant  invalid RFC 3161 evidence: timestamp imprint does not match the expected SHA-256 digest
+case  5 PASS  資産欠落 (citation.bib 欠落)  unexpected bundle contents; missing=['citation.bib'], extra=['timestamp.tsq', 'timestamp.tsr']
+case  6 PASS  余計なファイル (extra.txt)  unexpected bundle contents; missing=[], extra=['extra.txt', 'timestamp.tsq', 'timestamp.tsr']
+case  7 PASS  別リポジトリ  source identity mismatch: release does not declare requested repository/version
+case  8 PASS  別版 (v2 扱い)  source identity mismatch: release does not declare requested repository/version
+case  9 PASS  誤CA指紋  CA bundle SHA-256 does not match the independently trusted pin
+case 10 PASS  誤policy OID  invalid RFC 3161 evidence: timestamp policy OID mismatch
+case 11 PASS  nonce不一致  invalid RFC 3161 evidence: timestamp request/response nonce or certificate request mismatch
+case 12 PASS  署名偽造  OpenSSL verification failed: Using configuration from /usr/ssl/openssl.cnf
+100000000A000000:error:030000EA:digital envelope routines:EVP_PKEY_verify:provider si
+case 13 PASS  失効TSA  OpenSSL verification failed: Using configuration from /usr/ssl/openssl.cnf
+100000000A000000:error:17800064:time stamp routines:ts_verify_cert:certificate verify
+case 14 PASS  期限切れTSA  OpenSSL verification failed: Using configuration from /usr/ssl/openssl.cnf
+100000000A000000:error:17800064:time stamp routines:ts_verify_cert:certificate verify
+case 15 PASS  古いCRL  verify_digest rejected stale CRL: OpenSSL verification failed: Using configuration from /usr/ssl/openssl.cnf
+100000000A000000:error:17800064:time stamp routines
+case 16 PASS  ZIPパストラバーサル  unexpected, duplicate, or unsafe archive member
+case 17 PASS  重複member  unexpected, duplicate, or unsafe archive member
+case 18 PASS  symlink member  compressed, encrypted, linked, or oversized archive member
+case 19 PASS  誤観測鍵  external-witness Ed25519 signature does not verify
+case 20 PASS  観測後の再署名  witness assertion does not match fetched content
+{
+  "total": 23,
+  "passes": 23,
+  "fails": 0,
+  "false_accepts": 0
+}
+
+--- STDERR ---
+C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\zipfile\__init__.py:1611: UserWarning: Duplicate name: 'preservation.json'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)

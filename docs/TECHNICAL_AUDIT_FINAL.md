@@ -1,84 +1,76 @@
-# OpenPreprint Kit — Technical Audit
+# OpenPreprint Kit — Technical Audit Final (current readback)
 
-**Readback:** 2026-11-29 JST. **Scope:** internal technical review of the OpenPreprint Kit software and the published `v1.0.0` distribution. This is not an independent human audit, scholarly review, or preservation certification.
-
-**Published source:** `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. **Release:** immutable `v1.0.0`, Release ID `462307265`. The Release and its six immutable assets were verified and are not modified by this follow-up. The current working branch contains a post-release fix and evidence corrections; these changes are not included in the Release.
+**Readback:** 2026-11-29 JST. **Current Kit main:** `4442d403fcc00a72c08534ca1b69451cd28cea71`. **Existing Kit Release:** immutable `v1.0.0`, Release ID `462307265`, source/tag target `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. This audit distinguishes the latest source candidate from the already published immutable Release. It does not amend or replace the Release.
 
 ## Decision
 
-**Technical completion: NO-GO.** The published source has a confirmed MEDIUM private-key cleanup race (H3). A fix with focused Windows and Linux regressions is present in the follow-up working tree, but it is not in the immutable `v1.0.0` source and has not passed full hosted CI. The full repository security review is incomplete. The immutable Release also has a stale attached release-notes asset and its publication workflow's first run ended in failure before later read-only verification succeeded.
+**The requested `v1.0.0` technical release is NO-GO as a current-source release.** The immutable tag already exists on older source that contains a confirmed MEDIUM private-key cleanup race and has a stale attached notes asset. The fix is on current main, whose CI passes, but the current main SHA has not been packaged, timestamped, and distributed as a new software Release. The publication workflow hard-codes `v1.0.0` and its preflight correctly rejects an occupied version. T3 also remains UNKNOWN because the complete security audit did not finish. A duplicate or mutated immutable tag is prohibited.
 
-## H / T / D / C / U findings
+The repo did publish `v1.0.0` on 2026-11-29. This report does **not** claim that the publication satisfied the subsequently defined T1–T7 acceptance policy. In particular, the policy's pre-release gate was not satisfied for the exact published source.
 
-### H1 — Source, tag, and distribution identity
+## Fixed-source evidence
 
-- **H:** The public tag must bind to the reviewed source, and the source archive and assets must match recorded digests.
-- **T:** Read back the GitHub tag, immutable Release, attestation and each asset; download anonymously and compare digests; restore the archive offline.
-- **D:** Tag `v1.0.0` resolves to `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Release ID `462307265` is published and immutable. Source ZIP SHA-256: `c234c39e8c1e312e92f8dfbea82a294079235d283838503f3540227e96b09e4f`. All six anonymous asset downloads, six asset verification checks, the signed attestation, and a fresh-runner offline restore passed after attestation propagation. Machine-readable evidence is in [`software-release-v1.0.0-2026-11-29`](../evidence/acceptance/software-release-v1.0.0-2026-11-29/README.md).
-- **C:** Source/tag/asset cryptographic identity and anonymous readback are evidenced for the published release.
-- **U:** These checks do not prove authorship, first-publication time, or future availability. The attached `RELEASE_NOTES_v1.0.0.md` describes pre-publication state and is not factually current.
+- Kit main is `4442d403fcc00a72c08534ca1b69451cd28cea71`, after merged PR #85 and PR #86. Kit has no OPEN PRs. PR #86 head `b9733bcaa51956a4dedef84c6ab020990f36bf18` aligned both CodeQL action references with the repository's selected-action allowlist; all checks passed before merge.
+- Post-merge required CI is 9/9 success: audit; Validate Python 3.10/3.12; Windows regression Python 3.10/3.12; macOS regression Python 3.10/3.12; Lean; CodeQL Python. Main-push runs: Quality `46268957233`, Validate `46268957384`, Lean `46268957237`, CodeQL Python `46268957259`.
+- Each matrix job ran 466 tests with 0 failures and 0 errors. Results: Windows 3.10 449 passed/17 skipped; Windows 3.12 456/10; macOS 3.10 450/16; macOS 3.12 457/9; Ubuntu 24.04 3.12 457/9. Skips are platform-specific POSIX/Windows cases, seven optional Hypothesis checks on Python 3.10, and two optional external citation-validator checks only in local WSL; the hosted Ubuntu audit installed and ran the citation validators.
+- WSL2 Ubuntu 24.04.4 / Python 3.10.19 on this same physical PC ran the exact main source: 466 total, 448 passed, 18 skipped, 0 failures/errors. This is a second OS execution, not an independent physical environment. Raw log SHA-256: `58c90703e0623a28c2b7d3263e2e1a8da41ee4fcac5d959f103a7a85844a7ad7`.
+- Lean and Python differential verification: 33/33 vectors match; the Lean job succeeded. This does not prove the full Python implementation formally correct.
+- Current-main test source artifact ID `25945386`, SHA-256 `75631c7fe4a8a3da0581e6bbf1ef549945b13f830be314e276573c4c64a06def`. Offline ZIP CRC/path validation and restore passed: 495 members, 431 regular files restored, no traversal or symlink members. The artifact expires under Actions retention and is not a published distribution.
+- Current Code Scanning, Dependabot and Secret Scanning API readbacks returned HTTP 200 and zero open alerts. These results are not a full security audit. CodeQL passed. Codex Security Deep Scan did not produce a completed scan report because its worker required a managed filesystem profile unavailable to this environment.
 
-### H2 — RFC 3161, X.509 chain, and revocation
+Raw CI/WSL logs and hashes are indexed in [`technical-main-4442d40-2026-11-29`](../evidence/acceptance/technical-main-4442d40-2026-11-29/README.md). The current main test source artifact and PR readback are preserved locally in that evidence tree.
 
-- **H:** A timestamp covers the final manifest, verifies under the selected CA policy, and checks certificate validity and signed CRL state.
-- **T:** Validate pinned CA digest, signer chain, timestamp imprint and policy, CRL signature/validity, and restored bundle.
-- **D:** Candidate run `46258270825` passed live TSA and fresh offline verification. Publish run `46258497091` repeated candidate validation and created the immutable Release. Timestamp token verified at `2026-11-29T11:43:22Z`, policy OID `1.2.3.4.1`; the evidence bundle retains the CA, signed CRL and token.
-- **C:** The selected current trust policy and current CRL verification passed for this run.
-- **U:** TSA accuracy is unspecified. Historical CA/CRL rollover, long-term validation, independent trust-policy selection, and proof of first public availability are not established.
+## Immutable Releases and read-only revalidation
 
-### H3 — Private key creation, ACL, and cleanup (**confirmed defect**)
+A read-only workflow was dispatched against exact Kit main `4442d403…`: [run 46272231071](https://github.com/Unjuno/openpreprint-kit/actions/runs/46272231071). All three jobs succeeded, including the fresh-runner offline restore. It checked the five published paper releases (paper v1/v2 and robustness-eval v1.0.0/v2.0.0/v2.0.1), not the Kit software Release:
 
-- **H:** Private keys are created only under a safe directory/DACL, unsafe access is rejected before key creation, and failure cleanup never deletes outputs owned by another invocation.
-- **T:** Windows SID-based safe and broad-read ACL regressions; POSIX directory/mode checks; trace cleanup after exclusive-create collisions.
-- **D:** The published source checks `key_path.exists()` and later uses POSIX `O_EXCL` or Windows `CREATE_NEW`, but `seal()` unconditionally unlinks `key_path` and `receipt_path` in the exception handler ([`private_seal.py`](../scripts/private_seal.py:359)). If a competing invocation creates the key between the check and exclusive create, this invocation receives the expected collision error and then deletes the competing key. This is a MEDIUM integrity/availability defect; it does not disclose the key. The fixed-main Windows SID/ACL tests passed, including stable-SID broad-read denial. A follow-up branch now tracks whether the current invocation actually created each path.
-- **C:** The collision deletion follows directly from the published control flow. The new regression uses deterministic competing-file creation at the exclusive-create boundary. Current working tree full-suite Windows 11 / CPython 3.12.10: 466 tests, 446 passed, 20 skipped, 0 failures/errors; full-suite WSL2 Ubuntu 24.04.4 / CPython 3.10.19: 466 tests, 450 passed, 16 skipped, 0 failures/errors. The focused runs were Windows 15/11/4/0/0 and WSL2 15/9/6/0/0. Raw logs and hashes are indexed in the evidence README. These are local same-PC runs; hosted CI on the patched commit is still pending.
-- **U:** Full hosted CI for the patch, complete security scan, other same-user filesystem races, and independent human review remain outstanding. The fix is not part of immutable `v1.0.0`.
+- all 55 paper assets were downloaded anonymously and matched GitHub SHA-256 metadata;
+- all five Releases were confirmed non-draft and immutable, with tag/source SHA pinned by the workflow;
+- all five passed GitHub Release attestation verification, payload and citation validation, RFC 3161 validation under the pinned CA and a signed current CRL;
+- preservation archives were restored on a separate fresh GitHub-hosted runner with proxy traffic blocked; all five restored bundles passed full verifier, citation and timestamp checks and byte comparison.
 
-### H4 — GitHub authentication, API, and publication boundaries
+The same-machine local readback additionally verified 61 anonymous assets across all six Releases (Kit plus the five paper Releases): 61/61 digest matches. All six downloaded `SHA256SUMS` sets matched, all five paper research TAR archives safely restored to their catalog contents, and the Kit v1 source ZIP restored offline. Sequential `gh release verify` succeeded for all six Releases. Two attempts made concurrently initially failed during Sigstore verifier initialization; each passed when rerun sequentially. This is recorded as a concurrency/tooling transient, not as an attestation failure.
 
-- **H:** Credentials remain scoped to intended API reads/writes; redirects and proxy-selected destinations cannot receive credentials; release writes happen only after candidate validation and explicit publish input.
-- **T:** Review the API opener and redirect guards, workflow permissions, publish gate, read-only preflight token, and anonymous download path.
-- **D:** The exact-main candidate and publication workflows passed validation phases. The published anonymous retrieval succeeded after attestation propagation. A new bounded post-publication read retry is drafted and covered by a contract test on the follow-up branch.
-- **C:** The observed successful later readback shows the immutable Release and assets were available without authentication. The retry change is not yet hosted-verified.
-- **U:** No full manual source review of all credential and redirect paths was completed in this audit pass. No secret value was read or recorded.
+Evidence: [`anonymous-release-readback-2026-11-29`](../evidence/acceptance/anonymous-release-readback-2026-11-29/README.md), [`run 46272231071 artifacts and logs`](../evidence/acceptance/technical-main-4442d40-2026-11-29/verify-published-releases-run-46272231071/).
 
-### H5 — Cross-platform tests and formal checks
+## Findings and severity
 
-- **H:** Applicable required tests pass on Windows, Linux and macOS for Python 3.10/3.12, and Lean/differential checks pass on the fixed source.
-- **T:** Use exact-main raw CI logs and count test outcomes and skips separately; run the published ZIP on WSL2 Python 3.10; retain platform-only cases as skips on inapplicable systems.
-- **D:** Quality run `46257654866`: Windows 3.10 464 total / 448 pass / 16 skip; Windows 3.12 464 / 455 / 9; macOS 3.10 464 / 449 / 15; macOS 3.12 464 / 456 / 8; Ubuntu 24.04 3.12 464 / 456 / 8. All had zero failures/errors. WSL2 Ubuntu 24.04.4 / CPython 3.10.19 on the exact published ZIP: 464 / 449 / 15 / 0 / 0. WSL2 is on the same PC as Windows and is not an independent environment. Lean passed on the fixed main SHA. All skip reasons and raw logs are indexed in the evidence README.
-- **C:** T2 and the stated Lean proof scope pass for the published source. Skipped tests are not counted as passes; their applicable OS/interpreter combinations are covered in CI.
-- **U:** The follow-up code change still needs the full Windows/macOS/Linux matrix and exact-PR/final-main hosted checks. Lean proves only the checked formal scope, not all Python code.
-
-### H6 — Security posture and review completeness
-
-- **H:** No known unresolved CRITICAL/HIGH defect remains, and actionable findings are validated and disclosed.
-- **T:** CodeQL, dependency and secret alert readback; targeted source review; security scan and regression evidence.
-- **D:** The fixed-main CodeQL check passed and the three GitHub alert APIs returned zero open alerts at readback. The Windows unsafe-DACL tests passed. One MEDIUM cleanup race was found. The Codex Security standard scan `b7fbc08d-a624-471f-8cdc-c94c0575780f` was launched, but its persisted state remained at threat-model setup with zero reviewed surfaces/findings; no completed scan report is available. The attempted scan draft was rejected because the handoff claim token was not accepted.
-- **C:** Zero open platform alerts and successful CodeQL are useful signals, not proof of no vulnerabilities. This audit cannot state that a complete security review ruled out CRITICAL/HIGH defects.
-- **U:** Full manual/static review of all archive extraction, revocation, API redirect, publication, dependency/action pin, error handling, and threat-model paths remains incomplete. An external security audit remains a separate assurance task.
-
-### H7 — Release workflow and immutable publication
-
-- **H:** The publish workflow completes successfully and the released files truthfully describe the published state.
-- **T:** Verify the hosted run conclusion, exact tag/source SHA, immutable flag, attestation, asset digests, anonymous downloads, and release notes.
-- **D:** Publish run `46258497091` ended FAILURE because `gh release verify` ran about one second after publication, before GitHub exposed the new attestation. No duplicate publication was attempted. Later read-only verification passed. The Release's mutable notes field contains a correction, but the immutable `RELEASE_NOTES_v1.0.0.md` asset SHA-256 `fc5ad7bcedfdbb852c76073e385902c07708f8f97a8edc632ab39d6d0bd1c40e` retains pre-publication wording. A bounded retry workflow change is on the follow-up branch only.
-- **C:** The release artifact is cryptographically verified, but the original publication run is still a failed run and the note asset is factually stale. Neither can be turned into a successful immutable v1.0.0 history without changing the record.
-- **U:** Full CI for the retry fix and a truthful, versioned replacement release remain unverified and unauthorized by this task.
-
-## Severity and remediation
-
-| ID | Severity | Finding | State |
+| ID | Severity | Finding | Evidence and disposition |
 |---|---|---|---|
-| SEC-01 | MEDIUM | Concurrent exclusive-create failure can unlink another invocation's private key | Confirmed on published source; patch and focused Windows/Linux regressions in working tree; hosted full CI pending |
+| SEC-01 | MEDIUM | The immutable Kit `v1.0.0` source can unlink another invocation's private key after an exclusive-create collision. | Confirmed from the release source control flow. The competing invocation owns the successfully created key; the failed invocation previously unlinked it in cleanup. PR #85 fixed ownership tracking and added deterministic collision regressions on current main. The immutable source remains affected. |
+| REL-01 | HIGH operational | `v1.0.0` is occupied by an immutable Release on old source. | Read-only GitHub readback confirms the tag, Release ID `462307265`, `immutable=true`, target `ed0d79c…`. `software-release.yml` hard-codes v1.0.0 and preflight requires both Release and tag to be absent. The exact requested version cannot be republished safely. |
+| REL-02 | MEDIUM documentation | The attached immutable `RELEASE_NOTES_v1.0.0.md` asset retains pre-publication wording. | Asset SHA-256 `fc5ad7bcedfdbb852c76073e385902c07708f8f97a8edc632ab39d6d0bd1c40e`. The repo-level correction note is separate and does not replace the asset. |
+| SEC-02 | UNKNOWN | No completed whole-repository security review establishes that CRITICAL/HIGH findings are absent from current main. | CodeQL and alert readbacks passed/returned zero, and targeted manual review covered key, timestamp, source ZIP, API redirect, mirror and release-preflight paths. No completed deep scan or external audit exists. |
+| REL-03 | LOW / tooling | Concurrent `gh release verify` calls failed to initialize Sigstore verifiers for two tags, while sequential calls passed all six. | The final sequential run is preserved. The concurrent initialization error's internal cause is not established. |
 
-The patch sets per-output ownership only after exclusive creation succeeds. It adds POSIX `O_EXCL` and Windows `CREATE_NEW` collision regressions that preserve a competing key byte-for-byte and ensure no receipt is spuriously created. The release workflow follow-up adds bounded read-only retries for asynchronous attestation visibility. Neither change alters the immutable Release.
+### Focused source review
 
-## FACT / FAIL / UNKNOWN / BLOCKED
+Reviewed current-main code and test paths include `scripts/private_seal.py` (SID-based DACL inspection, protected ACL handling, exclusive-create ownership cleanup), `scripts/timestamp.py` (RFC 3161 imprint/nonce/policy checks, explicit trust roots, current CRL and signed-time certificate validity), `scripts/software_release.py` (bounded source ZIP validation, exact asset inventory, checksums, no API redirects, tag/source binding, anonymous asset checks), `scripts/preflight.py` (read-only settings/tag preflight), `scripts/research_package.py` (safe reads and catalog-bound archive creation), `scripts/preserve.py` (archive verification and restore), and `scripts/github_mirror.py` (immutable source/payload checks and redirects). Regression coverage includes SID-stable broad-read ACL rejection, inherited DACL rejection, safe ACL cases, competing-output races, traversal/duplicate/special ZIP paths, and Release payload mismatch rejection.
 
-- **FACT:** `v1.0.0` exists as immutable Release ID `462307265`; source/tag identity, attestation, all six asset checks, anonymous byte equality, live RFC 3161 evidence, fresh restore, fixed-main OS matrix and Lean job were observed passing. The current branch has a key cleanup fix with focused Windows and Linux regressions.
-- **FAIL:** The published source can delete a competing invocation's key after exclusive-create collision. The publication workflow run concluded failure during immediate attestation propagation. The immutable notes asset contains stale pre-publication wording.
-- **UNKNOWN:** Full repository security review is incomplete; the follow-up patch has not passed full hosted CI; TSA accuracy and long-term validation are unspecified; no independent human audit or independent custodian is evidenced here.
-- **BLOCKED:** The immutable `v1.0.0` cannot be corrected in place. No follow-up version tag or release is authorized in this instruction. Technical T1–T7 acceptance therefore cannot be represented as fully complete for the existing v1.0.0.
+Architecture-wide circular-dependency analysis, every exception/rollback path, complete redirect and credential-flow review, all revocation rollover cases, and whole-source exploitability review were not completed. Therefore this manual pass is targeted and cannot support T3 PASS.
 
-G0–G7 remain separate under [`V1_ACCEPTANCE.md`](V1_ACCEPTANCE.md). This report does not mark any G gate PASS, does not count same-owner accounts as independent, and does not claim independent audit, scholarly review or durable custody.
+Additional current-main verification performed during this audit:
+
+- The fixed 23-judgment negative suite was re-executed on exact main `4442d403…` on Windows 11 / CPython 3.12.10 / OpenSSL 3.5.6. Result: **23 PASS, 0 FAIL, 0 false accepts, 10 rejection-reason assertions**. The original suite's current-main raw result and runner copy are in [`G3-current-main-negative-2026-11-29-r2`](../evidence/acceptance/G3-current-main-negative-2026-11-29-r2/). The incomplete first run stopped at 11 judgments due to the shell's missing OpenSSL PATH and is explicitly excluded.
+- The four signed owner-route observation records were rerun through `scripts/observation.py verify` with exact repository/tag expectations and the recorded public-key fingerprint. All four returned signature, original RFC 3161, and observation RFC 3161 `VERIFIED`. The process used the correctly pinned CA (`2151b611…`) and signed CRL (`13d85acc…`); the initial accidental pairing of a negative-test CA file was rejected before any record was accepted and is excluded. Full recheck logs and hashes are in [`G4 owner CLI recheck`](../evidence/acceptance/G4-owner-observation-2026-11-29/owner-cli-recheck-r2-2026-11-29/).
+- These are owner-managed same-host technical reruns. They do not supply human acceptance, independent witnessing, separate custody, or long-term retention.
+
+## H / T / D / C / U
+
+- **H:** A release is acceptable only if the exact final source, all required tests and the distributed/timestamped assets agree; key files cannot be exposed or removed by a competing operation; invalid trust or archive input is rejected.
+- **T:** Fixed-main CI matrix, 33 Lean/Python differential vectors, targeted Windows ACL and collision tests, exact-main artifact restore, immutable release verification, anonymous download and fresh-runner offline restoration.
+- **D:** Current-main CI and specified matrix checks passed. The immutable Kit release passed its cryptographic asset/attestation/anonymous/restore checks but points to older vulnerable source. Current main has no final software Release. T3 is unknown, and the current versioned publication workflow cannot issue the occupied v1.0.0 tag.
+- **C:** A passing test suite on main does not make the existing v1.0.0 source identical to main; attestation proves asset provenance/integrity, not absence of code defects; a valid signed TSA time does not prove authorship or first public availability.
+- **U:** TSA accuracy is unspecified; no completed deep security scan or external audit; future GitHub/Actions artifact availability is not guaranteed; the next SemVer version needed to distribute the fix has not been selected/authorized.
+
+## Required next technical decisions
+
+1. Choose and authorize a new release version for the fixed current main; `v1.0.0` cannot be reused. The publication workflow needs to accept and validate that version before a candidate-only TSA and offline restore can be created for the patched source.
+2. Complete the bounded technical security review or obtain the missing scan infrastructure, then reassess T3 without weakening criteria.
+3. Generate truthful version-specific Release Notes, manifest, RFC 3161 evidence and attested assets for the exact fixed main, run final CI, and perform anonymous readback before publication.
+
+G0–G7 remain independent and retain their last formal statuses; this report does not turn any unmet gate into PASS. The same-owner accounts are not counted as independent reviewers, auditors, observers or custodians. The previous versions of this report are preserved as `TECHNICAL_AUDIT_PRE-2026-11-29-POSTRELEASE.md` and in Git history.
+
+## Related second-paper repository change
+
+Robustness-eval PR #12 head `9f5e0ace19c8c2d70f8ad3baeb98a3357444448c` changes three files (85 insertions, 3 deletions): ownership-aware key/receipt cleanup plus deterministic POSIX/Windows collision tests and evidence. Its GitHub checks are 17/17 success; GitHub still reports `REVIEW_REQUIRED`, so it remains open and unmerged. The local Windows 11 / Python 3.12 full suite passed 435 of 452 tests, skipped 17 for enumerated platform/privilege reasons, and had 0 failures/errors; raw log SHA-256 `43bcdaad38919af39ac4ec6218acbed5d1decec2387357eda18ff7b83a601b0cf`. This is same-owner technical testing, not independent review; the open PR is not current Kit main.

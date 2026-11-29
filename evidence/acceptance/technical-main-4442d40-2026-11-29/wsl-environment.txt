@@ -1,0 +1,5 @@
+Python 3.10.19
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+git version 2.43.0
+Linux HPLaptop 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux

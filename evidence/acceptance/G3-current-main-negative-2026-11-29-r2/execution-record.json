@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "tested_kit_main_sha": "4442d403fcc00a72c08534ca1b69451cd28cea71",
+  "fixed_suite_spec_sha256": "a8f267aee12107d2aea884fac31239a0fd26292af06124e6023266820a88d77e",
+  "runner_source_sha256": "7bf244c5e497e00e5a89cbe9d99509ac70ee869792148f46be6850553e2463b2",
+  "input_release": "Unjuno/openpreprint-kit-paper v1, Release 444659219",
+  "input_bundle_manifest_sha256": "4ec582630b9ca2ae7c8f9abe519ff613e852840bb5c75856eef15bccedbb9f56",
+  "environment": "Windows 11 owner-managed workstation; CPython 3.12.10; OpenSSL 3.5.6 Git for Windows",
+  "process_exit_code": 0,
+  "elapsed_seconds": 12.004,
+  "summary": {
+    "total": 23,
+    "passes": 23,
+    "fails": 0,
+    "false_accepts": 0,
+    "reason_assertions": 10
+  },
+  "network_tsa_requests": 0,
+  "github_writes": 0,
+  "independence": "UNPROVEN; same owner-managed physical host",
+  "setup_attempts_not_counted": [
+    "A prior attempt reached 11 judgments, then stopped before completion because OpenSSL was missing from process PATH; no incomplete judgments counted."
+  ]
+}

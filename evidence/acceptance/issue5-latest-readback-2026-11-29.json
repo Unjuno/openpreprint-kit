@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "read_at_utc": "2026-11-29T14:51:34Z",
+  "repository": "Unjuno/openpreprint-kit",
+  "issue_number": 5,
+  "issue_updated_at": "2026-11-29T07:23:47Z",
+  "comments_count": 292,
+  "latest_comment": {
+    "id": 7252446339,
+    "created_at": "2026-11-29T07:23:47Z",
+    "user": "Unjuno",
+    "body": "## R202 — paper CI and Windows regression refresh (2026-11-29)\n\nA new local Gold Candidate addendum was created as `Gold-Candidate-2026-11-29-R202-paper-ci-windows-refresh.zip`; SHA-256: `20dbf6e6c30ab63e75ff0d5e9129b6096b8e014e843426657970f7f96f272be4`. Its separate sidecar matches. Offline extraction and all 6 manifest entries verified. The ZIP supplements R200/R201; it does not replace them. It is retained in the operator workspace and is not uploaded to this issue.\n\n- **First-paper PR #6**, head `e446b8cce149020c04f28d3c8453e734b5d6c2da`: local research catalog check (11 assets), 4 focused tests, strict metadata validation, and diff check passed. GitHub validate, quality/audit, and approved-v1 self-application succeeded. CodeQL run [46236295917](https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236295917) failed at startup because its exact pinned refs are denied by the repository allowlist. No review; open and unmerged.\n- **First-paper PR #9**, head `79bec2b0241715d24fdbd832e4e491e51d88a4ef`: Windows private-seal ACL suite **7/7 passed**, including safe protected owner-only DACL creation and rejection of a broad read ACL granted to stable SID `S-1-5-32-545`. Full Windows run: **364 total, 350 passed, 14 skipped, 0 failed, 0 errors**. The Linux audit ran 364 tests: 363 passed and the Windows-only ACL test skipped. Its Linux run exercised and passed the POSIX and symlink tests. CodeQL run [46222394336](https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46222394336) has the same allowlist startup failure. No review; open and unmerged.\n- The 14 Windows skips are enumerated in R202: 5 POSIX launcher/syntax checks (run by Linux CI) and 9 symlink checks skipped because this PC lacks Windows symlink creation privilege (`WinError 1314`; corresponding Linux tests passed). The first local run lacked Git for Windows' bundled OpenSSL on process PATH; the initial log is preserved, then a process-local PATH correction enabled the complete suite.\n- **Robustness-eval PR #11**, head `aa564e45a9001f9e7ca319dffc2d67a1f0997ace`: validate, quality, Lean, CodeQL, and timestamp/fresh-verify workflows all succeeded. It has no submitted review and remains blocked from merging.\n\nNo PR was merged and no existing Immutable Release was changed. The same-owner accounts `Unjuno` and `TAKAYASHIKIJUNYA` receive no independent-review credit. Kit v1.0.0 remains **P4 NO-GO**. Exact CodeQL allowlist references reported by the owner-account readback are `github/codeql-action/init@8aad20d150bbac5944a9f9d289da16a4b0d87c1e` and `github/codeql-action/analyze@8aad20d150bbac5944a9f9d289da16a4b0d87c1e`; neither was added."
+  },
+  "scope": "Read-only ledger snapshot; no issue/comment mutation."
+}
