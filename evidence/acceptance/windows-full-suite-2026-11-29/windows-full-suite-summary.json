@@ -1,0 +1,63 @@
+{
+  "skip_categories": [
+    {
+      "required_environment": "Windows CI runner with symlink privilege",
+      "test_ids": [
+        "test_bibtex_symlink_is_rejected",
+        "test_audit_rejects_symlink",
+        "test_pdf_symlink_rejected",
+        "test_symlinked_target_does_not_escape_or_get_overwritten",
+        "test_symlink_pdf_is_refused",
+        "test_symlink_is_rejected",
+        "test_unknown_files_and_links_rejected",
+        "test_safe_read_rejects_leaf_symlink",
+        "test_symlinked_dataset_is_rejected",
+        "test_symlink_evidence_is_rejected"
+      ],
+      "reason": "Windows symlink privilege unavailable in this interactive session",
+      "count": 10
+    },
+    {
+      "required_environment": "Linux/macOS POSIX runner",
+      "test_ids": [
+        "test_wrong_preview_pdf_is_rejected_before_authentication",
+        "test_auth_failure_does_not_start_work",
+        "test_default_is_offline_plan",
+        "test_fixed_inputs_and_trust_are_explicit",
+        "test_shell_syntax",
+        "test_unknown_flag_rejected"
+      ],
+      "reason": "POSIX shell launcher integration test or tests the POSIX owner shell launcher",
+      "count": 6
+    },
+    {
+      "required_environment": "Linux/macOS POSIX runner",
+      "test_ids": [
+        "test_verify_rejects_key_with_broad_read_permissions"
+      ],
+      "reason": "POSIX key mode check requires POSIX",
+      "count": 1
+    }
+  ],
+  "raw_log": "windows-full-suite.log",
+  "raw_log_sha256": "a856dc8f742dc79e599129483d1dacc2c9c512287e61e791db3b803c91571452",
+  "command": "python -m unittest discover -s tests -v",
+  "environment": {
+    "build": "26300",
+    "python": "3.12.10",
+    "os": "Microsoft Windows 11 Home",
+    "openssl": "3.5.6",
+    "dependencies": "requirements-build.lock, requirements.lock, requirements-hypothesis.lock installed with --require-hashes"
+  },
+  "status": "PASS_LOCAL_WINDOWS",
+  "source_sha": "a56f48e5f21e458c3ae6cb27b45f7feea03a5cd7",
+  "scope": "Local Windows run only; GitHub-hosted Windows/Linux/macOS CI still required for final candidate",
+  "schema_version": 1,
+  "counts": {
+    "passed": 444,
+    "errors": 0,
+    "skipped": 17,
+    "failed": 0,
+    "total": 461
+  }
+}
