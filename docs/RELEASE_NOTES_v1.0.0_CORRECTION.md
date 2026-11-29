@@ -1,8 +1,10 @@
 # OpenPreprint Kit v1.0.0 — post-publication correction
 
-**Published:** 2026-11-29 11:44:21 UTC  
-**Source commit:** [`ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`](https://github.com/Unjuno/openpreprint-kit/commit/ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25)  
-**Release ID:** `462307265`  
+**Published:** 2026-11-29 11:44:21 UTC
+
+**Source commit:** [`ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`](https://github.com/Unjuno/openpreprint-kit/commit/ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25)
+
+**Release ID:** `462307265`
 **Immutable:** yes
 
 This note corrects the stale wording in the immutable attached `RELEASE_NOTES_v1.0.0.md` asset and records a newly discovered defect. Although the release assets, timestamp, attestation and anonymous readback were verified after publication, the initial publish workflow run ended in failure while GitHub's attestation was still propagating. A later source review found a MEDIUM race in private-key cleanup in the released source. Technical acceptance is therefore **NO-GO**. A follow-up fix is being validated separately and is not part of the immutable Release. Evidence and per-asset digests are recorded in [`TECHNICAL_ACCEPTANCE_FINAL.md`](TECHNICAL_ACCEPTANCE_FINAL.md) and [`software-release-v1.0.0-2026-11-29`](../evidence/acceptance/software-release-v1.0.0-2026-11-29/README.md).
