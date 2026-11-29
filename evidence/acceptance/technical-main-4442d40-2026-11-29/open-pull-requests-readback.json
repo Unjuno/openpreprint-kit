@@ -1,0 +1,1037 @@
+[
+  {
+    "repository": "Unjuno/openpreprint-kit-paper",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "6ec47ec58e9dc733956615343aad16caca4bb8ee",
+      "files": [
+        {
+          "path": ".github/workflows/security-codeql.yml",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "headRefOid": "dcb503646ce1d933884ce19fa3ddbacc1d176d9e",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 7,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:46:13Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941770896/job/140317459518",
+          "name": "CodeQL Python",
+          "startedAt": "2026-11-27T04:45:38Z",
+          "status": "COMPLETED",
+          "workflowName": "CodeQL security analysis"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:46:59Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941770774/job/140317458381",
+          "name": "audit",
+          "startedAt": "2026-11-27T04:45:39Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:46:35Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941760409/job/140317428969",
+          "name": "audit",
+          "startedAt": "2026-11-27T04:45:17Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:46:05Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941770763/job/140317458818",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-27T04:45:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:45:35Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941760487/job/140317429586",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-27T04:45:17Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:45:44Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941770763/job/140317458509",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-27T04:45:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:45:37Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/45941760487/job/140317429364",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-27T04:45:17Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T04:46:05Z",
+          "conclusion": "NEUTRAL",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/runs/140317689782",
+          "name": "CodeQL",
+          "startedAt": "2026-11-27T04:46:04Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "build(deps): bump github/codeql-action/init from 4.36.2 to 4.39.4",
+      "url": "https://github.com/Unjuno/openpreprint-kit-paper/pull/7"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-paper",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "6ec47ec58e9dc733956615343aad16caca4bb8ee",
+      "files": [
+        {
+          "path": "requirements.lock",
+          "additions": 76,
+          "deletions": 74
+        },
+        {
+          "path": "requirements.txt",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "research-assets.yaml",
+          "additions": 25,
+          "deletions": 0
+        },
+        {
+          "path": "tests/test_first_paper_self_application.py",
+          "additions": 3,
+          "deletions": 3
+        }
+      ],
+      "headRefOid": "e446b8cce149020c04f28d3c8453e734b5d6c2da",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "CONFLICTING",
+      "number": 6,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:06:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236295039/job/141262957924",
+          "name": "self-application",
+          "startedAt": "2026-11-29T07:04:20Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper self-application (approved v1, no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236295042/job/141262958039",
+          "name": "audit",
+          "startedAt": "2026-11-29T07:04:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236291775/job/141262947918",
+          "name": "audit",
+          "startedAt": "2026-11-29T07:04:16Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236295061/job/141262958144",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T07:04:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236291683/job/141262947932",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T07:04:16Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236295061/job/141262958411",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T07:04:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T07:05:39Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46236291683/job/141262947736",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T07:04:17Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        }
+      ],
+      "title": "build(deps): bump pyyaml from 6.0.3 to 6.0.4",
+      "url": "https://github.com/Unjuno/openpreprint-kit-paper/pull/6"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-paper",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "213bb9541c9f0b50383a758e5d24ff6dbaa260cb",
+      "files": [
+        {
+          "path": "requirements-publication-checks.txt",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "headRefOid": "1af2f863f514931f1162ab5d3f2ad107f6a29774",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 3,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:04:58Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265466985/job/141354331400",
+          "name": "audit",
+          "startedAt": "2026-11-29T13:03:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:04:55Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265461513/job/141354314788",
+          "name": "audit",
+          "startedAt": "2026-11-29T13:03:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:05:11Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265466957/job/141354331631",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T13:03:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:04:25Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265461810/job/141354315829",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T13:04:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:04:58Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265466957/job/141354331321",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T13:03:52Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:04:11Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/46265461810/job/141354315571",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T13:03:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        }
+      ],
+      "title": "build(deps): bump bibtexparser from 1.4.3 to 2.1.0",
+      "url": "https://github.com/Unjuno/openpreprint-kit-paper/pull/3"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-paper",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "6ec47ec58e9dc733956615343aad16caca4bb8ee",
+      "files": [
+        {
+          "path": ".github/workflows/security-codeql.yml",
+          "additions": 2,
+          "deletions": 2
+        }
+      ],
+      "headRefOid": "9ac3bbdc42fd5e87cea8de19f292fa51244a941e",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 1,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:27:06Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577037757/job/135747190155",
+          "name": "audit",
+          "startedAt": "2026-11-19T17:25:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:26:46Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577025592/job/135747149242",
+          "name": "audit",
+          "startedAt": "2026-11-19T17:25:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:26:03Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577037794/job/135747189756",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-19T17:25:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:25:57Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577025108/job/135747147157",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-19T17:25:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:26:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577037828/job/135747189560",
+          "name": "CodeQL Python",
+          "startedAt": "2026-11-19T17:25:37Z",
+          "status": "COMPLETED",
+          "workflowName": "CodeQL security analysis"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:25:55Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577037794/job/135747188901",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-19T17:25:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:25:52Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/actions/runs/44577025108/job/135747145525",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-19T17:25:32Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-19T17:26:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-paper/runs/135747784084",
+          "name": "CodeQL",
+          "startedAt": "2026-11-19T17:26:30Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "build(deps): bump github/codeql-action/analyze from 4.36.2 to 4.39.3",
+      "url": "https://github.com/Unjuno/openpreprint-kit-paper/pull/1"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-robustness-eval",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "56ca4713d98b270975b7e790d2701b1f8a74e294",
+      "files": [
+        {
+          "path": "evidence/validation/PRIVATE_SEAL_RACE_2026-11-29.md",
+          "additions": 12,
+          "deletions": 0
+        },
+        {
+          "path": "scripts/private_seal.py",
+          "additions": 14,
+          "deletions": 3
+        },
+        {
+          "path": "tests/test_private_seal.py",
+          "additions": 59,
+          "deletions": 0
+        }
+      ],
+      "headRefOid": "9f5e0ace19c8c2d70f8ad3baeb98a3357444448c",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 12,
+      "reviewDecision": "REVIEW_REQUIRED",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:43:58Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922423/job/141365152799",
+          "name": "CodeQL Python",
+          "startedAt": "2026-11-29T13:43:03Z",
+          "status": "COMPLETED",
+          "workflowName": "CodeQL security analysis"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922433/job/141365153037",
+          "name": "self-application",
+          "startedAt": "2026-11-29T13:43:02Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper self-application (approved v1, no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:43:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922444/job/141365152881",
+          "name": "lean",
+          "startedAt": "2026-11-29T13:43:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:43:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906612/job/141365101136",
+          "name": "lean",
+          "startedAt": "2026-11-29T13:42:52Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922458/job/141365152996",
+          "name": "audit",
+          "startedAt": "2026-11-29T13:43:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906497/job/141365100816",
+          "name": "audit",
+          "startedAt": "2026-11-29T13:42:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922457/job/141365152860",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T13:43:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906579/job/141365100918",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T13:42:52Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922457/job/141365153093",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T13:43:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906579/job/141365101269",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T13:42:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:45:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922458/job/141365153239",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-29T13:43:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906497/job/141365100840",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-29T13:42:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:46:06Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922458/job/141365153167",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-29T13:43:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:46:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906497/job/141365100597",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-29T13:42:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:45:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268922458/job/141365153233",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-29T13:43:35Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:44:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46268906497/job/141365100785",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-29T13:42:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T13:43:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/runs/141365370305",
+          "name": "CodeQL",
+          "startedAt": "2026-11-29T13:43:48Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix: preserve competing files during private seal cleanup",
+      "url": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/pull/12"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-robustness-eval",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "56ca4713d98b270975b7e790d2701b1f8a74e294",
+      "files": [
+        {
+          "path": "requirements.lock",
+          "additions": 76,
+          "deletions": 74
+        },
+        {
+          "path": "requirements.txt",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "headRefOid": "aa564e45a9001f9e7ca319dffc2d67a1f0997ace",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 11,
+      "reviewDecision": "REVIEW_REQUIRED",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:11:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312923/job/141250615196",
+          "name": "CodeQL Python",
+          "startedAt": "2026-11-29T06:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "CodeQL security analysis"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:13:16Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232313083/job/141250616738",
+          "name": "stamp-v1",
+          "startedAt": "2026-11-29T06:11:42Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper v1 timestamp (user-approved metadata; no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:11:39Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312937/job/141250615191",
+          "name": "lean",
+          "startedAt": "2026-11-29T06:11:10Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:11:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308933/job/141250603366",
+          "name": "lean",
+          "startedAt": "2026-11-29T06:10:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312944/job/141250615582",
+          "name": "audit",
+          "startedAt": "2026-11-29T06:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308915/job/141250603227",
+          "name": "audit",
+          "startedAt": "2026-11-29T06:10:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312925/job/141250615081",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T06:10:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:16Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308934/job/141250603715",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-29T06:10:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312925/job/141250615316",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T06:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308934/job/141250603481",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-29T06:10:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:13:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232313083/job/141251199573",
+          "name": "fresh-verify",
+          "startedAt": "2026-11-29T06:13:18Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper v1 timestamp (user-approved metadata; no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312944/job/141250615566",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-29T06:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308915/job/141250603551",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-29T06:10:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:15:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312944/job/141250615315",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-29T06:11:16Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:14:37Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308915/job/141250603398",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-29T06:10:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:13:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232312944/job/141250615554",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-29T06:11:46Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:12:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46232308915/job/141250603578",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-29T06:10:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-29T06:11:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/runs/141250802488",
+          "name": "CodeQL",
+          "startedAt": "2026-11-29T06:11:33Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "Bump pyyaml from 6.0.3 to 6.0.4",
+      "url": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/pull/11"
+    }
+  },
+  {
+    "repository": "Unjuno/openpreprint-kit-robustness-eval",
+    "pull_request": {
+      "baseRefName": "main",
+      "baseRefOid": "6faf833e0bf7cbf4ade19da7e23f7051839adcc8",
+      "files": [
+        {
+          "path": "requirements.lock",
+          "additions": 3,
+          "deletions": 3
+        },
+        {
+          "path": "requirements.txt",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "tests/test_pdf_validation.py",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "headRefOid": "8d52a1083a995b9036267337d0ea3a3c841697f4",
+      "isDraft": false,
+      "latestReviews": [],
+      "mergeable": "MERGEABLE",
+      "number": 1,
+      "reviewDecision": "REVIEW_REQUIRED",
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:23:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315605/job/141007473446",
+          "name": "CodeQL Python",
+          "startedAt": "2026-11-28T14:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "CodeQL security analysis"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:25:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315600/job/141007473995",
+          "name": "stamp-v1",
+          "startedAt": "2026-11-28T14:24:03Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper v1 timestamp (user-approved metadata; no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:22:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315616/job/141007473551",
+          "name": "lean",
+          "startedAt": "2026-11-28T14:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:22:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313726/job/141007467860",
+          "name": "lean",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Lean formal proofs"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:25:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315638/job/141007474007",
+          "name": "audit",
+          "startedAt": "2026-11-28T14:23:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:23:57Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313755/job/141007468013",
+          "name": "audit",
+          "startedAt": "2026-11-28T14:22:20Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:25:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315692/job/141007474121",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-28T14:23:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:24:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313717/job/141007467857",
+          "name": "validate (3.10)",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:25:06Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315692/job/141007473886",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-28T14:23:16Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:23:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313717/job/141007468111",
+          "name": "validate (3.12)",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Validate preprint draft"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:26:11Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315600/job/141008366418",
+          "name": "fresh-verify",
+          "startedAt": "2026-11-28T14:25:45Z",
+          "status": "COMPLETED",
+          "workflowName": "First-paper v1 timestamp (user-approved metadata; no publication)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:24:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315638/job/141007474081",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-28T14:22:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:24:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313755/job/141007468237",
+          "name": "robustness-paper-pdf",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:26:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315638/job/141007473812",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-28T14:23:01Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:26:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313755/job/141007468238",
+          "name": "windows-regression (3.12)",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:26:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154315638/job/141007474071",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-28T14:24:00Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:23:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/actions/runs/46154313755/job/141007468189",
+          "name": "macos-regression (3.12)",
+          "startedAt": "2026-11-28T14:22:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Quality and reproducible source"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-28T14:23:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/runs/141007677983",
+          "name": "CodeQL",
+          "startedAt": "2026-11-28T14:23:05Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "Bump pypdf from 7.1.0 to 7.1.1",
+      "url": "https://github.com/Unjuno/openpreprint-kit-robustness-eval/pull/1"
+    }
+  }
+]

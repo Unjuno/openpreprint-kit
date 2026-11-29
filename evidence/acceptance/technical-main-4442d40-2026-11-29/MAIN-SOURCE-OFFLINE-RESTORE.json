@@ -1,0 +1,13 @@
+{
+  "artifact_id": "25945386",
+  "artifact_name": "tested-source-4442d403fcc00a72c08534ca1b69451cd28cea71",
+  "asset": "openpreprint-kit-source.zip",
+  "path_traversal": "none",
+  "restore": "PASS",
+  "restored_regular_files": 431,
+  "sha256": "75631c7fe4a8a3da0581e6bbf1ef549945b13f830be314e276573c4c64a06def",
+  "source_sha": "4442d403fcc00a72c08534ca1b69451cd28cea71",
+  "symlink_members": "none",
+  "zip_crc": "PASS",
+  "zip_members": 495
+}
