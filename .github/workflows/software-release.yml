@@ -92,7 +92,10 @@ jobs:
           GH_TOKEN: ${{ secrets.OPK_ADMIN_READ_TOKEN }}
         run: python scripts/preflight.py --repository "$GITHUB_REPOSITORY" --version v1.0.0 --commit "$GITHUB_SHA"
       - name: Run complete test suite
-        run: python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/software-release-tests.log"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/software-release-tests.log"
       - name: Fetch pinned TSA certificate and verify the signed current CRL
         shell: bash
         run: |

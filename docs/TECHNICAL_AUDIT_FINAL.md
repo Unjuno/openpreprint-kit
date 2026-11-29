@@ -15,7 +15,7 @@ This report separates technical Release criteria T1–T7 from G0–G7. Current G
 - Skip breakdown: ten symlink privilege tests, six POSIX launcher tests, and three POSIX key/directory-permission tests. They are not counted as passes; see the evidence README for exact test names and required runner environments.
 - A noncanonical global-Python run (296 tests, 4 failures, 13 errors, 16 skips) is also preserved in [`windows-environment-diagnostic-2026-11-29`](../evidence/acceptance/windows-environment-diagnostic-2026-11-29/). It used bibtexparser 1.4.3 instead of locked 2.1.0 and had no OpenSSL CLI in PATH. The failure cause was reproduced; the complete suite passed after recovery using the locked venv and OpenSSL 3.5.6.
 - Focused release/ACL regression: **12/12 passed**, including Windows case/NFKC path collisions, file/directory collisions, and paginated check-run guard assertions. The full 464-test suite also passed after these changes.
-- The candidate updates Windows private-key verification to check SID-based DACLs before reading the key. Tests cover the safe case, unsafe broad-read SID, localized display names mapped to that SID, inherited ACE rejection, unknown trustee rejection, and verify-time ACL recheck. The local Windows ACL cases passed.
+- The candidate updates Windows private-key verification to check SID-based DACLs before reading the key. Tests cover the safe case, unsafe broad-read SID, localized display names mapped to that SID, inherited ACE rejection, unknown trustee rejection, and verify-time ACL recheck. The local Windows ACL cases passed. POSIX private-seal tests were also run on Ubuntu 24.04.4 / Python 3.12.3 in WSL on the same physical PC: 13 tests, 8 passed, 5 Windows-only skips, no failures/errors. Raw log and hash are in [`wsl-posix-private-key-2026-11-29`](../evidence/acceptance/wsl-posix-private-key-2026-11-29/).
 - The new software Release path is manual-only, defaults to candidate-only (`publish=false`), retrieves every required check-run API page and verifies the reported total before accepting exact-SHA contexts, confirms the repository is public and immutable Releases are enabled, builds from `git archive`, signs the manifest digest using RFC 3161, creates SHA256SUMS, verifies the bundle on a separate runner with proxies unset, and delays the write-permission job until explicit publish input. Public verification checks immutable metadata, exact tag commit, and anonymous byte equality.
 - Source archive validation now rejects Windows case-fold/NFKC path collisions and file-vs-directory collisions in addition to traversal, ADS, DOS-reserved names, special files, and CRC faults.
 - Authenticated GitHub API readback now uses an opener with environment proxies disabled and redirects refused. Anonymous asset download does not carry the GitHub token.
@@ -49,8 +49,8 @@ This report separates technical Release criteria T1–T7 from G0–G7. Current G
 
 - **H:** A key with broad, inherited, or unknown access is rejected before it is read or created.
 - **T:** Windows safe create/verify and broad-read/inherited/unknown SID denial cases; localized group-name display values; POSIX owner/mode case on applicable runners.
-- **D:** All applicable local Windows ACL cases passed. One POSIX-only key-mode case skipped locally and must run on Linux/macOS. Ten Windows symlink privilege cases also require the hosted Windows runner.
-- **C:** The known defect is fixed in the candidate and the tested Windows path is sound for the covered ACEs. T3 remains UNKNOWN until exact candidate CI and the source security review finish.
+- **D:** All applicable local Windows ACL cases passed. Linux POSIX key/directory cases passed in WSL; five Windows-only cases skipped in WSL and were exercised on Windows. WSL shares the physical PC and is not independent custody. Ten Windows symlink privilege cases still require hosted Windows runner evidence.
+- **C:** The known defect is fixed in the candidate and the tested Windows/POSIX paths are sound for the covered permissions. T3 remains UNKNOWN until exact candidate hosted CI and the source security review finish.
 - **U:** Same-user/admin compromise and host kernel compromise are outside the filesystem ACL guarantee.
 
 ### H4 — API credentials and network boundary
@@ -65,7 +65,7 @@ This report separates technical Release criteria T1–T7 from G0–G7. Current G
 
 - **H:** Every required platform/interpreter pair executes the applicable tests and differential/formal checks on the candidate SHA.
 - **T:** Local Windows full suite and prior exact-head CI records.
-- **D:** Local Windows result on candidate source commit `5b0e4a8` is 464/445/19/0/0. The previous PR #80 head had 33/33 Python/Lean vectors and its supported Linux/macOS/Windows workflows passed; exact current-candidate hosted CI is not yet available.
+- **D:** Local Windows result on candidate source commit `5b0e4a8` is 464/445/19/0/0. POSIX private-seal subset on WSL source commit `1387510` is 13/8/5/0/0. The previous PR #80 head had 33/33 Python/Lean vectors and its supported Linux/macOS/Windows workflows passed; exact current-candidate hosted CI is not yet available.
 - **C:** Windows local evidence is PASS for that environment. T2, T5 and T7 are not PASS for the candidate.
 - **U:** Windows symlink privilege and POSIX-only checks are unexercised locally; exact candidate Python 3.10/3.12 CI on Windows/Linux/macOS must close those gaps.
 

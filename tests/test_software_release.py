@@ -161,6 +161,10 @@ class SoftwareReleaseTests(unittest.TestCase):
                          {'contents':'write','actions':'read'})
         self.assertEqual(workflow['jobs']['publish']['if'], 'inputs.publish == true')
         candidate_steps = workflow['jobs']['build-candidate']['steps']
+        test_step = next(step for step in candidate_steps if step.get('name') == 'Run complete test suite')
+        self.assertEqual(test_step['shell'], 'bash')
+        self.assertIn('set -euo pipefail', test_step['run'])
+        self.assertIn('python -m unittest discover -s tests -v 2>&1 | tee', test_step['run'])
         check_step = next(step for step in candidate_steps if step.get('name') ==
                           'Require all mandatory CI checks on this exact main SHA')
         preflight_step = next(step for step in candidate_steps if step.get('name') ==
