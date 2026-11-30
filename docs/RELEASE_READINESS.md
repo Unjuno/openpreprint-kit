@@ -1,13 +1,13 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-12-01, after PR #96):** main is a311c34267c8138016e9543cad0f6240291a4002. Required CI passed 9/9; the v1.0.1-labelled candidate and fresh-runner offline restore passed with publication skipped. Exact test totals, security regressions, candidate hashes and T1–T7 are in [the post-PR #96 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR96.md). Existing immutable v1.0.0 targets older source ed0d79c… and remains untouched. A successor publication requires approval of its exact version.
+> **Latest readback (2026-12-01, after PR #97):** main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All 9 required CI jobs passed, including Linux/Windows/macOS Python 3.10/3.12 suites and Lean/CodeQL. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) passed build and fresh-runner offline restoration with publication skipped. Exact totals, per-OS SKIPs, hashes, RFC 3161/CRL status and formal gate boundary are in [the exact-main evidence record](../evidence/acceptance/technical-release-candidate-v1.0.1-790bf580-2026-12-01/README.md). Existing immutable v1.0.0 identifies older source `ed0d79c…` and remains untouched; issuing current code under a new version requires owner approval.
 
-- **Readback:** 2026-12-01 JST, after PR #96
-- **Kit main:** a311c34267c8138016e9543cad0f6240291a4002
-- **PR #96:** merged normally; no Kit PR is open
-- **Required CI:** 9/9 success on the exact main SHA
-- **Candidate:** [run 46481409008](https://github.com/Unjuno/openpreprint-kit/actions/runs/46481409008), build and fresh offline verification succeeded, publication skipped
-- **Source ZIP:** 27,045,769 bytes; SHA-256 6b24c1bdc619ca218519708b4d097cfd1b0b9186476ac16f095c6a4e276f5de0
+- **Readback:** 2026-12-01 JST, after PR #97
+- **Kit main:** `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`
+- **PR #97:** merged normally; no Kit PR was open before preparing this evidence update
+- **Required CI:** 9/9 successful jobs on exact main; quality run required attempt 2 after a hosted macOS capacity cancellation on attempt 1
+- **Candidate:** [run 46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244), build and fresh offline verification succeeded; publish job skipped
+- **Source ZIP:** 27,063,291 bytes; SHA-256 `d2cec13c3832852b6581268ee65c22de1274ba66f72c2a75ad9519a1671c0c4e`
 - **Existing immutable Release:** v1.0.0, ID 462307265, source ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25; it is not the current source
 
 **Readback:** 2026-11-30 JST
@@ -59,15 +59,15 @@ R219/R220 are the latest exact local runs and detailed above. Earlier R215/R217 
 
 | Gate | State | Evidence boundary |
 |---|---|---|
-| T1 — required features | **PARTIAL** | Windows R219 and WSL 3.10/3.12 full suites pass on the local repair candidate, including Windows SID/ACL security regressions. Required hosted CI/review on the final patch SHA remains absent. |
-| T2 — Python/OS matrix | **PARTIAL** | Windows 3.12 R219 and WSL 3.10/3.12 full suites pass locally; WSL and Windows are the same physical PC. Windows 3.10, macOS, and hosted exact-SHA matrix remain unverified. |
-| T3 — no unresolved CRITICAL/HIGH defect | **UNKNOWN** | A read-only AI adversarial review found no confirmed HIGH/CRITICAL in its stated code scope. The managed Deep Scan did not start because the parent environment lacks a managed filesystem permission profile; exact-head CI/security review remains absent. Windows NTFS hardlink alias behavior was not dynamically resolved. |
-| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **PARTIAL** | Existing immutable `v1.0.0` was freshly retrieved anonymously (6/6 hashes) and reverified for manifest, RFC 3161 signature, pinned CA/current CRL; those results apply to source `ed0d79c…`. Local candidate `df04ae2…` separately passed all six asset hashes, timestamp/trust checks, and proxy-disabled clean-directory restore (524 source files, byte-identical notes). The candidate has no GitHub attestation, immutable Release, fresh runner or anonymous readback. The immutable v1.0.0 notes asset retains pre-publication wording. |
-| T5 — Lean and differential vectors | **PASS (local scope only)** | Exact local source `ea327f0…` built under Lean 4.35.0; generated vectors had no diff; differential check matched 33/33. Hosted final-SHA Lean CI remains unverified. |
-| T6 — release/version consistency | **FAIL for publishing the repair as `v1.0.0`** | The requested tag is occupied by an immutable older source and its attached notes asset is stale. The local `v1.0.1` label is not owner approval; neither the old tag nor assets can be corrected in place. |
-| T7 — exact final main and distribution | **BLOCKED** | The local repair has no PR head or final main SHA. The existing Release is immutable at `ed0d79c…`; it cannot be rewritten to the repaired source. |
+| T1 — required features | **PASS within tested scope** | All 9 mandatory exact-main CI jobs and candidate/offline-restore jobs passed; Windows SID/ACL regressions passed on Windows 3.10/3.12. See the post-PR #97 evidence record. |
+| T2 — Python/OS matrix | **PASS** | Linux, Windows Server 2025 and macOS on Python 3.10/3.12. All 7 full-suite jobs ran 483 tests with 0 FAIL/ERROR; per-job SKIPs and reasons are in the evidence record. |
+| T3 — no unresolved CRITICAL/HIGH defect | **UNKNOWN** | CodeQL ran successfully, but no full current-alert inventory or independent security audit was completed in this evidence pass. Passing CI/CodeQL is not a proof that no Critical/High defect exists. |
+| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **PARTIAL** | Exact-main candidate hashes/manifest, pinned CA/current signed CRL chain, RFC 3161 and fresh-runner offline restore passed. There is no public Release, attestation, or anonymous asset readback for current source `790bf…`; existing immutable v1.0.0 evidence applies to older `ed0d79c…`. |
+| T5 — Lean and differential vectors | **PASS** | Exact-main Lean build/kernel, no `sorry`/`admit`/axiom tactics, unchanged vector regeneration and differential checks passed on run `46487728751`. |
+| T6 — release/version consistency | **BLOCKED for issuing current source as `v1.0.0`** | The requested tag is already immutable at older source `ed0d79c…`. The candidate-only `v1.0.1` value is not approval to publish a successor. |
+| T7 — exact final main and distribution | **PASS for candidate-only distribution; NO-GO for public distribution** | Candidate run `46492271244` and fresh-runner restore bind to exact source `790bf…`; no public exact-source Release or anonymous readback exists. |
 
-See [TECHNICAL_AUDIT_FINAL.md](TECHNICAL_AUDIT_FINAL.md) and [TECHNICAL_ACCEPTANCE_FINAL.md](TECHNICAL_ACCEPTANCE_FINAL.md). G0–G7 remain unchanged and are not implied to PASS by a technical release.
+See [TECHNICAL_AUDIT_FINAL.md](TECHNICAL_AUDIT_FINAL.md), [TECHNICAL_ACCEPTANCE_FINAL.md](TECHNICAL_ACCEPTANCE_FINAL.md) and the [post-PR #97 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR97.md). G0–G7 remain unchanged and are not implied to PASS by a technical release.
 
 ## Account and operation boundary
 
