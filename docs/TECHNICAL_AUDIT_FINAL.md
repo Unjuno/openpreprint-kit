@@ -1,8 +1,8 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
-> **Current readback (2026-12-01, after PR #95):** exact main is `0cac4ae27ba244bf48cc8de930d6ecd4554c33b2`; exact-main required CI is 9/9 successful; first-paper self-application, software candidate, RFC 3161 verification, and fresh offline restore passed with publication skipped. Current T1–T7, skip accounting, and the immutable-version conflict are in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md). Existing immutable v1.0.0 remains bound to `ed0d79c…` and cannot be reused; the v1.0.1-labelled candidate remains unpublished.
+> **Latest readback (2026-12-01, after PR #96):** exact main is a311c34267c8138016e9543cad0f6240291a4002. Required CI passed 9/9; candidate timestamp/trust verification and fresh offline restoration passed; publication was skipped. The exact-source report, corrected hardlink test status, T1–T7 assessment and remaining version approval are in [the post-PR #96 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR96.md). Existing immutable v1.0.0 remains bound to ed0d79c… and was not modified.
 
-## Scope and fixed basis
+## Historical scope and fixed basis (2026-11-30; superseded by post-PR #96 follow-up)
 
 This is a bounded engineering audit for a technical software release, governed by [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). The Kit's live `main` was read as `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`. The local repair branch is based on that exact SHA. This report does not rewrite or PASS any G0–G7 gate in [V1_ACCEPTANCE.md](V1_ACCEPTANCE.md).
 
@@ -79,6 +79,6 @@ The repaired local `v1.0.1` candidate from `df04ae2…` was built and finalized 
 - **C — failure modes:** junction replacement during enumeration/read, broad key ACL, validated metadata replacement, `core.autocrlf` source mutation, missing OpenSSL on PATH, timestamp trust mismatch, and immutable tag collision.
 - **U — uncertainty:** a single local Windows host does not establish OS/runner independence. AI code review and CodeQL on old main do not prove zero unresolved HIGH defects; managed scan did not start. Windows NTFS hardlink behavior remains untested. RFC 3161 time is the TSA statement time; no accuracy or authorship claim follows from it.
 
-## Decision
+## Historical decision (2026-11-30; superseded by post-PR #96 follow-up)
 
 **Technical v1.0.0 release: NO-GO on the evidence currently available.** Do not publish from this branch. The repaired code must be reviewed through a PR, pass exact-head required CI, and produce a new candidate/fresh offline verification; version selection is blocked by the already occupied immutable `v1.0.0` tag.
