@@ -1,10 +1,10 @@
 # OpenPreprint Kit — technical acceptance (2026-11-30)
 
-> **Current acceptance readback (2026-12-01, after PR #96):** exact main is a311c34267c8138016e9543cad0f6240291a4002. Required CI passed 9/9, and the current-source candidate, RFC 3161 verification and fresh offline restore passed; publication was skipped. See [the post-PR #96 audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR96.md) for test/SKIP accounting, security regressions, hashes and T1–T7. Existing immutable v1.0.0 identifies older source ed0d79c… and is unchanged. The current source has no public Release.
+> **Current acceptance readback (2026-12-01, after PR #97):** exact main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. Required CI passed 9/9 jobs; all Python 3.10/3.12 Linux, Windows and macOS suites, Lean/CodeQL, candidate RFC 3161 verification and fresh-runner offline restore succeeded. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) used `publish=false`; no current-source public Release exists. Full test/SKIP and hash accounting is in [the exact-main evidence record](../evidence/acceptance/technical-release-candidate-v1.0.1-790bf580-2026-12-01/README.md). Existing immutable `v1.0.0` identifies older source `ed0d79c…` and remains unchanged.
 
 The current assessment follows the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). It does not bypass branch protection or authorize mutation of an existing immutable Release.
 
-The sections marked historical below preserve the 2026-11-30 baseline. The current T1–T7 assessment is in the post-PR #96 follow-up linked above.
+The sections marked historical below preserve the 2026-11-30 baseline. The current T1–T7 assessment and exact-main evidence are in the post-PR #97 follow-up linked above.
 
 ## Historical target and result (2026-11-30; superseded by post-PR #96 follow-up)
 

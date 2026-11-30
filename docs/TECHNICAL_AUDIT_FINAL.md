@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
-> **Latest readback (2026-12-01, after PR #96):** exact main is a311c34267c8138016e9543cad0f6240291a4002. Required CI passed 9/9; candidate timestamp/trust verification and fresh offline restoration passed; publication was skipped. The exact-source report, corrected hardlink test status, T1–T7 assessment and remaining version approval are in [the post-PR #96 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR96.md). Existing immutable v1.0.0 remains bound to ed0d79c… and was not modified.
+> **Latest readback (2026-12-01, after PR #97):** exact main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All nine required CI jobs and the `publish=false` candidate build/fresh-runner offline restore succeeded. Windows 3.10/3.12 logs show the SID, localized trustee, inherited DACL and key-file rejection regressions passing. Exact matrix totals/SKIPs, candidate and artifact hashes, RFC 3161/CRL evidence, T1–T7 determinations, and G0–G7 boundary are in [the post-PR #97 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR97.md). Existing immutable v1.0.0 is bound to older source `ed0d79c…` and was not modified.
 
 ## Historical scope and fixed basis (2026-11-30; superseded by post-PR #96 follow-up)
 
