@@ -1,0 +1,9 @@
+OS: Microsoft Windows 11 Home, version 10.0.26300, build 26300
+Python environment: repository .venv
+Python: Python 3.12.10
+bibtexparser: 2.1.0
+pip check: No broken requirements found.
+OpenSSL: OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
+Full suite: 482 total, 462 passed, 20 skipped, 0 failed, 0 errors
+Skip groups: 10 POSIX-only tests; 10 Windows symlink-privilege tests
+Launcher focused test: 5 total, 1 passed, 4 skipped (POSIX shell integration)

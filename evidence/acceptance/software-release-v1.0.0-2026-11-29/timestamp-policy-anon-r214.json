@@ -1,0 +1,9 @@
+{
+  "ca_file": "../technical-final-d709a38-2026-11-30/candidate-v1.0.1-ea327f0/trust/ca.pem",
+  "ca_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+  "crl_file": "../technical-final-d709a38-2026-11-30/candidate-v1.0.1-ea327f0/trust/crl.pem",
+  "policy_oid": "1.2.3.4.1",
+  "schema_version": 1,
+  "timeout_seconds": 45,
+  "tsa_url": "https://freetsa.org/tsr"
+}
