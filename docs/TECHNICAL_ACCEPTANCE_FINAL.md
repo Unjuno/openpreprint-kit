@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical acceptance (2026-11-30)
 
-> **Current acceptance readback (2026-11-30):** PR #92 merged as `cf59442a1b2bd33c59cfd25b69ccead00ed0f37e`, with tree identical to the fully tested PR head. All PR-tree platform matrix checks passed. Main SHA macOS 3.10 retry remains queued; main Windows, Linux audit, macOS 3.12, Validate, CodeQL, Lean, and self-application passed. The current T1–T7 assessment is in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md), which supersedes the historical local-candidate table below. Release remains NO-GO pending main retry and final-main distribution evidence; immutable `v1.0.0` is already bound to older source.
+> **Current acceptance readback (2026-12-01):** exact main is `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`. Required CI is 9/9 successful; the exact-main v1.0.1 candidate and fresh-runner offline restore passed, with publication intentionally skipped. Current T1–T7 decisions and exact skip accounting are in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md). The existing immutable v1.0.0 is bound to older source `ed0d79c…`; do not reuse it. The repaired source is NO-GO for publication until an unused exact version is approved and public-release checks are completed.
 
 This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). It is a current evidence assessment, not permission to override branch protection or mutate an existing immutable Release.
 

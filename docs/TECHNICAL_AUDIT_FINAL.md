@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
-> **Current state (2026-11-30):** PR #92 is merged as `cf59442a1b2bd33c59cfd25b69ccead00ed0f37e`; its main tree exactly matches tested PR head `02b5e2d12f1306dc874c5d96ac75e5eab22f3dfd`. All PR-tree platform checks passed. On the merge SHA, main macOS 3.10 retry remains queued; main Windows, Linux audit, macOS 3.12, Validate, CodeQL, Lean, and self-application passed. The immutable `v1.0.0` is bound to older source `ed0d79c…`; no successor Release has been published. See [the current follow-up and gates](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md).
+> **Current state (2026-12-01):** current main is `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`; required CI is 9/9 successful. The exact-main v1.0.1 candidate and fresh-runner offline verification passed; publication was skipped. The existing immutable v1.0.0 targets older source `ed0d79c…`. See [the current follow-up and T1–T7 decision](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md); prior dated sections below are historical readbacks.
 
 ## Scope and fixed basis
 
