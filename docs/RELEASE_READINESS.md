@@ -1,6 +1,12 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-11-30):** PR #92 merged as `cf59442a1b2bd33c59cfd25b69ccead00ed0f37e`; main tree matches fully tested PR head `02b5e2d12f1306dc874c5d96ac75e5eab22f3dfd`. PR-tree checks all passed; main SHA macOS 3.10 retry is still queued while the other main checks passed. Current T1–T7 state is in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md). Keep Release NO-GO until the main retry and final-main candidate proof pass; existing immutable `v1.0.0` remains bound to older source `ed0d79c…`.
+> **Latest readback (2026-12-01):** current main is `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`; required CI is 9/9 successful. Exact-main v1.0.1 candidate creation and fresh-runner offline restoration passed; `publish` was skipped. T1–T7 and all test skips are recorded in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md). Existing immutable v1.0.0 remains at older source `ed0d79c…`; publication of repaired source as v1.0.0 is NO-GO. The legacy detailed readback below is historical.
+
+- **Readback:** 2026-12-01 JST
+- **Kit main:** `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`
+- **Candidate run:** [46442043129](https://github.com/Unjuno/openpreprint-kit/actions/runs/46442043129), publication skipped
+- **Exact-main self-application:** [46446831865](https://github.com/Unjuno/openpreprint-kit/actions/runs/46446831865), success; no publication
+- **Existing immutable Release:** `v1.0.0`, ID `462307265`, source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`
 
 **Readback:** 2026-11-30 JST
 **Kit main:** `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`
