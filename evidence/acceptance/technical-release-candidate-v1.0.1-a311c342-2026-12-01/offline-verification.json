@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "6b24c1bdc619ca218519708b4d097cfd1b0b9186476ac16f095c6a4e276f5de0",
+  "asset_count": 6,
+  "manifest_sha256": "3d9c4dc39b814c9afab58100d5e5e512b2586c0699e5483b98a4e63e52edf805",
+  "source_commit": "a311c34267c8138016e9543cad0f6240291a4002",
+  "status": "PASS",
+  "timestamp": {
+    "accuracy_microseconds": null,
+    "authorship": "NOT_PROVEN",
+    "basis": "caller_supplied_trust_policy",
+    "ca_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "certificate_time_policy": "valid_now_and_at_token_time",
+    "existence_upper_bound_utc": null,
+    "message_sha256": "3d9c4dc39b814c9afab58100d5e5e512b2586c0699e5483b98a4e63e52edf805",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "policy_oid": "1.2.3.4.1",
+    "public_availability": "NOT_PROVEN",
+    "revocation": "checked_current_crls_full_chain",
+    "schema_version": 1,
+    "status": "VERIFIED",
+    "tsa_time_utc": "2026-11-30T18:12:22+00:00",
+    "verified_at_utc": "2026-11-30T18:12:54.272894+00:00"
+  },
+  "version": "v1.0.1"
+}

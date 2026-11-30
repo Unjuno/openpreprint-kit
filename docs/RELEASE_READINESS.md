@@ -1,12 +1,14 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-12-01, after PR #95):** exact Kit main is `0cac4ae27ba244bf48cc8de930d6ecd4554c33b2`. Required CI is 9/9 successful; first-paper self-application, RFC 3161 verification, exact-main v1.0.1-labelled candidate and fresh offline verification passed, with publication skipped. See [the post-PR #95 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md) for T1–T7 and per-job test/SKIP counts. Existing immutable v1.0.0 targets older source `ed0d79c…`; it cannot be updated or reused. The current source was not released. Any successor version requires exact-version owner approval. The detailed readback below is historical.
+> **Latest readback (2026-12-01, after PR #96):** main is a311c34267c8138016e9543cad0f6240291a4002. Required CI passed 9/9; the v1.0.1-labelled candidate and fresh-runner offline restore passed with publication skipped. Exact test totals, security regressions, candidate hashes and T1–T7 are in [the post-PR #96 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR96.md). Existing immutable v1.0.0 targets older source ed0d79c… and remains untouched. A successor publication requires approval of its exact version.
 
-- **Readback:** 2026-12-01 JST
-- **Kit main:** `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`
-- **Candidate run:** [46442043129](https://github.com/Unjuno/openpreprint-kit/actions/runs/46442043129), publication skipped
-- **Exact-main self-application:** [46446831865](https://github.com/Unjuno/openpreprint-kit/actions/runs/46446831865), success; no publication
-- **Existing immutable Release:** `v1.0.0`, ID `462307265`, source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`
+- **Readback:** 2026-12-01 JST, after PR #96
+- **Kit main:** a311c34267c8138016e9543cad0f6240291a4002
+- **PR #96:** merged normally; no Kit PR is open
+- **Required CI:** 9/9 success on the exact main SHA
+- **Candidate:** [run 46481409008](https://github.com/Unjuno/openpreprint-kit/actions/runs/46481409008), build and fresh offline verification succeeded, publication skipped
+- **Source ZIP:** 27,045,769 bytes; SHA-256 6b24c1bdc619ca218519708b4d097cfd1b0b9186476ac16f095c6a4e276f5de0
+- **Existing immutable Release:** v1.0.0, ID 462307265, source ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25; it is not the current source
 
 **Readback:** 2026-11-30 JST
 **Kit main:** `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`
