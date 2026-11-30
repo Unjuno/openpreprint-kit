@@ -1,5 +1,7 @@
 # OpenPreprint Kit — Release Readiness
 
+> **Latest readback:** implementation commit `02ef87f630cfb56aa69dbd844c01f7cbe4460250` in PR #92 passed exact-head CI and includes the hard-link alias fix. The documentation-only follow-up advances the PR head and triggers another CI readback. The prior repository-state bullets below are historical and superseded by [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md). Keep Release NO-GO: immutable `v1.0.0` is bound to old source `ed0d79c…`, PR is unmerged, and no successor version is approved.
+
 **Readback:** 2026-11-30 JST
 **Kit main:** `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`
 **Local repair branch:** `codex/technical-audit-evidence-2026-11-30` at `df04ae23f01ffa5b622997bd43ade50daf8caa70` (not pushed; based on the main SHA above)

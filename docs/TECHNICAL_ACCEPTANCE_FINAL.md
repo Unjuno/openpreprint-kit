@@ -1,5 +1,7 @@
 # OpenPreprint Kit — technical acceptance (2026-11-30)
 
+> **Current acceptance readback:** implementation commit `02ef87f630cfb56aa69dbd844c01f7cbe4460250` in PR #92 passed hosted CI and the platform matrix. This documentation-only follow-up advances the PR head and triggers another CI readback. Current T1–T7 states and skip breakdown are in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md), which supersedes the historical local-candidate table below. Release remains NO-GO: PR #92 is not merged, final-main distribution evidence is absent, and immutable `v1.0.0` already points to older source.
+
 This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). It is a current evidence assessment, not permission to override branch protection or mutate an existing immutable Release.
 
 ## Target and result

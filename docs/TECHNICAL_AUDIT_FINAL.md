@@ -1,5 +1,7 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
+> **Current state:** implementation commit `02ef87f630cfb56aa69dbd844c01f7cbe4460250` in PR #92 passed exact-head CI, including Windows/macOS/Linux regression, CodeQL, Lean, self-application, and fresh offline restore. It contains a reproduced and repaired hard-link alias read defect. This report-only follow-up advances the PR head and triggers another CI readback. The requested `v1.0.0` is already immutable at older source `ed0d79c…`, so a new Release remains NO-GO. Current evidence and gates are in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md).
+
 ## Scope and fixed basis
 
 This is a bounded engineering audit for a technical software release, governed by [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). The Kit's live `main` was read as `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`. The local repair branch is based on that exact SHA. This report does not rewrite or PASS any G0–G7 gate in [V1_ACCEPTANCE.md](V1_ACCEPTANCE.md).
