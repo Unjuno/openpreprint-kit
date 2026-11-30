@@ -1,0 +1,19 @@
+test_authenticated_github_api_client_disables_proxies_and_redirects (test_software_release.SoftwareReleaseTests.test_authenticated_github_api_client_disables_proxies_and_redirects) ... ok
+test_build_is_bound_to_the_complete_source_commit (test_software_release.SoftwareReleaseTests.test_build_is_bound_to_the_complete_source_commit) ... ok
+test_build_refuses_to_overwrite_existing_bundle (test_software_release.SoftwareReleaseTests.test_build_refuses_to_overwrite_existing_bundle) ... ok
+test_build_rejects_a_source_sha_other_than_checkout_head (test_software_release.SoftwareReleaseTests.test_build_rejects_a_source_sha_other_than_checkout_head) ... ok
+test_build_renders_new_semver_into_versioned_release_notes (test_software_release.SoftwareReleaseTests.test_build_renders_new_semver_into_versioned_release_notes) ... ok
+test_duplicate_manifest_keys_are_rejected (test_software_release.SoftwareReleaseTests.test_duplicate_manifest_keys_are_rejected) ... ok
+test_public_asset_url_rejects_lookalike_hosts (test_software_release.SoftwareReleaseTests.test_public_asset_url_rejects_lookalike_hosts) ... ok
+test_publishing_waits_for_offline_verify_and_anonymous_readback (test_software_release.SoftwareReleaseTests.test_publishing_waits_for_offline_verify_and_anonymous_readback) ... ok
+test_release_version_is_stable_semver_only (test_software_release.SoftwareReleaseTests.test_release_version_is_stable_semver_only) ... ok
+test_software_release_workflow_is_gated_and_least_privilege (test_software_release.SoftwareReleaseTests.test_software_release_workflow_is_gated_and_least_privilege) ... ok
+test_source_archive_rejects_path_traversal_and_special_files (test_software_release.SoftwareReleaseTests.test_source_archive_rejects_path_traversal_and_special_files) ... ok
+test_source_archive_requires_expected_root_and_valid_crc (test_software_release.SoftwareReleaseTests.test_source_archive_requires_expected_root_and_valid_crc) ... ok
+test_timestamp_and_sums_bind_the_bundle_and_detect_asset_changes (test_software_release.SoftwareReleaseTests.test_timestamp_and_sums_bind_the_bundle_and_detect_asset_changes) ... ok
+test_timestamp_refuses_existing_sidecars (test_software_release.SoftwareReleaseTests.test_timestamp_refuses_existing_sidecars) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 40.879s
+
+OK
