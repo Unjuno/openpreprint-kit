@@ -29,15 +29,22 @@ The local change set hardens Windows private observation signing ACL checks, use
 - `compileall`, `git diff --check`, draft metadata validation, and `research_package.py --check` pass on the current worktree. Draft metadata validation reports six expected root-template placeholders and missing `paper/paper.pdf`; the approved manuscript is under `manuscripts/openpreprint-kit` and has its separate self-application workflow.
 - The managed Codex Security diff scan did not complete because its service could not resolve this worktree as a non-bare Git repository with a resolvable HEAD. This is not reported as a clean security scan. Current main CodeQL success is pre-patch evidence only.
 
+## Exact-source local verification added (2026-11-30, R204)
+
+A clean Git clone of exact source `ea327f0e03f0482a12e2c88dc4199c8cb9ced143` was tested under Ubuntu 24.04.4 LTS on WSL2 (same physical PC; not independent host evidence). Python 3.12.3 full suite: 482 total, 470 PASS, 12 SKIP, 0 FAIL, 0 ERROR; the 12 skips are 2 optional external citation-validator tests and 10 Windows-only ACL/Win32/junction tests. Raw exact-clone log SHA-256 `7a4db4d12eb16c724a444641e8835ac1a207532a079345b764bf4d65c2b9d0e3`. A separate archive-derived diagnostic log had 2 CRLF-related failures and remains preserved, but is not the exact-clone run.
+
+Python 3.10.19: 482 total, 463 PASS, 19 SKIP, 0 FAIL, 0 ERROR (2 optional citation validator + 7 optional Hypothesis property tests + 10 Windows-only tests). Its original exact-clone log was recovered from WSL temporary storage and retained with SHA-256 `d6015df958b2fc3196f083182f45b1b54fc5cae899bc57c674578037ff8227d0`. The diagnostic Windows-archive copy had 2 failures due CRLF conversion of the shell launcher; an exact Git clone passed. Candidate evidence and hashes are under [R204 evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/candidate-v1.0.1-ea327f0/linux-wsl2-exact-ea327f0-r204/).
+
+Lean 4.35.0 build and evaluation passed; vector regeneration had no diff; differential checks matched 33/33. These are local candidate results only. No macOS or hosted candidate-SHA CI was run.
 ## T-gate assessment
 
 | Gate | State | Evidence boundary |
 |---|---|---|
-| T1 — required features | **UNKNOWN for release** | Full Windows suite and affected regressions pass on tested source commit `2923c55…`; exact hosted release source is not fixed. |
-| T2 — Python/OS matrix | **UNKNOWN** | Exact patched source still needs Python 3.10/3.12 on applicable Linux, Windows and macOS CI. Local suite recorded 21 documented environment-specific skips. |
+| T1 — required features | **PARTIAL** | Windows full suite on code-equivalent `2923c55…` (no `scripts/` or `tests/` changes through `ea327f0…`) and exact-source WSL Python 3.12 suite pass; hosted final-SHA review/CI remains absent. |
+| T2 — Python/OS matrix | **PARTIAL** | Local Windows full suite and WSL Python 3.10/3.12 exact-clone suites pass with retained logs. macOS and hosted final-SHA matrix remain unverified. WSL is same physical PC. |
 | T3 — no unresolved CRITICAL/HIGH defect | **UNKNOWN** | Several boundary findings were repaired and regression-tested. The managed security scan did not run, and the unpushed patch has not received exact-head review/CI. |
-| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **UNKNOWN** | Local candidate from `3ccf5ef…` passed bundle verification, RFC 3161/CA/CRL checks and offline ZIP restore (566 members). Its archive SHA-256 is `532da8e1…00803e`, manifest SHA-256 `9cc4937a…adddcc5`. No exact-final-main GitHub attestation, immutable Release or anonymous readback exists. The hosted run `46296817234` targets old `d709a38…`. |
-| T5 — Lean and differential vectors | **UNKNOWN** | Old main succeeded; no exact repaired-source CI result exists. |
+| T4 — integrity, RFC 3161, attestations, anonymous retrieval and restore | **PARTIAL** | Local candidate from `3ccf5ef…` passed bundle verification, RFC 3161/CA/CRL checks and offline ZIP restore (566 members). Its archive SHA-256 is `532da8e1…00803e`, manifest SHA-256 `9cc4937a…adddcc5`. No exact-final-main GitHub attestation, immutable Release or anonymous readback exists. The hosted run `46296817234` targets old `d709a38…`. |
+| T5 — Lean and differential vectors | **PASS (local scope only)** | Exact local source `ea327f0…` built under Lean 4.35.0; generated vectors had no diff; differential check matched 33/33. Hosted final-SHA Lean CI remains unverified. |
 | T6 — release/version consistency | **FAIL for `v1.0.0`** | The requested tag is occupied by an immutable older source. It cannot be reused. |
 | T7 — exact final main and distribution | **BLOCKED** | The local repair has no PR head or final main SHA. |
 

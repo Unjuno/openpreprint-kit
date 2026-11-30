@@ -1,0 +1,5 @@
+✔ [2/6] Built OpenPreprintFormal.StateTransition (3.9s)
+✔ [3/6] Built OpenPreprintFormal.ReleaseAssets (4.2s)
+✔ [4/6] Built OpenPreprintFormal.EvidenceBinding (4.2s)
+✔ [5/6] Built OpenPreprintFormal (291ms)
+Build completed successfully (6 jobs).

@@ -38,10 +38,17 @@ PDF preflight used a check-then-open path operation, while first-paper and gener
 
 The complete local Windows suite passed on commit `2923c554e4d456da9828cf3de11fd859a2710de6`: 482 run, 461 passed, 21 skipped, zero failures/errors. This is one local Windows environment and not cross-OS or hosted evidence. See [local repair evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/LOCAL_REPAIR_README.md).
 
+## Exact-source Linux and Lean verification (R204)
+
+A clean exact-source Git clone of `ea327f0e03f0482a12e2c88dc4199c8cb9ced143` was tested in Ubuntu 24.04.4 LTS under WSL2 (same physical PC as Windows). Python 3.12.3: 482 total, 470 PASS, 12 SKIP, 0 FAIL, 0 ERROR. The skips were 2 optional external citation validator checks and 10 Windows-only checks. Exact-clone log SHA-256: `7a4db4d12eb16c724a444641e8835ac1a207532a079345b764bf4d65c2b9d0e3`.
+
+Python 3.10.19: 482 total, 463 PASS, 19 SKIP, 0 failures/errors. Its 19 skips comprise 2 external citation-validator, 7 optional Hypothesis tests, and 10 Windows-only checks. Exact-clone raw log SHA-256: `d6015df958b2fc3196f083182f45b1b54fc5cae899bc57c674578037ff8227d0`. A separate archive-derived diagnostic had two CRLF-related launcher failures and remains preserved; it is not counted as exact-source passing evidence.
+
+Lean 4.35.0 built `OpenPreprintFormal` and `GeneratedVectors`; `lake env lean ModelEval.lean` succeeded; vector regeneration caused no diff; differential check matched 33/33. Evidence logs and SHA256SUMS: [R204 evidence](../evidence/acceptance/technical-final-d709a38-2026-11-30/candidate-v1.0.1-ea327f0/linux-wsl2-exact-ea327f0-r204/).
 ## Open findings / limits
 
 1. The managed Codex Security diff scan did not run: its service rejected the worktree because it could not resolve a non-bare Git `HEAD`. Per the security tool's operating instructions, this was not replaced with a shell-authored scan result. Manual review and repository CodeQL evidence are separate; no claim of completed automated independent security assessment is made.
-2. The fixed code has not yet run on GitHub Actions or on Linux/macOS. A local source candidate was timestamped and restored offline at `3ccf5ef…`, but this is not hosted CI, an attestation, public immutable release, or anonymous readback. The successful 9/9 main checks and candidate run `46296817234` target pre-fix `d709a38`.
+2. The fixed code has not yet run on GitHub Actions or macOS. Local Linux evidence exists on WSL2 for Python 3.12 (same physical machine as Windows). A local source candidate was timestamped and restored offline at `3ccf5ef…`, but this is not hosted CI, an attestation, public immutable release, or anonymous readback. The successful 9/9 main checks and candidate run `46296817234` target pre-fix `d709a38`.
 3. The 482-test local Windows suite completed. Windows 11 is one physical environment and does not substitute for hosted Windows Server/macOS/Linux runs; 21 local tests were skipped for documented platform/privilege reasons.
 4. The source tag `v1.0.0` is occupied by an immutable older build. A new release needs a new version and explicit owner approval of that exact version. No tag or Release was created by this audit.
 5. Issue #5 currently records G0–G5 PARTIAL and G6–G7 BLOCKED, with independence UNPROVEN. Technical fixes do not complete G0–G7.
@@ -50,7 +57,7 @@ The complete local Windows suite passed on commit `2923c554e4d456da9828cf3de11fd
 
 - **H — falsifiable requirement:** manuscript files copied into a publication stage must be regular, bounded files under the selected manuscript tree; a raced junction must never stage or transmit bytes from outside.
 - **T — tests:** Windows focused staging regressions and publisher integration; Windows full suite; after PR creation, GitHub Python 3.10/3.12 and Windows/Linux/macOS required matrices; exact-SHA candidate build and fresh offline restore.
-- **D — observed decision:** F-01/F-02/F-03/F-04 repairs and the full Windows suite pass locally. Full-source acceptance is not yet PASS because hosted matrices, managed scan, and final exact-main candidate evidence remain outstanding.
+- **D — observed decision:** F-01/F-02/F-03/F-04 repairs and the full Windows suite pass locally. Full-source acceptance is not yet PASS because hosted matrices, managed scan, and final exact-main candidate evidence remain outstanding. Local WSL Python 3.10/3.12 and Lean checks pass.
 - **C — failure modes:** junction replacement during enumeration/read, wide key ACL, replacement of validated metadata, missing OpenSSL on PATH, timestamp trust mismatch, and immutable tag collision.
 - **U — uncertainty:** a single local Windows host does not establish OS/runner independence. CodeQL success on the old main SHA and the incomplete managed scan do not establish zero unresolved HIGH defects on the repaired tree. RFC 3161 time is the TSA statement time; no accuracy or authorship claim follows from it.
 

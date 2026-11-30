@@ -1,0 +1,2 @@
+✔ [5/5] Built OpenPreprintFormal.GeneratedVectors (330ms)
+Build completed successfully (5 jobs).
