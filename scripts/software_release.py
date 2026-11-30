@@ -184,7 +184,8 @@ def build(source_root: Path, version: str, source_commit: str, notes_path: Path,
     prefix = f'openpreprint-kit-{version}/'
     try:
         with archive_path.open('xb') as archive:
-            result = subprocess.run(['git', 'archive', '--format=zip', '--prefix=' + prefix,
+            result = subprocess.run(['git', '-c', 'core.autocrlf=false', 'archive',
+                                     '--format=zip', '--prefix=' + prefix,
                                      source_commit], cwd=root, stdout=archive,
                                     stderr=subprocess.PIPE, timeout=120, check=False)
         if result.returncode:
