@@ -1,6 +1,6 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-12-01):** current main is `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`; required CI is 9/9 successful. Exact-main v1.0.1 candidate creation and fresh-runner offline restoration passed; `publish` was skipped. T1–T7 and all test skips are recorded in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md). Existing immutable v1.0.0 remains at older source `ed0d79c…`; publication of repaired source as v1.0.0 is NO-GO. The legacy detailed readback below is historical.
+> **Latest readback (2026-12-01):** exact Kit main is `0fc94223ef576971150833c34e0f7bf35a0230ac`. Required CI is 9/9 successful; first-paper self-application and exact-main v1.0.1 candidate/fresh offline verification passed, with publication skipped. See [the post-PR #94 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md) for T1–T7 and per-job test/SKIP counts. Existing immutable v1.0.0 targets older source `ed0d79c…`. No updated Release was issued; a future successor requires exact-version owner approval. The detailed readback below is historical.
 
 - **Readback:** 2026-12-01 JST
 - **Kit main:** `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`
@@ -67,6 +67,6 @@ R219/R220 are the latest exact local runs and detailed above. Earlier R215/R217 
 
 See [TECHNICAL_AUDIT_FINAL.md](TECHNICAL_AUDIT_FINAL.md) and [TECHNICAL_ACCEPTANCE_FINAL.md](TECHNICAL_ACCEPTANCE_FINAL.md). G0–G7 remain unchanged and are not implied to PASS by a technical release.
 
-## External-action constraint
+## Account and operation boundary
 
-The GitHub CLI and connected GitHub API session currently authenticate as `Unjuno`. The previously authorized collaborator `TAKAYASHIKIJUNYA` has `write` permission, but no local credential for that account is available (`gh auth switch` reports it is not logged in). A separate account named `Takayashiki` currently has only `read` permission, and the repository has no pending collaborator invitations. The user has prohibited write actions as `Unjuno`; therefore this work did not push the branch, create a PR, post an Issue comment, change settings, or start a release. No second account is counted as an independent human reviewer, auditor, or custodian.
+GitHub writes for this update use the authorized `TAKAYASHIKIJUNYA` account, whose repository permission currently reads `write`. `Unjuno` and `TAKAYASHIKIJUNYA` are operated by the same owner; switching accounts is technical access only and receives no independent-review, audit, witness, or custody credit. This evidence update does not change settings or publish a Release.

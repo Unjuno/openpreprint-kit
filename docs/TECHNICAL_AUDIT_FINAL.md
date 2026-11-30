@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
-> **Current state (2026-12-01):** current main is `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`; required CI is 9/9 successful. The exact-main v1.0.1 candidate and fresh-runner offline verification passed; publication was skipped. The existing immutable v1.0.0 targets older source `ed0d79c…`. See [the current follow-up and T1–T7 decision](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01.md); prior dated sections below are historical readbacks.
+> **Current readback (2026-12-01):** exact main is `0fc94223ef576971150833c34e0f7bf35a0230ac`; exact-main required CI is 9/9 successful; first-paper self-application and software candidate/fresh offline verification passed with publication skipped. Current T1–T7 and skip accounting are in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md). Existing immutable v1.0.0 remains bound to `ed0d79c…` and cannot be reused; v1.0.1 remains unpublished and unapproved.
 
 ## Scope and fixed basis
 
