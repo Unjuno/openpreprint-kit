@@ -1,6 +1,6 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-12-01):** exact Kit main is `0fc94223ef576971150833c34e0f7bf35a0230ac`. Required CI is 9/9 successful; first-paper self-application and exact-main v1.0.1 candidate/fresh offline verification passed, with publication skipped. See [the post-PR #94 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md) for T1–T7 and per-job test/SKIP counts. Existing immutable v1.0.0 targets older source `ed0d79c…`. No updated Release was issued; a future successor requires exact-version owner approval. The detailed readback below is historical.
+> **Latest readback (2026-12-01, after PR #95):** exact Kit main is `0cac4ae27ba244bf48cc8de930d6ecd4554c33b2`. Required CI is 9/9 successful; first-paper self-application, RFC 3161 verification, exact-main v1.0.1-labelled candidate and fresh offline verification passed, with publication skipped. See [the post-PR #95 technical audit](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md) for T1–T7 and per-job test/SKIP counts. Existing immutable v1.0.0 targets older source `ed0d79c…`; it cannot be updated or reused. The current source was not released. Any successor version requires exact-version owner approval. The detailed readback below is historical.
 
 - **Readback:** 2026-12-01 JST
 - **Kit main:** `d01aee6f0184b5d760cad56d6d5ceb2d2a00e05d`

@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical acceptance (2026-11-30)
 
-> **Current acceptance readback (2026-12-01):** exact main is `0fc94223ef576971150833c34e0f7bf35a0230ac`. Required CI, exact-main self-application, candidate build and fresh offline verification passed; candidate publication was skipped. The T1–T7 evidence and current NO-GO boundary are in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR94.md). The immutable v1.0.0 identifies older source `ed0d79c…`; do not alter or reuse it.
+> **Current acceptance readback (2026-12-01, after PR #95):** exact main is `0cac4ae27ba244bf48cc8de930d6ecd4554c33b2`. Required CI, exact-main self-application, candidate build, RFC 3161 verification and fresh offline restoration passed; candidate publication was skipped. Current T1–T7 results and the v1.0.0 version collision are recorded in [TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md](TECHNICAL_AUDIT_FOLLOWUP_2026-12-01-POST-PR95.md). The immutable v1.0.0 identifies older source `ed0d79c…`; do not alter or reuse it. The report does not claim a public release of this source.
 
 This decision applies the unchanged T1–T7 policy in [TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md). It is a current evidence assessment, not permission to override branch protection or mutate an existing immutable Release.
 

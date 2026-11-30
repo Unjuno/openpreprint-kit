@@ -1,0 +1,16 @@
+{
+  "archive": {
+    "name": "openpreprint-kit-v1.0.1-source.zip",
+    "sha256": "5f360ad0f531048244d437368223b198e1fe87e99647a680806d1f2f8f1ee383",
+    "size_bytes": 26635675
+  },
+  "format": "openpreprint-kit-software-source-1",
+  "release_notes": {
+    "name": "RELEASE_NOTES_v1.0.1.md",
+    "sha256": "9828592ed2d5be99d7164bacbd97a79c7e929ba95de7912326eef797dc433013",
+    "size_bytes": 1128
+  },
+  "schema_version": 1,
+  "source_commit": "0cac4ae27ba244bf48cc8de930d6ecd4554c33b2",
+  "version": "v1.0.1"
+}
