@@ -1,6 +1,6 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback:** implementation commit `02ef87f630cfb56aa69dbd844c01f7cbe4460250` in PR #92 passed exact-head CI and includes the hard-link alias fix. The documentation-only follow-up advances the PR head and triggers another CI readback. The prior repository-state bullets below are historical and superseded by [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md). Keep Release NO-GO: immutable `v1.0.0` is bound to old source `ed0d79c…`, PR is unmerged, and no successor version is approved.
+> **Latest readback (2026-11-30):** PR #92 merged as `cf59442a1b2bd33c59cfd25b69ccead00ed0f37e`; main tree matches fully tested PR head `02b5e2d12f1306dc874c5d96ac75e5eab22f3dfd`. PR-tree checks all passed; main SHA macOS 3.10 retry is still queued while the other main checks passed. Current T1–T7 state is in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md). Keep Release NO-GO until the main retry and final-main candidate proof pass; existing immutable `v1.0.0` remains bound to older source `ed0d79c…`.
 
 **Readback:** 2026-11-30 JST
 **Kit main:** `d709a38b83827ee0a7bf56a53c114cfe0326b9ea`

@@ -1,6 +1,6 @@
 # OpenPreprint Kit — technical audit (2026-11-30)
 
-> **Current state:** implementation commit `02ef87f630cfb56aa69dbd844c01f7cbe4460250` in PR #92 passed exact-head CI, including Windows/macOS/Linux regression, CodeQL, Lean, self-application, and fresh offline restore. It contains a reproduced and repaired hard-link alias read defect. This report-only follow-up advances the PR head and triggers another CI readback. The requested `v1.0.0` is already immutable at older source `ed0d79c…`, so a new Release remains NO-GO. Current evidence and gates are in [TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md).
+> **Current state (2026-11-30):** PR #92 is merged as `cf59442a1b2bd33c59cfd25b69ccead00ed0f37e`; its main tree exactly matches tested PR head `02b5e2d12f1306dc874c5d96ac75e5eab22f3dfd`. All PR-tree platform checks passed. On the merge SHA, main macOS 3.10 retry remains queued; main Windows, Linux audit, macOS 3.12, Validate, CodeQL, Lean, and self-application passed. The immutable `v1.0.0` is bound to older source `ed0d79c…`; no successor Release has been published. See [the current follow-up and gates](TECHNICAL_AUDIT_FOLLOWUP_2026-11-30.md).
 
 ## Scope and fixed basis
 
