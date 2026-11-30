@@ -1,0 +1,22 @@
+{
+  "approval_basis": "USER_CONFIRMED_NOT_ID_VERIFIED",
+  "archive_sha256": "22ec833dbdb0896d349bf35ac03900b8706419b3283f401a266a828f2a32fb8b",
+  "author_approved": true,
+  "authorship": "NOT_PROVEN",
+  "display_author": "Unjuno",
+  "first_publication": "NOT_PROVEN",
+  "independent_security_audit": false,
+  "independent_witness": false,
+  "license": "CC-BY-4.0",
+  "license_granted": true,
+  "manifest_sha256": "ca12ad617157db253ebb4621bb6c64559ca0c742677f9ee10467e17a5db7d751",
+  "paper_release_published": false,
+  "paper_sha256": "9dc4f564278fde2896d2c6e491735a6298157bf845ef54538670bd5b2aae0013",
+  "public_availability": "NOT_PROVEN",
+  "retention": "GITHUB_ACTIONS_ARTIFACT_14_DAYS_NOT_PERMANENT",
+  "schema_version": 1,
+  "scope": "APPROVED_MANUSCRIPT_EXISTENCE_ONLY",
+  "source_commit": "0cac4ae27ba244bf48cc8de930d6ecd4554c33b2",
+  "tsa_accuracy_microseconds": null,
+  "tsa_time_utc": "2026-11-30T17:20:53+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "22ec833dbdb0896d349bf35ac03900b8706419b3283f401a266a828f2a32fb8b",
+  "immutable_release_published": false,
+  "independent_operator": "NOT_VERIFIED",
+  "license_granted": true,
+  "long_term_retention": "NOT_ESTABLISHED",
+  "manifest_sha256": "ca12ad617157db253ebb4621bb6c64559ca0c742677f9ee10467e17a5db7d751",
+  "public_availability": "NOT_PROVEN",
+  "scope": "APPROVED_MANUSCRIPT_EXISTENCE_ONLY",
+  "source_commit": "0cac4ae27ba244bf48cc8de930d6ecd4554c33b2",
+  "tsa_time_utc": "2026-11-30T17:20:53+00:00",
+  "verdict": "PASS"
+}

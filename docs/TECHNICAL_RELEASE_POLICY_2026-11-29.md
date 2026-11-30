@@ -26,7 +26,7 @@ Do not add new features or theorems to the acceptance scope unless necessary to 
 
 ## Release procedure and claims
 
-After T1–T7 pass on fixed main, the owner’s explicit release authorization may be used to integrate the final changes and publish the immutable `v1.0.0` release, provided required GitHub permissions and branch protections allow it. Record the final main SHA, required CI run IDs, source archive hash, `SHA256SUMS`, signatures/attestations, Release ID, and anonymous download/byte verification. Do not modify existing immutable paper releases.
+After T1–T7 pass on fixed main, the owner’s explicit release authorization may be used to integrate the final changes and publish the immutable release, provided required GitHub permissions and branch protections allow it. **The Kit's `v1.0.0` tag is already occupied by immutable Release ID `462307265` at source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. It cannot be reused, moved, or edited to identify another source.** The 2026-11-29 authorization to issue `v1.0.0` does not itself select a successor version. If the requested version is occupied, stop before publication and obtain explicit owner approval for an exact unused SemVer. Record the final main SHA, required CI run IDs, source archive hash, `SHA256SUMS`, signatures/attestations, Release ID, and anonymous download/byte verification. Do not modify existing immutable releases.
 
 The release description must state that this is the technically completed software release and that independent security audit, academic peer review, and long-term preservation assurance remain incomplete when they have not been completed. Keep G0–G7 findings and residual risk visible in the final readiness and audit reports.
 

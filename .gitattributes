@@ -1,4 +1,6 @@
 evidence/acceptance/G4-owner-observation-2026-11-29/** -text
+evidence/acceptance/technical-release-candidate-v1.0.1-0cac4ae27-2026-12-01/** -text
+evidence/acceptance/technical-release-candidate-v1.0.1-0cac4ae27-2026-12-01/** whitespace=-blank-at-eol,-blank-at-eof
 evidence/acceptance/G4-owner-observation-2026-11-29/**/*.sig binary
 evidence/acceptance/G4-owner-observation-2026-11-29/**/*.tsq binary
 evidence/acceptance/G4-owner-observation-2026-11-29/**/*.tsr binary

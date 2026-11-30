@@ -1,0 +1,428 @@
+lean	Set up job	﻿2026-11-30T17:03:40.3626033Z Current runner version: '2.338.2'
+lean	Set up job	2026-11-30T17:03:40.3648655Z ##[group]Runner Image Provisioner
+lean	Set up job	2026-11-30T17:03:40.3649569Z Hosted Compute Agent
+lean	Set up job	2026-11-30T17:03:40.3650075Z Version: 20261111.635
+lean	Set up job	2026-11-30T17:03:40.3650923Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+lean	Set up job	2026-11-30T17:03:40.3651551Z Build Date: 2026-11-11T01:49:01Z
+lean	Set up job	2026-11-30T17:03:40.3652107Z Worker ID: {fa9ac1cc-8133-4a34-b243-73233b60ec47}
+lean	Set up job	2026-11-30T17:03:40.3652793Z Region: westus
+lean	Set up job	2026-11-30T17:03:40.3653268Z Cloud: Azure
+lean	Set up job	2026-11-30T17:03:40.3653742Z ##[endgroup]
+lean	Set up job	2026-11-30T17:03:40.3654885Z ##[group]Operating System
+lean	Set up job	2026-11-30T17:03:40.3655412Z Ubuntu
+lean	Set up job	2026-11-30T17:03:40.3655988Z 24.04.5
+lean	Set up job	2026-11-30T17:03:40.3656434Z LTS
+lean	Set up job	2026-11-30T17:03:40.3656894Z ##[endgroup]
+lean	Set up job	2026-11-30T17:03:40.3657386Z ##[group]Runner Image
+lean	Set up job	2026-11-30T17:03:40.3657908Z Image: ubuntu-24.04
+lean	Set up job	2026-11-30T17:03:40.3658451Z Version: 20261122.23.1
+lean	Set up job	2026-11-30T17:03:40.3659317Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+lean	Set up job	2026-11-30T17:03:40.3661363Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+lean	Set up job	2026-11-30T17:03:40.3662165Z ##[endgroup]
+lean	Set up job	2026-11-30T17:03:40.3663199Z ##[group]GITHUB_TOKEN Permissions
+lean	Set up job	2026-11-30T17:03:40.3664776Z Contents: read
+lean	Set up job	2026-11-30T17:03:40.3665367Z Metadata: read
+lean	Set up job	2026-11-30T17:03:40.3665844Z ##[endgroup]
+lean	Set up job	2026-11-30T17:03:40.3667561Z Secret source: Actions
+lean	Set up job	2026-11-30T17:03:40.3668342Z Cache mode: write
+lean	Set up job	2026-11-30T17:03:40.3668978Z Prepare workflow directory
+lean	Set up job	2026-11-30T17:03:40.4154906Z Prepare all required actions
+lean	Set up job	2026-11-30T17:03:40.4211561Z Getting action download info
+lean	Set up job	2026-11-30T17:03:40.7682424Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+lean	Set up job	2026-11-30T17:03:40.9635907Z Complete job name: lean
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-30T17:03:41.0477414Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0478233Z with:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0478614Z   persist-credentials: false
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0479026Z   fetch-depth: 0
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0479413Z   repository: Unjuno/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0482596Z   token: ***
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0482948Z   ssh-strict: true
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0483297Z   ssh-user: git
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0483641Z   clean: true
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0483996Z   sparse-checkout-cone-mode: true
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0484414Z   fetch-tags: false
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0484855Z   show-progress: true
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0485220Z   lfs: false
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0485558Z   submodules: false
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0485920Z   set-safe-directory: true
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0486327Z   allow-unsafe-pr-checkout: false
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.0486975Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3171146Z Syncing repository: Unjuno/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3173096Z ##[group]Getting Git version info
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3173839Z Working directory is '/home/runner/work/openpreprint-kit/openpreprint-kit'
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3174722Z [command]/usr/bin/git version
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3288658Z git version 2.56.1
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3307685Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3316788Z Temporarily overriding HOME='/home/runner/work/_temp/125c0b2f-3c38-47e0-b92d-8b17c4029a33' before making global git config changes
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3318232Z Adding repository directory to the temporary git global config as a safe directory
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3322015Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openpreprint-kit/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3397204Z Deleting the contents of '/home/runner/work/openpreprint-kit/openpreprint-kit'
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3400294Z ##[group]Determining repository object format
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3401678Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3402665Z ##[group]Initializing the repository
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3406090Z [command]/usr/bin/git init /home/runner/work/openpreprint-kit/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3525252Z hint: Using 'master' as the name for the initial branch. This default branch name
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3527027Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3528169Z hint: to use in all of your new repositories, which will suppress this warning,
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3529053Z hint: call:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3529536Z hint:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3530156Z hint: 	git config --global init.defaultBranch <name>
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3531096Z hint:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3531766Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3532933Z hint: 'development'. The just-created branch can be renamed via this command:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3533840Z hint:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3534336Z hint: 	git branch -m <name>
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3534935Z hint:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3535723Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3537113Z Initialized empty Git repository in /home/runner/work/openpreprint-kit/openpreprint-kit/.git/
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3545054Z [command]/usr/bin/git remote add origin https://github.com/Unjuno/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3599326Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3600244Z ##[group]Disabling automatic garbage collection
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3604996Z [command]/usr/bin/git config --local gc.auto 0
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3637503Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3638601Z ##[group]Setting up auth
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3639235Z Removing SSH command configuration
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3642308Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.3723629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4099276Z Removing HTTP extra header
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4104550Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4141959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4366394Z Removing includeIf entries pointing to credentials config files
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4372751Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4425424Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4650295Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4694830Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git.path /home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4735994Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4776081Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4816644Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4896060Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4896687Z ##[group]Fetching the repository
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:41.4901845Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4444308Z From https://github.com/Unjuno/openpreprint-kit
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4445688Z  * [new branch]      audit/v1-acceptance-20261108 -> origin/audit/v1-acceptance-20261108
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4447242Z  * [new branch]      codex/current-acceptance-handoff-r139 -> origin/codex/current-acceptance-handoff-r139
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4448502Z  * [new branch]      codex/final-tech-evidence-2026-12-01 -> origin/codex/final-tech-evidence-2026-12-01
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4449750Z  * [new branch]      codex/final-technical-evidence-20261130 -> origin/codex/final-technical-evidence-20261130
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4451572Z  * [new branch]      codex/fix-offline-proxy-workflow-20261129 -> origin/codex/fix-offline-proxy-workflow-20261129
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4452904Z  * [new branch]      codex/g7-revoked-source-preservation -> origin/codex/g7-revoked-source-preservation
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4454266Z  * [new branch]      codex/group-codeql-action-update-20261129 -> origin/codex/group-codeql-action-update-20261129
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4455700Z  * [new branch]      codex/refresh-pr80-current-evidence-20261129 -> origin/codex/refresh-pr80-current-evidence-20261129
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4457116Z  * [new branch]      codex/require-semver-release-tags -> origin/codex/require-semver-release-tags
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4458637Z  * [new branch]      codex/software-release-offline-version-env-20261130 -> origin/codex/software-release-offline-version-env-20261130
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4460002Z  * [new branch]      codex/software-v1-release -> origin/codex/software-v1-release
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4461645Z  * [new branch]      codex/tech-acceptance-postmerge-20261129 -> origin/codex/tech-acceptance-postmerge-20261129
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4463202Z  * [new branch]      codex/technical-candidate-readback-2026-12-01 -> origin/codex/technical-candidate-readback-2026-12-01
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4464980Z  * [new branch]      codex/technical-release-postpublish-evidence-20261129 -> origin/codex/technical-release-postpublish-evidence-20261129
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4466716Z  * [new branch]      docs/align-operator-acceptance-g2-g4-g7-20261114 -> origin/docs/align-operator-acceptance-g2-g4-g7-20261114
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4468343Z  * [new branch]      docs/postmerge-pr70-2026-11-22 -> origin/docs/postmerge-pr70-2026-11-22
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4469582Z  * [new branch]      docs/postmerge-readiness-2026-11-22 -> origin/docs/postmerge-readiness-2026-11-22
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4471106Z  * [new branch]      docs/postmerge-readiness-main-838a622 -> origin/docs/postmerge-readiness-main-838a622
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4472640Z  * [new branch]      docs/robustness-candidate-gates -> origin/docs/robustness-candidate-gates
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4473863Z  * [new branch]      docs/verified-readiness-20261114 -> origin/docs/verified-readiness-20261114
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4475310Z  * [new branch]      feat/portable-first-paper-launcher-20261114 -> origin/feat/portable-first-paper-launcher-20261114
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4476902Z  * [new branch]      feature/completion-20261106 -> origin/feature/completion-20261106
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4478413Z  * [new branch]      feature/first-paper-live-tsa-20261113 -> origin/feature/first-paper-live-tsa-20261113
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4480091Z  * [new branch]      feature/first-paper-publication-20261113 -> origin/feature/first-paper-publication-20261113
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4481967Z  * [new branch]      feature/first-paper-self-test-20261112 -> origin/feature/first-paper-self-test-20261112
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4483657Z  * [new branch]      feature/github-native-preservation-20261112 -> origin/feature/github-native-preservation-20261112
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4485419Z  * [new branch]      feature/publication-file-preflight-2026-11-06 -> origin/feature/publication-file-preflight-2026-11-06
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4487047Z  * [new branch]      feature/release-publication-v0-1 -> origin/feature/release-publication-v0-1
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4488698Z  * [new branch]      feature/research-data-evidence-2026-11-06 -> origin/feature/research-data-evidence-2026-11-06
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4490468Z  * [new branch]      fix/public-source-provenance-20261113 -> origin/fix/public-source-provenance-20261113
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4492276Z  * [new branch]      fix/reproducible-first-paper-pdf-id -> origin/fix/reproducible-first-paper-pdf-id
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4493915Z  * [new branch]      fix/windows-first-paper-venv-path-20261114 -> origin/fix/windows-first-paper-venv-path-20261114
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4495556Z  * [new branch]      fix/witness-claim-validation-20261108 -> origin/fix/witness-claim-validation-20261108
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4496843Z  * [new branch]      main       -> origin/main
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4498192Z  * [new branch]      maintenance/retain-approved-paper-20261113 -> origin/maintenance/retain-approved-paper-20261113
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4499789Z  * [new branch]      paper/first-short-report-20261112 -> origin/paper/first-short-report-20261112
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4501449Z  * [new branch]      release/approved-first-paper-v1-20261113 -> origin/release/approved-first-paper-v1-20261113
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4502775Z  * [new tag]         v1.0.0     -> v1.0.0
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4505214Z [command]/usr/bin/git branch --list --remote origin/main
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4507182Z   origin/main
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4513793Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4544366Z 0cac4ae27ba244bf48cc8de930d6ecd4554c33b2
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4548581Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4549751Z ##[group]Determining the checkout info
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4551347Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4552390Z [command]/usr/bin/git sparse-checkout disable
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4615274Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4655066Z ##[group]Checking out the ref
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.4656254Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5522507Z Switched to a new branch 'main'
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5526670Z branch 'main' set up to track 'origin/main'.
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5546671Z ##[endgroup]
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5596971Z [command]/usr/bin/git log -1 --format=%H
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5630222Z 0cac4ae27ba244bf48cc8de930d6ecd4554c33b2
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5638851Z ##[group]Removing auth
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5639485Z Removing SSH command configuration
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5642408Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5681061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5887390Z Removing HTTP extra header
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5890280Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.5927111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6133401Z Removing includeIf entries pointing to credentials config files
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6135403Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6174324Z includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6176279Z includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git/worktrees/*.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6178112Z includeif.gitdir:/github/workspace/.git.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6179081Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6182514Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6212473Z /home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6221822Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c514b7c1\-6dfc\-405e\-ad4b\-36bb3bc6a69d\.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6261978Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git/worktrees/*.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6291077Z /home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6299329Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/openpreprint-kit/openpreprint-kit/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c514b7c1\-6dfc\-405e\-ad4b\-36bb3bc6a69d\.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6339150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6369050Z /github/runner_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6376475Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c514b7c1\-6dfc\-405e\-ad4b\-36bb3bc6a69d\.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6417912Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6449197Z /github/runner_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6456237Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c514b7c1\-6dfc\-405e\-ad4b\-36bb3bc6a69d\.config
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6501017Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6701740Z Removing credentials config '/home/runner/work/_temp/git-credentials-c514b7c1-6dfc-405e-ad4b-36bb3bc6a69d.config'
+lean	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:03:42.6708881Z ##[endgroup]
+lean	Install elan (checksummed installer, no default toolchain)	﻿2026-11-30T17:03:42.6907671Z ##[group]Run set -euo pipefail
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6908413Z [36;1mset -euo pipefail[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6909318Z [36;1m# The installer itself is pinned to a release tag and its bytes are[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6910961Z [36;1m# verified before execution. The Lean compiler version remains[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6912245Z [36;1m# pinned by formal/lean-toolchain; no latest/master dependency.[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6913291Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL \[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6914455Z [36;1m  https://raw.githubusercontent.com/leanprover/elan/v4.4.0/elan-init.sh \[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6915679Z [36;1m  -o /tmp/elan-init.sh[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6917976Z [36;1mecho 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  /tmp/elan-init.sh' | sha256sum --check --status[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6920947Z [36;1msh /tmp/elan-init.sh -y --no-modify-path --default-toolchain none[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6922435Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6966708Z shell: /usr/bin/bash -e {0}
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.6967282Z ##[endgroup]
+lean	Install elan (checksummed installer, no default toolchain)	2026-11-30T17:03:42.8724647Z info: downloading installer
+lean	Record pinned Lean runtime	﻿2026-11-30T17:03:43.3007485Z ##[group]Run set -euo pipefail
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3007864Z [36;1mset -euo pipefail[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3008152Z [36;1mcd formal[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3008403Z [36;1melan --version[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3008719Z [36;1mlean --version[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3008998Z [36;1mlake --version[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3009288Z [36;1mlean --version | grep -Fq '4.35.0'[0m
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3050695Z shell: /usr/bin/bash -e {0}
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3051007Z ##[endgroup]
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.3122105Z elan 4.5.0 (36ddaff58 2026-11-30)
+lean	Record pinned Lean runtime	2026-11-30T17:03:43.9947204Z info: downloading https://releases.lean-lang.org/lean4/v4.35.0/lean-4.35.0-linux.tar.zst
+lean	Record pinned Lean runtime	2026-11-30T17:03:49.4065495Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0
+lean	Record pinned Lean runtime	2026-11-30T17:03:56.8192020Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean	Record pinned Lean runtime	2026-11-30T17:03:56.8638924Z Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+lean	Build and kernel-check all theorems	﻿2026-11-30T17:03:56.9030332Z ##[group]Run set -euo pipefail
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9030872Z [36;1mset -euo pipefail[0m
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9031075Z [36;1mcd formal[0m
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9031506Z [36;1mlean --version[0m
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9031718Z [36;1mlake build OpenPreprintFormal[0m
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9070742Z shell: /usr/bin/bash -e {0}
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9070987Z ##[endgroup]
+lean	Build and kernel-check all theorems	2026-11-30T17:03:56.9515078Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean	Build and kernel-check all theorems	2026-11-30T17:03:57.6892621Z ✔ [2/6] Built OpenPreprintFormal.StateTransition (687ms)
+lean	Build and kernel-check all theorems	2026-11-30T17:03:57.7890772Z ✔ [3/6] Built OpenPreprintFormal.ReleaseAssets (783ms)
+lean	Build and kernel-check all theorems	2026-11-30T17:03:57.8892100Z ✔ [4/6] Built OpenPreprintFormal.EvidenceBinding (814ms)
+lean	Build and kernel-check all theorems	2026-11-30T17:03:58.0893750Z ✔ [5/6] Built OpenPreprintFormal (198ms)
+lean	Build and kernel-check all theorems	2026-11-30T17:03:58.0898221Z Build completed successfully (6 jobs).
+lean	Check that no proof contains sorry/admit/axiom tactics	﻿2026-11-30T17:03:58.1002416Z ##[group]Run set -euo pipefail
+lean	Check that no proof contains sorry/admit/axiom tactics	2026-11-30T17:03:58.1002681Z [36;1mset -euo pipefail[0m
+lean	Check that no proof contains sorry/admit/axiom tactics	2026-11-30T17:03:58.1003067Z [36;1m! grep -RnE "^[[:space:]]*(sorry|admit|axiom)([[:space:]]|,|$)" formal --include='*.lean'[0m
+lean	Check that no proof contains sorry/admit/axiom tactics	2026-11-30T17:03:58.1040175Z shell: /usr/bin/bash -e {0}
+lean	Check that no proof contains sorry/admit/axiom tactics	2026-11-30T17:03:58.1040550Z ##[endgroup]
+lean	Regenerate vectors and require repository to be unchanged	﻿2026-11-30T17:03:58.1159827Z ##[group]Run set -euo pipefail
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1160090Z [36;1mset -euo pipefail[0m
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1160827Z [36;1mpython -m pip install --require-hashes -r requirements-build.lock && python -m pip install --require-hashes --no-build-isolation -r requirements.lock[0m
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1161369Z [36;1mpython formal/vectors.py[0m
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1161749Z [36;1mgit diff --exit-code -- formal/vectors.json formal/OpenPreprintFormal/GeneratedVectors.lean[0m
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1193803Z shell: /usr/bin/bash -e {0}
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.1194026Z ##[endgroup]
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:58.5221216Z Defaulting to user installation because normal site-packages is not writeable
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:03:59.9554586Z Collecting packaging==26.3 (from -r requirements-build.lock (line 2))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.0032434Z   Downloading packaging-26.3-py3-none-any.whl (129 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.2914220Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 419.5 kB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.4462658Z Collecting setuptools==84.2.1 (from -r requirements-build.lock (line 5))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.4570186Z   Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.6019101Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 6.1 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.7427150Z Collecting wheel==0.48.0 (from -r requirements-build.lock (line 8))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:00.7546940Z   Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:01.2323489Z Installing collected packages: setuptools, packaging, wheel
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:01.9986537Z Successfully installed packaging-26.3 setuptools-84.2.1 wheel-0.48.0
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.2591177Z Defaulting to user installation because normal site-packages is not writeable
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.3538297Z Ignoring python-dateutil: markers 'python_version < "3.11"' don't match your environment
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.4182279Z Collecting asn1crypto==1.5.1 (from -r requirements.lock (line 2))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.4413949Z   Downloading asn1crypto-1.5.1-py2.py3-none-any.whl (105 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.6273303Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 105.0/105.0 kB 516.8 kB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.8072466Z Collecting attrs==26.1.0 (from -r requirements.lock (line 5))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.8121882Z   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:02.9387025Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 460.6 kB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.1142560Z Collecting bibtexparser==2.1.0 (from -r requirements.lock (line 8))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.1180337Z   Downloading bibtexparser-2.1.0-py3-none-any.whl (50 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.2058300Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.1/50.1 kB 463.1 kB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.2390741Z Collecting certifi==2026.10.23 (from -r requirements.lock (line 11))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.2417231Z   Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.2454174Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.1/135.1 kB 57.6 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.3367887Z Collecting cffconvert==2.0.0 (from -r requirements.lock (line 14))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.3408458Z   Downloading cffconvert-2.0.0-py3-none-any.whl (183 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.3451916Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 183.5/183.5 kB 65.3 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.4606314Z Collecting charset-normalizer==3.5.2 (from -r requirements.lock (line 17))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.4635862Z   Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.4749452Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.6/257.6 kB 25.6 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.4961315Z Collecting click==8.5.0 (from -r requirements.lock (line 190))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.4988605Z   Downloading click-8.5.0-py3-none-any.whl (125 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.5020809Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 125.3/125.3 kB 62.0 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.5142508Z Collecting docopt==0.6.2 (from -r requirements.lock (line 193))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.5167753Z   Downloading docopt-0.6.2.tar.gz (25 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.5223514Z   Preparing metadata (setup.py): started
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.6723837Z   Preparing metadata (setup.py): finished with status 'done'
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.6903808Z Collecting idna==3.20 (from -r requirements.lock (line 195))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.6931049Z   Downloading idna-3.20-py3-none-any.whl (69 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.6962962Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 32.9 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7211305Z Collecting jsonschema==3.2.0 (from -r requirements.lock (line 198))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7241495Z   Downloading jsonschema-3.2.0-py2.py3-none-any.whl (56 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7270945Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 28.1 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7290812Z Requirement already satisfied: packaging==26.3 in /home/runner/.local/lib/python3.12/site-packages (from -r requirements.lock (line 201)) (26.3)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7438035Z Collecting pykwalify==1.8.0 (from -r requirements.lock (line 204))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7463207Z   Downloading pykwalify-1.8.0-py2.py3-none-any.whl (24 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7903628Z Collecting pyparsing==3.3.3 (from -r requirements.lock (line 207))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.7947630Z   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8013394Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 22.9 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8190179Z Collecting pylatexenc==2.11 (from -r requirements.lock (line 210))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8216774Z   Downloading pylatexenc-2.11-py2.py3-none-any.whl (137 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8254479Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.5/137.5 kB 56.3 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8553928Z Collecting pypdf==7.1.1 (from -r requirements.lock (line 213))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8582050Z   Downloading pypdf-7.1.1-py3-none-any.whl (421 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8642502Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 421.0/421.0 kB 90.7 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8667691Z Requirement already satisfied: pyrsistent==0.20.0 in /usr/lib/python3/dist-packages (from -r requirements.lock (line 216)) (0.20.0)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8957573Z Collecting python-dateutil==4.0.0 (from -r requirements.lock (line 249))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.8985264Z   Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9017503Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 43.9 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9368369Z Collecting PyYAML==6.0.4 (from -r requirements.lock (line 252))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9395652Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9473609Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 133.3 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9798217Z Collecting requests==2.34.2 (from -r requirements.lock (line 328))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9822418Z   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:03.9853343Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 35.5 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1009769Z Collecting ruamel.yaml==0.19.1 (from -r requirements.lock (line 331))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1035594Z   Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1224806Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 kB 6.2 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1245179Z Requirement already satisfied: setuptools==84.2.1 in /home/runner/.local/lib/python3.12/site-packages (from -r requirements.lock (line 334)) (84.2.1)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1408457Z Collecting six==1.17.0 (from -r requirements.lock (line 337))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1431900Z   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1874586Z Collecting typing_extensions==4.16.0 (from -r requirements.lock (line 340))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1898359Z   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.1929412Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 20.5 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2281200Z Collecting tzdata==2026.6 (from -r requirements.lock (line 343))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2308721Z   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2356102Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 105.0 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2664977Z Collecting urllib3==2.8.0 (from -r requirements.lock (line 346))
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2689676Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2758715Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 23.0 MB/s eta 0:00:00
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.2775036Z Requirement already satisfied: wheel==0.48.0 in /home/runner/.local/lib/python3.12/site-packages (from -r requirements.lock (line 349)) (0.48.0)
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.4040318Z Building wheels for collected packages: docopt
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.4044082Z   Building wheel for docopt (setup.py): started
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.5800725Z   Building wheel for docopt (setup.py): finished with status 'done'
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.5803387Z   Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13781 sha256=d9cd12c47339dd6e1dd042fec4899fc800f6a6aac462ebb41f21a75e43e9a8f1
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.5804716Z   Stored in directory: /home/runner/.cache/pip/wheels/1a/bf/a1/4cee4f7678c68c5875ca89eaccf460593539805c3906722228
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.5824135Z Successfully built docopt
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:04.8067714Z Installing collected packages: pylatexenc, docopt, asn1crypto, urllib3, tzdata, typing_extensions, six, ruamel.yaml, PyYAML, pypdf, pyparsing, idna, click, charset-normalizer, certifi, bibtexparser, attrs, requests, python-dateutil, jsonschema, pykwalify, cffconvert
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:05.8812853Z Successfully installed PyYAML-6.0.4 asn1crypto-1.5.1 attrs-26.1.0 bibtexparser-2.1.0 certifi-2026.10.23 cffconvert-2.0.0 charset-normalizer-3.5.2 click-8.5.0 docopt-0.6.2 idna-3.20 jsonschema-3.2.0 pykwalify-1.8.0 pylatexenc-2.11 pyparsing-3.3.3 pypdf-7.1.1 python-dateutil-4.0.0 requests-2.34.2 ruamel.yaml-0.19.1 six-1.17.0 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0
+lean	Regenerate vectors and require repository to be unchanged	2026-11-30T17:04:06.0063137Z wrote /home/runner/work/openpreprint-kit/openpreprint-kit/formal/vectors.json and /home/runner/work/openpreprint-kit/openpreprint-kit/formal/OpenPreprintFormal/GeneratedVectors.lean
+lean	Run Python-vs-Lean differential test	﻿2026-11-30T17:04:06.0900298Z ##[group]Run set -euo pipefail
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0900777Z [36;1mset -euo pipefail[0m
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0901002Z [36;1mpython formal/differential.py --check[0m
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0901355Z [36;1mpython -m pip install --require-hashes -r requirements-hypothesis.lock[0m
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0901702Z [36;1mpython formal/differential.py[0m
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0937681Z shell: /usr/bin/bash -e {0}
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.0937893Z ##[endgroup]
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1833795Z RA-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1834462Z RA-02	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1834767Z RA-03	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1835109Z RA-04	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1835398Z RA-05	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1835700Z RA-06	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1835992Z RA-07	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1836274Z RA-08	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1836560Z RA-09	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1836921Z RA-10	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1837208Z RA-11	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1837523Z ST-01	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1837846Z ST-02	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1838150Z ST-03	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1838440Z ST-04	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1838741Z ST-05	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1839024Z ST-06	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1839309Z ST-07	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1839584Z ST-08	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1839891Z ST-09	python=published	lean=published	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1840219Z ST-10	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1840717Z ST-11	python=published	lean=published	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1841048Z ST-12	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1841378Z ST-13	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1841681Z EB-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1841983Z EB-02	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1842274Z EB-03	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1842561Z EB-04	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1842834Z EB-05	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1843110Z EB-06	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1843394Z CL-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1843671Z CL-02	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1843952Z CL-03	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1844148Z 
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.1844261Z 33/33 vectors agree across Python and Lean
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.3965718Z Defaulting to user installation because normal site-packages is not writeable
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.5097836Z Collecting sortedcontainers==2.4.0 (from -r requirements-hypothesis.lock (line 5))
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:06.5383952Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.0934873Z Collecting hypothesis==6.170.15 (from -r requirements-hypothesis.lock (line 8))
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.0994524Z   Downloading hypothesis-6.170.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.1336548Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 35.9 MB/s eta 0:00:00
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.3856203Z Installing collected packages: sortedcontainers, hypothesis
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.6341890Z Successfully installed hypothesis-6.170.15 sortedcontainers-2.4.0
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7911499Z RA-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7911912Z RA-02	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7912228Z RA-03	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7912829Z RA-04	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7913112Z RA-05	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7913414Z RA-06	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7913715Z RA-07	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7914009Z RA-08	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7914581Z RA-09	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7914871Z RA-10	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7915159Z RA-11	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7915472Z ST-01	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7915782Z ST-02	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7916081Z ST-03	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7916362Z ST-04	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7916635Z ST-05	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7916923Z ST-06	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7917203Z ST-07	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7917495Z ST-08	python=draft	lean=draft	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7917816Z ST-09	python=published	lean=published	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7918157Z ST-10	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7918492Z ST-11	python=published	lean=published	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7918816Z ST-12	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7919120Z ST-13	python=verified	lean=verified	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7919429Z EB-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7919716Z EB-02	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7920015Z EB-03	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7920317Z EB-04	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7920773Z EB-05	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7921054Z EB-06	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7921338Z CL-01	python=true	lean=true	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7921648Z CL-02	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7921941Z CL-03	python=false	lean=false	MATCH
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7922138Z 
+lean	Run Python-vs-Lean differential test	2026-11-30T17:04:07.7922269Z 33/33 vectors agree across Python and Lean
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-30T17:04:07.8127919Z Post job cleanup.
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8838458Z [command]/usr/bin/git version
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8879573Z git version 2.56.1
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8911329Z Temporarily overriding HOME='/home/runner/work/_temp/f1fd6b2c-63a4-4fc3-895a-bea13c370536' before making global git config changes
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8912134Z Adding repository directory to the temporary git global config as a safe directory
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8916101Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/openpreprint-kit/openpreprint-kit
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8947210Z Removing SSH command configuration
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8952650Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.8984845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9222459Z Removing HTTP extra header
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9224941Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9260167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9489786Z Removing includeIf entries pointing to credentials config files
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9501982Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lean	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T17:04:07.9534710Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lean	Complete job	﻿2026-11-30T17:04:07.9905908Z Cleaning up orphan processes
