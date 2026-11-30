@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "R217",
+  "source_commit": "260dc98a319f0c68e65ce8e5f2f3f8be8d694619",
+  "branch": "codex/technical-audit-evidence-2026-11-30",
+  "environment": {
+    "os": "Windows 11 Home build 26300",
+    "python": "CPython 3.12.10",
+    "environment": "repository .venv",
+    "openssl": "OpenSSL 3.5.6 from Git for Windows"
+  },
+  "command": "python -m unittest discover -s tests -v",
+  "result": {
+    "total": 482,
+    "passed": 462,
+    "skipped": 20,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 601.719
+  },
+  "skip_groups": {
+    "POSIX-only": 10,
+    "Windows symlink privilege unavailable": 8,
+    "opt-in Windows symlink privilege unavailable": 2
+  },
+  "logs": {
+    "full_suite": {
+      "path": "windows-full-suite-r217.txt",
+      "sha256": "7086b5c19af944ff99640706875918b39f2f1055d20fb5a7a6df8150c35d1347"
+    },
+    "environment": {
+      "path": "windows-environment-r217.txt",
+      "sha256": "9687a544e1391b6df8a9a0ac608e3dc7872790addc84815e236e91c59baea0f0"
+    },
+    "prior_invalid_environment_diagnostic": {
+      "path": "windows-full-suite-r216-missing-openssl-path.txt",
+      "sha256": "553435288ab2a4fdb01dfd418559c7534444861a139ca28f9839b76d2470f751",
+      "acceptance_evidence": false
+    }
+  }
+}

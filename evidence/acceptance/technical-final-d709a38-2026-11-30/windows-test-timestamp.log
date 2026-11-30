@@ -1,0 +1,31 @@
+test_digest_timestamp_is_checked_and_wrong_digest_rejected (test_timestamp.ArbitraryDigestTests.test_digest_timestamp_is_checked_and_wrong_digest_rejected) ... ok
+test_non_sha256_digest_is_rejected (test_timestamp.ArbitraryDigestTests.test_non_sha256_digest_is_rejected) ... ok
+test_all_checksums_rewritten_still_fails_timestamp (test_timestamp.TimestampTests.test_all_checksums_rewritten_still_fails_timestamp) ... ok
+test_corrupt_response_fails_without_traceback (test_timestamp.TimestampTests.test_corrupt_response_fails_without_traceback) ... ok
+test_existing_evidence_is_never_overwritten (test_timestamp.TimestampTests.test_existing_evidence_is_never_overwritten) ... ok
+test_expired_signer_fails (test_timestamp.TimestampTests.test_expired_signer_fails) ... ok
+test_forged_signature_is_rejected_by_openssl (test_timestamp.TimestampTests.test_forged_signature_is_rejected_by_openssl) ... ok
+test_http_endpoint_is_rejected (test_timestamp.TimestampTests.test_http_endpoint_is_rejected) ... ok
+test_missing_accuracy_is_unknown_not_zero (test_timestamp.TimestampTests.test_missing_accuracy_is_unknown_not_zero) ... ok
+test_missing_crl_fails (test_timestamp.TimestampTests.test_missing_crl_fails) ... ok
+test_noninteger_policy_schema_is_rejected (test_timestamp.TimestampTests.test_noninteger_policy_schema_is_rejected) ... ok
+test_partial_evidence_fails (test_timestamp.TimestampTests.test_partial_evidence_fails) ... ok
+test_query_output_does_not_overwrite_existing_file (test_timestamp.TimestampTests.test_query_output_does_not_overwrite_existing_file) ... ok
+test_real_signature_chain_crl_and_accuracy (test_timestamp.TimestampTests.test_real_signature_chain_crl_and_accuracy) ... ok
+test_request_contains_sha256_nonce_and_policy (test_timestamp.TimestampTests.test_request_contains_sha256_nonce_and_policy) ... ok
+test_revoked_signer_fails (test_timestamp.TimestampTests.test_revoked_signer_fails) ... ok
+test_stale_crl_fails (test_timestamp.TimestampTests.test_stale_crl_fails) ... ok
+test_stamp_path_uses_real_crypto_with_mocked_network_only (test_timestamp.TimestampTests.test_stamp_path_uses_real_crypto_with_mocked_network_only) ... ok
+test_unknown_but_correctly_pinned_ca_fails (test_timestamp.TimestampTests.test_unknown_but_correctly_pinned_ca_fails) ... ok
+test_url_credentials_are_rejected (test_timestamp.TimestampTests.test_url_credentials_are_rejected) ... ok
+test_wrong_ca_pin_fails (test_timestamp.TimestampTests.test_wrong_ca_pin_fails) ... ok
+test_wrong_nonce_fails_without_attaching_files (test_timestamp.TimestampTests.test_wrong_nonce_fails_without_attaching_files) ... ok
+test_wrong_policy_oid_fails (test_timestamp.TimestampTests.test_wrong_policy_oid_fails) ... ok
+test_redirect_is_not_followed (test_timestamp.TransportTests.test_redirect_is_not_followed) ... ok
+test_response_size_is_bounded (test_timestamp.TransportTests.test_response_size_is_bounded) ... ok
+test_wrong_mime_type_is_not_a_timestamp (test_timestamp.TransportTests.test_wrong_mime_type_is_not_a_timestamp) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 35.124s
+
+OK

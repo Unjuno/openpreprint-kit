@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,8 +37,19 @@ class UnifiedEvidenceTests(unittest.TestCase):
         request_file.write_bytes(request)
         cls.authority.sign(request_file, response_file)
         timestamp.attach(cls.paper.bundle, request, response_file.read_bytes(), timestamp.load_policy(cls.policy))
-        cls.private_key = cls.root / 'observer.key'
+        key_dir = cls.root / 'private'
+        key_dir.mkdir()
+        if os.name == 'posix':
+            key_dir.chmod(0o700)
+        cls.private_key = key_dir / 'observer.key'
         cls.public_key = cls.root / 'observer.pub'
+        if os.name == 'nt':
+            import private_seal as ps
+            user_sid = ps._windows_acl_snapshot(cls.root)['currentUserSid']
+            directory_sddl = (f'O:{user_sid}G:{user_sid}D:P'
+                               f'(A;;FA;;;{user_sid})(A;;FA;;;S-1-5-18)'
+                               '(A;;FA;;;S-1-5-32-544)')
+            ps._windows_replace_acl(key_dir, directory_sddl)
         for cmd in (
             ['openssl', 'genpkey', '-algorithm', 'ED25519', '-out', str(cls.private_key)],
             ['openssl', 'pkey', '-in', str(cls.private_key), '-pubout', '-out', str(cls.public_key)],
@@ -45,6 +57,10 @@ class UnifiedEvidenceTests(unittest.TestCase):
             p = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=20)
             if p.returncode:
                 raise RuntimeError(p.stderr)
+        if os.name == 'nt':
+            ps._windows_replace_acl(cls.private_key, directory_sddl)
+        else:
+            cls.private_key.chmod(0o600)
         cls.key_hash = hashlib.sha256(cls.public_key.read_bytes()).hexdigest()
 
     @classmethod

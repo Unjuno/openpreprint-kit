@@ -1,0 +1,16 @@
+test_cli_requires_explicit_scope_and_expected_identity (test_verify_evidence.UnifiedEvidenceTests.test_cli_requires_explicit_scope_and_expected_identity) ... ok
+test_different_valid_timestamp_over_same_paper_is_not_same_release (test_verify_evidence.UnifiedEvidenceTests.test_different_valid_timestamp_over_same_paper_is_not_same_release) ... ok
+test_existence_scope_is_explicit_and_does_not_claim_public_access (test_verify_evidence.UnifiedEvidenceTests.test_existence_scope_is_explicit_and_does_not_claim_public_access) ... ok
+test_expected_repository_and_version_must_match_metadata (test_verify_evidence.UnifiedEvidenceTests.test_expected_repository_and_version_must_match_metadata) ... ok
+test_missing_timestamp_is_never_existence_pass (test_verify_evidence.UnifiedEvidenceTests.test_missing_timestamp_is_never_existence_pass) ... ok
+test_paper_sha256_pin_is_enforced (test_verify_evidence.UnifiedEvidenceTests.test_paper_sha256_pin_is_enforced) ... ok
+test_public_scope_rejects_wrong_witness_key_pin (test_verify_evidence.UnifiedEvidenceTests.test_public_scope_rejects_wrong_witness_key_pin) ... ok
+test_public_scope_requires_timestamped_witness_receipt (test_verify_evidence.UnifiedEvidenceTests.test_public_scope_requires_timestamped_witness_receipt) ... ok
+test_public_scope_requires_witness_and_independent_key (test_verify_evidence.UnifiedEvidenceTests.test_public_scope_requires_witness_and_independent_key) ... ok
+test_scope_is_required_and_partial_observer_args_rejected (test_verify_evidence.UnifiedEvidenceTests.test_scope_is_required_and_partial_observer_args_rejected) ... ok
+test_stamped_witness_scope_binds_all_evidence (test_verify_evidence.UnifiedEvidenceTests.test_stamped_witness_scope_binds_all_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.391s
+
+OK

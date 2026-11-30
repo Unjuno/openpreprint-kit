@@ -1,0 +1,61 @@
+test_oversized_key_is_bounded (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_oversized_key_is_bounded) ... ok
+test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes) ... ERROR
+test_pdf_af_embedded_file_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_af_embedded_file_is_rejected) ... ok
+test_pdf_annotation_launch_action_is_rejected (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_annotation_launch_action_is_rejected) ... ok
+test_pdf_validation_uses_race_safe_byte_snapshot (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_validation_uses_race_safe_byte_snapshot) ... ok
+test_raced_metadata_cannot_leak_outside_file (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_raced_metadata_cannot_leak_outside_file) ... ok
+test_first_paper_publish (unittest.loader._FailedTest.test_first_paper_publish) ... ERROR
+test_metadata_changed_after_approval_is_rejected_during_staging (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging) ... ok
+test_public_confirmed_false_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected) ... FAIL
+test_undeclared_file_in_research_area_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected) ... FAIL
+test_valid_input_reaches_first_github_call (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call) ... FAIL
+
+======================================================================
+ERROR: test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (tests.test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_hardening_regressions_iter4.py", line 22, in test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes
+    from pdf_fixture import write_pdf
+ModuleNotFoundError: No module named 'pdf_fixture'
+
+======================================================================
+ERROR: test_first_paper_publish (unittest.loader._FailedTest.test_first_paper_publish)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_first_paper_publish
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_first_paper_publish.py", line 13, in <module>
+    from pdf_fixture import write_pdf
+ModuleNotFoundError: No module named 'pdf_fixture'
+
+
+======================================================================
+FAIL: test_public_confirmed_false_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_publish_manuscript_preflight.py", line 154, in test_public_confirmed_false_alone_is_rejected
+    self.assertIn("public_confirmed", str(exc))
+AssertionError: 'public_confirmed' not found in "[Errno 2] No such file or directory: 'C:\\\\Users\\\\junny\\\\AppData\\\\Local\\\\Temp\\\\opk-preflight-x4f153l0\\\\out\\\\source\\\\paper\\\\paper.pdf'"
+
+======================================================================
+FAIL: test_undeclared_file_in_research_area_alone_is_rejected (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_publish_manuscript_preflight.py", line 162, in test_undeclared_file_in_research_area_alone_is_rejected
+    self.assertIn("undeclared research file", str(exc))
+AssertionError: 'undeclared research file' not found in "[Errno 2] No such file or directory: 'C:\\\\Users\\\\junny\\\\AppData\\\\Local\\\\Temp\\\\opk-preflight-b2t42t2s\\\\out\\\\source\\\\paper\\\\paper.pdf'"
+
+======================================================================
+FAIL: test_valid_input_reaches_first_github_call (tests.test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\junny\AppData\Local\Temp\opk-final-docs-20261130\tests\test_publish_manuscript_preflight.py", line 146, in test_valid_input_reaches_first_github_call
+    self.assertIn("STOP-AFTER-PREFLIGHT", str(exc))
+AssertionError: 'STOP-AFTER-PREFLIGHT' not found in "[Errno 2] No such file or directory: 'C:\\\\Users\\\\junny\\\\AppData\\\\Local\\\\Temp\\\\opk-preflight-70m3ycqt\\\\out\\\\source\\\\paper\\\\paper.pdf'"
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.300s
+
+FAILED (failures=3, errors=2)

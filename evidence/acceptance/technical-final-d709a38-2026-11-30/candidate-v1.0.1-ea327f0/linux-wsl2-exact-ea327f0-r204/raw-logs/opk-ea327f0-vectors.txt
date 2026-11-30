@@ -1,0 +1,1 @@
+wrote /tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/formal/vectors.json and /tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/formal/OpenPreprintFormal/GeneratedVectors.lean

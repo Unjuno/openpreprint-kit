@@ -6,10 +6,12 @@ Requires pypdf==7.1.0. An accepted PDF is still UNTRUSTED to renderers.
 
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
 
 from pypdf import PdfReader
 from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject
+from research_package import safe_read_bytes
 
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_PAGES = 500
@@ -29,17 +31,17 @@ REJECT_NAMES = frozenset({
 })
 
 
-def inspect_pdf(path: Path) -> tuple[int, int]:
-    """Return (byte length, page count), or raise ValueError on unsafe/invalid input.
+def inspect_pdf_bytes(data: bytes) -> tuple[int, int]:
+    """Validate and return (byte length, page count) for an exact byte snapshot.
 
     The check is NOT a conformance certificate, PDF/A validator, or antivirus.
     """
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("PDF must be a regular non-symlink file")
-    size = path.stat().st_size
+    if not isinstance(data, bytes):
+        raise ValueError("PDF content must be bytes")
+    size = len(data)
     if size == 0 or size > MAX_PDF_BYTES:
         raise ValueError("PDF file must be nonempty and at most 25 MiB")
-    with path.open("rb") as stream:
+    with BytesIO(data) as stream:
         if stream.read(5) != b"%PDF-":
             raise ValueError("PDF signature is missing")
         try:
@@ -91,3 +93,16 @@ def inspect_pdf(path: Path) -> tuple[int, int]:
         except (Exception,) as exc:
             # Strict publication must fail closed for malformed or unsupported PDFs.
             raise ValueError(f"invalid PDF structure: {type(exc).__name__}: {exc}") from None
+
+
+def inspect_pdf(path: Path) -> tuple[int, int]:
+    """Read a bounded regular file and validate the exact bytes that were read."""
+    try:
+        data = safe_read_bytes(path.parent, path.name, MAX_PDF_BYTES)
+    except ValueError as exc:
+        if 'exceeds the permitted byte limit' in str(exc):
+            raise ValueError("PDF file must be nonempty and at most 25 MiB") from None
+        raise ValueError("PDF could not be read safely") from None
+    except OSError:
+        raise ValueError("PDF could not be read safely") from None
+    return inspect_pdf_bytes(data)

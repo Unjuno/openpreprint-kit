@@ -1,0 +1,863 @@
+test_existing_output_never_overwritten (test_acceptance_fixture.AcceptanceFixtureTests.test_existing_output_never_overwritten) ... ok
+test_fixture_contains_no_user_files (test_acceptance_fixture.AcceptanceFixtureTests.test_fixture_contains_no_user_files) ... FAIL
+test_fixture_generates_verified_research_and_private_receipt (test_acceptance_fixture.AcceptanceFixtureTests.test_fixture_generates_verified_research_and_private_receipt) ... FAIL
+test_opt_in_source_export_is_allowlisted_and_contains_no_secrets (test_acceptance_fixture.AcceptanceFixtureTests.test_opt_in_source_export_is_allowlisted_and_contains_no_secrets) ... FAIL
+test_v1_remains_when_v2_built (test_acceptance_fixture.AcceptanceFixtureTests.test_v1_remains_when_v2_built) ... FAIL
+test_evidence_copy_is_not_mislabeled_as_a_public_release (test_approved_first_paper_input.ApprovedPaperInputTests.test_evidence_copy_is_not_mislabeled_as_a_public_release) ... ok
+test_launcher_does_not_require_temporary_artifact_download (test_approved_first_paper_input.ApprovedPaperInputTests.test_launcher_does_not_require_temporary_artifact_download) ... ok
+test_retained_archive_contains_identical_pdf_and_original_proof (test_approved_first_paper_input.ApprovedPaperInputTests.test_retained_archive_contains_identical_pdf_and_original_proof) ... ok
+test_versioned_pdf_is_exactly_the_approved_stamped_input (test_approved_first_paper_input.ApprovedPaperInputTests.test_versioned_pdf_is_exactly_the_approved_stamped_input) ... ok
+test_wrong_preview_pdf_is_rejected_before_authentication (test_approved_first_paper_input.ApprovedPaperInputTests.test_wrong_preview_pdf_is_rejected_before_authentication) ... ok
+test_author_conflict_is_rejected (test_citation_validation.CitationValidationTests.test_author_conflict_is_rejected) ... ok
+test_bibtex_symlink_is_rejected (test_citation_validation.CitationValidationTests.test_bibtex_symlink_is_rejected) ... ok
+test_bibtex_v2_duplicate_or_recovered_block_fails_closed (test_citation_validation.CitationValidationTests.test_bibtex_v2_duplicate_or_recovered_block_fails_closed) ... ok
+test_bibtex_v2_missing_field_is_rejected (test_citation_validation.CitationValidationTests.test_bibtex_v2_missing_field_is_rejected) ... ok
+test_cffconvert_fallback_to_existing_path_is_preserved (test_citation_validation.CitationValidationTests.test_cffconvert_fallback_to_existing_path_is_preserved) ... ok
+test_citation_title_conflict_is_rejected (test_citation_validation.CitationValidationTests.test_citation_title_conflict_is_rejected) ... ok
+test_generated_publication_bundle_passes_real_schema (test_citation_validation.CitationValidationTests.test_generated_publication_bundle_passes_real_schema) ... skipped 'actual external citation validators unavailable in local environment'
+test_invalid_cff_schema_is_rejected (test_citation_validation.CitationValidationTests.test_invalid_cff_schema_is_rejected) ... ok
+test_license_conflict_is_rejected (test_citation_validation.CitationValidationTests.test_license_conflict_is_rejected) ... ok
+test_malformed_bibtex_is_rejected (test_citation_validation.CitationValidationTests.test_malformed_bibtex_is_rejected) ... ok
+test_real_external_validators_accept_schema_conformant_fixture (test_citation_validation.CitationValidationTests.test_real_external_validators_accept_schema_conformant_fixture) ... skipped 'actual external citation validators unavailable in local environment'
+test_valid_cff_and_bibtex_pass (test_citation_validation.CitationValidationTests.test_valid_cff_and_bibtex_pass) ... ok
+test_windows_venv_cffconvert_is_found_without_path_activation (test_citation_validation.CitationValidationTests.test_windows_venv_cffconvert_is_found_without_path_activation) ... ok
+test_delete_existing_receipt_rejected (test_commitment_history.CommitmentHistoryTests.test_delete_existing_receipt_rejected) ... ok
+test_edit_existing_receipt_rejected (test_commitment_history.CommitmentHistoryTests.test_edit_existing_receipt_rejected) ... ok
+test_new_anonymous_receipt_allowed (test_commitment_history.CommitmentHistoryTests.test_new_anonymous_receipt_allowed) ... ok
+test_custody (unittest.loader._FailedTest.test_custody) ... ERROR
+test_all_resolved_packages_are_pinned_with_hashes (test_dependency_lock.DependencyLockTests.test_all_resolved_packages_are_pinned_with_hashes) ... ok
+test_ci_and_publisher_require_distribution_hashes (test_dependency_lock.DependencyLockTests.test_ci_and_publisher_require_distribution_hashes) ... ok
+test_runtime_and_publication_requirements_agree_with_lock (test_dependency_lock.DependencyLockTests.test_runtime_and_publication_requirements_agree_with_lock) ... ok
+test_archived_data_reproduces_pinned_baseline (test_first_paper.FirstPaperEvidenceTests.test_archived_data_reproduces_pinned_baseline) ... ok
+test_duplicate_test_identity_is_rejected (test_first_paper.FirstPaperEvidenceTests.test_duplicate_test_identity_is_rejected) ... ok
+test_exported_csv_matches_retained_data_with_portable_lf (test_first_paper.FirstPaperEvidenceTests.test_exported_csv_matches_retained_data_with_portable_lf) ... ok
+test_failed_or_skipped_summary_is_rejected (test_first_paper.FirstPaperEvidenceTests.test_failed_or_skipped_summary_is_rejected) ... ok
+test_successful_count_is_recomputed (test_first_paper.FirstPaperEvidenceTests.test_successful_count_is_recomputed) ... ok
+test_wrong_total_is_rejected (test_first_paper.FirstPaperEvidenceTests.test_wrong_total_is_rejected) ... ok
+test_auth_failure_does_not_start_work (test_first_paper_launcher.FirstPaperLauncherTests.test_auth_failure_does_not_start_work) ... ok
+test_default_is_offline_plan (test_first_paper_launcher.FirstPaperLauncherTests.test_default_is_offline_plan) ... ok
+test_fixed_inputs_and_trust_are_explicit (test_first_paper_launcher.FirstPaperLauncherTests.test_fixed_inputs_and_trust_are_explicit) ... ok
+test_shell_syntax (test_first_paper_launcher.FirstPaperLauncherTests.test_shell_syntax) ... ok
+test_unknown_flag_rejected (test_first_paper_launcher.FirstPaperLauncherTests.test_unknown_flag_rejected) ... ok
+test_first_paper_publish (unittest.loader._FailedTest.test_first_paper_publish) ... ERROR
+test_first_paper_recovery (unittest.loader._FailedTest.test_first_paper_recovery) ... ERROR
+test_first_paper_self_application (unittest.loader._FailedTest.test_first_paper_self_application) ... ERROR
+test_github_mirror (unittest.loader._FailedTest.test_github_mirror) ... ERROR
+test_hardening (unittest.loader._FailedTest.test_hardening) ... ERROR
+test_ancestor_swap_after_collect_is_rejected (test_hardening_regressions.AuditFixTests.test_ancestor_swap_after_collect_is_rejected) ... ok
+test_duplicate_metadata_keys_rejected (test_hardening_regressions.AuditFixTests.test_duplicate_metadata_keys_rejected) ... ok
+test_hypothesis_module_imports_without_dependency (test_hardening_regressions.AuditFixTests.test_hypothesis_module_imports_without_dependency) ... FAIL
+test_immutable_public_release_reports_readback (test_hardening_regressions.AuditFixTests.test_immutable_public_release_reports_readback) ... ERROR
+test_mismatched_bibtex_is_rejected (test_hardening_regressions.AuditFixTests.test_mismatched_bibtex_is_rejected) ... FAIL
+test_mutable_public_release_is_rejected (test_hardening_regressions.AuditFixTests.test_mutable_public_release_is_rejected) ... ERROR
+test_occupied_git_tag_blocks_before_write (test_hardening_regressions.AuditFixTests.test_occupied_git_tag_blocks_before_write) ... ERROR
+test_owner_setup_readback_flip_is_rejected (test_hardening_regressions.AuditFixTests.test_owner_setup_readback_flip_is_rejected) ... ok
+test_plan_cannot_be_combined_with_publish (test_hardening_regressions.AuditFixTests.test_plan_cannot_be_combined_with_publish) ... ERROR
+test_all_zero_baseline_is_rejected (test_hardening_regressions_iter3.Iteration3FixTests.test_all_zero_baseline_is_rejected) ... ok
+test_deeply_nested_json_fails_cleanly (test_hardening_regressions_iter3.Iteration3FixTests.test_deeply_nested_json_fails_cleanly) ... ok
+test_export_candidate_resolves_dotdot (test_hardening_regressions_iter3.Iteration3FixTests.test_export_candidate_resolves_dotdot) ... ERROR
+test_tamper_then_restore_is_rejected (test_hardening_regressions_iter3.Iteration3FixTests.test_tamper_then_restore_is_rejected) ... ok
+test_tampered_receipt_merged_from_side_branch_is_rejected (test_hardening_regressions_iter3.Iteration3FixTests.test_tampered_receipt_merged_from_side_branch_is_rejected) ... ok
+test_oversized_key_is_bounded (test_hardening_regressions_iter4.Iteration4FixTests.test_oversized_key_is_bounded) ... ok
+test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes) ... ERROR
+test_pdf_af_embedded_file_is_rejected (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_af_embedded_file_is_rejected) ... ERROR
+test_pdf_annotation_launch_action_is_rejected (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_annotation_launch_action_is_rejected) ... ERROR
+test_pdf_validation_uses_race_safe_byte_snapshot (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_validation_uses_race_safe_byte_snapshot) ... ERROR
+test_raced_metadata_cannot_leak_outside_file (test_hardening_regressions_iter4.Iteration4FixTests.test_raced_metadata_cannot_leak_outside_file) ... ERROR
+test_hypothesis_properties (unittest.loader._FailedTest.test_hypothesis_properties) ... ERROR
+test_jobs_read_only_and_pinned_actions (test_live_workflow.LiveWorkflowTests.test_jobs_read_only_and_pinned_actions) ... ok
+test_manual_synthetic_only (test_live_workflow.LiveWorkflowTests.test_manual_synthetic_only) ... ok
+test_outside_verification_job_and_explicit_pin (test_live_workflow.LiveWorkflowTests.test_outside_verification_job_and_explicit_pin) ... ok
+test_observation (unittest.loader._FailedTest.test_observation) ... ERROR
+test_all_workflow_timeouts_are_bounded (test_operation_guards.OperationGuardTests.test_all_workflow_timeouts_are_bounded) ... ok
+test_api_preflight_precedes_timestamp_and_release (test_operation_guards.OperationGuardTests.test_api_preflight_precedes_timestamp_and_release) ... ok
+test_preprint_release_creates_and_rechecks_exact_source_tag (test_operation_guards.OperationGuardTests.test_preprint_release_creates_and_rechecks_exact_source_tag) ... ok
+test_records_compared_with_real_base_commit (test_operation_guards.OperationGuardTests.test_records_compared_with_real_base_commit) ... ok
+test_external_audit_cannot_waive_open_high_risk_findings (test_operator_acceptance_contracts.OperatorAcceptanceContracts.test_external_audit_cannot_waive_open_high_risk_findings) ... ok
+test_g2_option_a_is_two_real_papers_with_two_versions_each (test_operator_acceptance_contracts.OperatorAcceptanceContracts.test_g2_option_a_is_two_real_papers_with_two_versions_each) ... ok
+test_observer_docs_match_strict_schema_and_signed_receipt (test_operator_acceptance_contracts.OperatorAcceptanceContracts.test_observer_docs_match_strict_schema_and_signed_receipt) ... ok
+test_observer_example_uses_implemented_cli_flags (test_operator_acceptance_contracts.OperatorAcceptanceContracts.test_observer_example_uses_implemented_cli_flags) ... ok
+test_apply_enables_only_requested_settings_and_reads_back (test_owner_setup.OwnerSetupTests.test_apply_enables_only_requested_settings_and_reads_back) ... ok
+test_dry_run_does_not_modify_settings (test_owner_setup.OwnerSetupTests.test_dry_run_does_not_modify_settings) ... ok
+test_failed_readback_is_not_success (test_owner_setup.OwnerSetupTests.test_failed_readback_is_not_success) ... ok
+test_invalid_repo_causes_no_api_call (test_owner_setup.OwnerSetupTests.test_invalid_repo_causes_no_api_call) ... ok
+test_no_admin_permission_stops_before_write (test_owner_setup.OwnerSetupTests.test_no_admin_permission_stops_before_write) ... ok
+test_private_repo_requires_separate_explicit_visibility_decision (test_owner_setup.OwnerSetupTests.test_private_repo_requires_separate_explicit_visibility_decision) ... ok
+test_without_template_flag_never_marks_paper_as_template (test_owner_setup.OwnerSetupTests.test_without_template_flag_never_marks_paper_as_template) ... ok
+test_pdf_validation (unittest.loader._FailedTest.test_pdf_validation) ... ERROR
+test_issue_forms_are_valid_and_pin_version_before_review (test_peer_review_templates.PeerReviewTemplateTests.test_issue_forms_are_valid_and_pin_version_before_review) ... ok
+test_pull_request_templates_cover_each_actor_and_warn_about_publication (test_peer_review_templates.PeerReviewTemplateTests.test_pull_request_templates_cover_each_actor_and_warn_about_publication) ... ok
+test_issue_to_two_reviews_response_and_editor_decision_passes (test_peer_review_workflow.PeerReviewWorkflowTests.test_issue_to_two_reviews_response_and_editor_decision_passes) ... ok
+test_round_without_two_distinct_reviewers_is_rejected (test_peer_review_workflow.PeerReviewWorkflowTests.test_round_without_two_distinct_reviewers_is_rejected) ... ok
+setUpClass (test_pilot.OperationalPilotTests) ... ERROR
+test_404_is_only_allowed_missing_status (test_pilot.PlanTests.test_404_is_only_allowed_missing_status) ... ok
+test_http_auth_failure_is_not_absence_or_secret_output (test_pilot.PlanTests.test_http_auth_failure_is_not_absence_or_secret_output) ... ok
+test_read_only_plan_requires_no_credentials_or_network (test_pilot.PlanTests.test_read_only_plan_requires_no_credentials_or_network) ... ok
+test_reject_real_or_duplicate_destination (test_pilot.PlanTests.test_reject_real_or_duplicate_destination) ... ok
+test_source_cannot_be_a_destination (test_pilot.PlanTests.test_source_cannot_be_a_destination) ... ok
+test_bad_pdf_stops_before_auth_network_or_workspace (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_bad_pdf_stops_before_auth_network_or_workspace) ... ok
+test_cli_plan_runs_without_shell_or_installation (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_cli_plan_runs_without_shell_or_installation) ... ok
+test_failed_command_does_not_expose_stdout_or_stderr (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_failed_command_does_not_expose_stdout_or_stderr) ... ok
+test_missing_venv_executable_directory_fails_before_child (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_missing_venv_executable_directory_fails_before_child) ... ok
+test_modified_pdf_is_rejected (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_modified_pdf_is_rejected) ... ok
+test_no_fallback_when_root_pin_is_wrong (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_no_fallback_when_root_pin_is_wrong) ... ok
+test_no_untrusted_timestamp_hosts (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_no_untrusted_timestamp_hosts) ... ok
+test_persistent_evidence_directory_and_source_separation (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_persistent_evidence_directory_and_source_separation) ... ok
+test_plan_is_offline_and_has_no_side_effects (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_plan_is_offline_and_has_no_side_effects) ... ok
+test_publish_propagates_venv_scripts_only_to_explicit_publication_child (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_publish_propagates_venv_scripts_only_to_explicit_publication_child) ... ok
+test_publish_requires_explicit_flag (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_publish_requires_explicit_flag) ... ok
+test_real_approved_pdf_is_pinned (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_real_approved_pdf_is_pinned) ... ok
+test_redirect_is_rejected (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_redirect_is_rejected) ... ok
+test_unknown_flags_cannot_publish (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_unknown_flags_cannot_publish) ... usage: python3 -m unittest [-h]
+                           [--plan | --check-pdf | --preflight | --publish]
+python3 -m unittest: error: unrecognized arguments: --force
+ok
+test_venv_console_script_and_utf8_inherited_by_publisher (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_venv_console_script_and_utf8_inherited_by_publisher) ... ok
+test_windows_and_unix_venv_paths (test_portable_first_paper_launcher.PortableFirstPaperLauncherTests.test_windows_and_unix_venv_paths) ... ok
+test_annotated_tag_is_followed_to_commit (test_preflight.PreflightTests.test_annotated_tag_is_followed_to_commit) ... ok
+test_branch_moved (test_preflight.PreflightTests.test_branch_moved) ... ok
+test_disabled_immutability (test_preflight.PreflightTests.test_disabled_immutability) ... ok
+test_exact_lightweight_tag_target_is_accepted (test_preflight.PreflightTests.test_exact_lightweight_tag_target_is_accepted) ... ok
+test_existing_release (test_preflight.PreflightTests.test_existing_release) ... ok
+test_existing_tag (test_preflight.PreflightTests.test_existing_tag) ... ok
+test_immutable_readback_eventual_consistency (test_preflight.PreflightTests.test_immutable_readback_eventual_consistency) ... ok
+test_malformed_response_is_rejected (test_preflight.PreflightTests.test_malformed_response_is_rejected) ... ok
+test_no_administration_permission (test_preflight.PreflightTests.test_no_administration_permission) ... ok
+test_positive_preflight (test_preflight.PreflightTests.test_positive_preflight) ... ok
+test_private_repository (test_preflight.PreflightTests.test_private_repository) ... ok
+test_server_failure_is_not_a_free_tag (test_preflight.PreflightTests.test_server_failure_is_not_a_free_tag) ... ok
+test_unresolvable_or_cyclic_annotated_tag_is_rejected (test_preflight.PreflightTests.test_unresolvable_or_cyclic_annotated_tag_is_rejected) ... ok
+test_untrusted_repository_string (test_preflight.PreflightTests.test_untrusted_repository_string) ... ok
+test_wrong_tag_target_is_rejected (test_preflight.PreflightTests.test_wrong_tag_target_is_rejected) ... ok
+test_preserve (unittest.loader._FailedTest.test_preserve) ... ERROR
+test_failed_exclusive_key_create_preserves_competing_key (test_private_seal.PrivateSealTests.test_failed_exclusive_key_create_preserves_competing_key) ... ok
+test_inherited_broad_read_ace_is_rejected_before_key_creation (test_private_seal.PrivateSealTests.test_inherited_broad_read_ace_is_rejected_before_key_creation) ... skipped 'Windows inherited DACL test requires Windows'
+test_key_is_never_overwritten (test_private_seal.PrivateSealTests.test_key_is_never_overwritten) ... ok
+test_localized_group_display_names_cannot_bypass_wide_read_sid (test_private_seal.PrivateSealTests.test_localized_group_display_names_cannot_bypass_wide_read_sid) ... skipped 'Windows localized trustee-name scenario requires Windows'
+test_modified_record_is_rejected (test_private_seal.PrivateSealTests.test_modified_record_is_rejected) ... ok
+test_posix_key_directory_with_broad_write_is_rejected_before_creation (test_private_seal.PrivateSealTests.test_posix_key_directory_with_broad_write_is_rejected_before_creation) ... ok
+test_posix_verify_rejects_key_directory_after_permissions_widen (test_private_seal.PrivateSealTests.test_posix_verify_rejects_key_directory_after_permissions_widen) ... ok
+test_seal_creates_anonymous_receipt_and_private_key (test_private_seal.PrivateSealTests.test_seal_creates_anonymous_receipt_and_private_key) ... ok
+test_source_and_key_must_be_outside_public_repo (test_private_seal.PrivateSealTests.test_source_and_key_must_be_outside_public_repo) ... ok
+test_unknown_trustee_sid_is_rejected_before_key_creation (test_private_seal.PrivateSealTests.test_unknown_trustee_sid_is_rejected_before_key_creation) ... skipped 'Windows unknown-trustee DACL test requires Windows'
+test_verify_rejects_key_with_broad_read_permissions (test_private_seal.PrivateSealTests.test_verify_rejects_key_with_broad_read_permissions) ... ok
+test_windows_create_collision_preserves_competing_key (test_private_seal.PrivateSealTests.test_windows_create_collision_preserves_competing_key) ... skipped 'Windows CREATE_NEW collision regression requires Windows'
+test_windows_verify_rejects_key_directory_with_broad_read_sid (test_private_seal.PrivateSealTests.test_windows_verify_rejects_key_directory_with_broad_read_sid) ... skipped 'Windows key directory DACL test requires Windows'
+test_windows_verify_rejects_key_with_broad_read_sid (test_private_seal.PrivateSealTests.test_windows_verify_rejects_key_with_broad_read_sid) ... skipped 'Windows key DACL test requires Windows'
+test_wrong_key_is_rejected (test_private_seal.PrivateSealTests.test_wrong_key_is_rejected) ... ok
+test_metadata_changed_after_approval_is_rejected_during_staging (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging) ... ERROR
+test_public_confirmed_false_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected) ... ERROR
+test_undeclared_file_in_research_area_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected) ... ERROR
+test_valid_input_reaches_first_github_call (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call) ... ERROR
+test_release (unittest.loader._FailedTest.test_release) ... ERROR
+test_missing_or_non_string_version_is_rejected (test_release_tag.PublicReleaseTagTest.test_missing_or_non_string_version_is_rejected) ... ok
+test_shorthand_and_draft_versions_are_rejected (test_release_tag.PublicReleaseTagTest.test_shorthand_and_draft_versions_are_rejected) ... ok
+test_stable_semver_tags_are_emitted (test_release_tag.PublicReleaseTagTest.test_stable_semver_tags_are_emitted) ... ok
+test_renewal (unittest.loader._FailedTest.test_renewal) ... ERROR
+test_research_package (unittest.loader._FailedTest.test_research_package) ... ERROR
+test_append_is_allowed (test_research_record.ResearchRecordTests.test_append_is_allowed) ... ok
+test_boolean_schema_is_rejected (test_research_record.ResearchRecordTests.test_boolean_schema_is_rejected) ... ok
+test_conflicting_hash_for_same_version_is_rejected (test_research_record.ResearchRecordTests.test_conflicting_hash_for_same_version_is_rejected) ... ok
+test_correction_requires_new_version_and_hash (test_research_record.ResearchRecordTests.test_correction_requires_new_version_and_hash) ... ok
+test_duplicate_ids_are_rejected (test_research_record.ResearchRecordTests.test_duplicate_ids_are_rejected) ... ok
+test_editorial_decision_requires_round_and_allowed_decision (test_research_record.ResearchRecordTests.test_editorial_decision_requires_round_and_allowed_decision) ... ok
+test_empty_record_is_not_peer_reviewed (test_research_record.ResearchRecordTests.test_empty_record_is_not_peer_reviewed) ... ok
+test_evidence_rewrite_is_rejected (test_research_record.ResearchRecordTests.test_evidence_rewrite_is_rejected) ... ok
+test_missing_evidence_is_rejected (test_research_record.ResearchRecordTests.test_missing_evidence_is_rejected) ... ok
+test_other_versions_do_not_inherit_review (test_research_record.ResearchRecordTests.test_other_versions_do_not_inherit_review) ... ok
+test_path_escape_is_rejected (test_research_record.ResearchRecordTests.test_path_escape_is_rejected) ... ok
+test_previous_event_deletion_is_rejected (test_research_record.ResearchRecordTests.test_previous_event_deletion_is_rejected) ... ok
+test_previous_event_edit_is_rejected (test_research_record.ResearchRecordTests.test_previous_event_edit_is_rejected) ... ok
+test_retraction_cannot_be_cleared_by_later_review (test_research_record.ResearchRecordTests.test_retraction_cannot_be_cleared_by_later_review) ... ok
+test_review_records_are_not_a_certification (test_research_record.ResearchRecordTests.test_review_records_are_not_a_certification) ... ok
+test_round_is_fixed_to_one_release_issue_and_pdf_digest (test_research_record.ResearchRecordTests.test_round_is_fixed_to_one_release_issue_and_pdf_digest) ... ok
+test_round_rejects_single_review_duplicate_reviewers_and_reviewing_editor (test_research_record.ResearchRecordTests.test_round_rejects_single_review_duplicate_reviewers_and_reviewing_editor) ... ok
+test_round_requires_two_reviewers_author_response_and_separate_editor (test_research_record.ResearchRecordTests.test_round_requires_two_reviewers_author_response_and_separate_editor) ... ok
+test_symlink_evidence_is_rejected (test_research_record.ResearchRecordTests.test_symlink_evidence_is_rejected) ... ok
+test_unknown_kind_and_naive_time_are_rejected (test_research_record.ResearchRecordTests.test_unknown_kind_and_naive_time_are_rejected) ... ok
+test_reports_a_wrong_fingerprint (test_review_inventory.ReviewInventoryTests.test_reports_a_wrong_fingerprint) ... ok
+test_uses_committed_blob_bytes_not_windows_checkout_bytes (test_review_inventory.ReviewInventoryTests.test_uses_committed_blob_bytes_not_windows_checkout_bytes) ... ok
+test_default_is_unreviewed_and_not_time_verified (test_site.SiteTests.test_default_is_unreviewed_and_not_time_verified) ... ok
+test_editorial_decision_and_public_round_link_are_visible_but_not_certified (test_site.SiteTests.test_editorial_decision_and_public_round_link_are_visible_but_not_certified) ... ok
+test_output_cannot_be_inside_bundle (test_site.SiteTests.test_output_cannot_be_inside_bundle) ... ok
+test_present_timestamp_is_not_claimed_verified (test_site.SiteTests.test_present_timestamp_is_not_claimed_verified) ... ok
+test_reader_lists_public_research_and_private_commitment_count (test_site.SiteTests.test_reader_lists_public_research_and_private_commitment_count) ... ok
+test_retraction_is_prominent_and_original_pdf_remains (test_site.SiteTests.test_retraction_is_prominent_and_original_pdf_remains) ... ok
+test_tampered_pdf_prevents_site_creation (test_site.SiteTests.test_tampered_pdf_prevents_site_creation) ... ok
+test_unsafe_repository_is_rejected (test_site.SiteTests.test_unsafe_repository_is_rejected) ... ok
+test_untrusted_html_is_escaped (test_site.SiteTests.test_untrusted_html_is_escaped) ... ok
+test_software_release (unittest.loader._FailedTest.test_software_release) ... ERROR
+test_source_provenance (unittest.loader._FailedTest.test_source_provenance) ... ERROR
+test_validator_suite_ignores_author_manuscript_metadata (test_template_use.TemplateUseTests.test_validator_suite_ignores_author_manuscript_metadata) ... ok
+test_timestamp (unittest.loader._FailedTest.test_timestamp) ... ERROR
+test_draft_does_not_claim_complete_publication (test_validate.ValidatePreprintTest.test_draft_does_not_claim_complete_publication) ... ok
+test_missing_pdf_blocks_strict_release (test_validate.ValidatePreprintTest.test_missing_pdf_blocks_strict_release) ... ok
+test_non_string_title_reports_error_without_crashing (test_validate.ValidatePreprintTest.test_non_string_title_reports_error_without_crashing) ... ok
+test_verify_evidence (unittest.loader._FailedTest.test_verify_evidence) ... ERROR
+test_actions_are_pinned_and_shell_inputs_are_not_interpolated (test_workflows.WorkflowTests.test_actions_are_pinned_and_shell_inputs_are_not_interpolated) ... ok
+test_codeql_scans_python_on_pr_push_and_weekly_schedule (test_workflows.WorkflowTests.test_codeql_scans_python_on_pr_push_and_weekly_schedule) ... ok
+test_dependency_update_prs_are_configured (test_workflows.WorkflowTests.test_dependency_update_prs_are_configured) ... ok
+test_downloaded_timestamp_is_verified_before_publication (test_workflows.WorkflowTests.test_downloaded_timestamp_is_verified_before_publication) ... ok
+test_example_policy_is_nonoperational_and_has_no_private_keys (test_workflows.WorkflowTests.test_example_policy_is_nonoperational_and_has_no_private_keys) ... ok
+test_external_citation_validation_blocks_timestamp_and_release (test_workflows.WorkflowTests.test_external_citation_validation_blocks_timestamp_and_release) ... ok
+test_lean_installer_is_version_pinned_and_checksum_verified (test_workflows.WorkflowTests.test_lean_installer_is_version_pinned_and_checksum_verified) ... ok
+test_only_manual_dispatch_with_minimum_permissions (test_workflows.WorkflowTests.test_only_manual_dispatch_with_minimum_permissions) ... ok
+test_published_release_readback_is_two_runner_read_only (test_workflows.WorkflowTests.test_published_release_readback_is_two_runner_read_only) ... ok
+test_quality_ci_installs_external_citation_validators (test_workflows.WorkflowTests.test_quality_ci_installs_external_citation_validators) ... ok
+test_research_inputs_checked_and_archive_uploaded (test_workflows.WorkflowTests.test_research_inputs_checked_and_archive_uploaded) ... ok
+test_timestamp_precedes_draft_creation (test_workflows.WorkflowTests.test_timestamp_precedes_draft_creation) ... ok
+
+======================================================================
+ERROR: test_custody (unittest.loader._FailedTest.test_custody)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_custody
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_custody.py", line 15, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_first_paper_publish (unittest.loader._FailedTest.test_first_paper_publish)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_first_paper_publish
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_first_paper_publish.py", line 13, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_first_paper_recovery (unittest.loader._FailedTest.test_first_paper_recovery)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_first_paper_recovery
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_first_paper_recovery.py", line 16, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_first_paper_self_application (unittest.loader._FailedTest.test_first_paper_self_application)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_first_paper_self_application
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_first_paper_self_application.py", line 11, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_github_mirror (unittest.loader._FailedTest.test_github_mirror)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_github_mirror
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 26, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_github_mirror.py", line 17, in <module>
+    import custody
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/custody.py", line 22, in <module>
+    from observation import VERSION_RE, assert_source_identity
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/observation.py", line 31, in <module>
+    from timestamp import (load_policy, make_query_for_digest, post_query, read_regular,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 28, in <module>
+    raise SystemExit("Install requirements.txt to use RFC 3161 commands")
+SystemExit: Install requirements.txt to use RFC 3161 commands
+
+
+======================================================================
+ERROR: test_hardening (unittest.loader._FailedTest.test_hardening)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hardening
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening.py", line 5, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_immutable_public_release_reports_readback (test_hardening_regressions.AuditFixTests.test_immutable_public_release_reports_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 108, in test_immutable_public_release_reports_readback
+    pm, patches = _publisher_patches()
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 29, in _publisher_patches
+    pm = importlib.import_module("publish_manuscript")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/publish_manuscript.py", line 38, in <module>
+    from first_paper_publish import _commit_inputs, require_template_origin
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_publish.py", line 23, in <module>
+    from first_paper_selftest import (DEFAULT_MANUSCRIPT, ROOT, copy_manuscript_file,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_selftest.py", line 19, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_mutable_public_release_is_rejected (test_hardening_regressions.AuditFixTests.test_mutable_public_release_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 63, in test_mutable_public_release_is_rejected
+    pm, patches = _publisher_patches()
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 29, in _publisher_patches
+    pm = importlib.import_module("publish_manuscript")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/publish_manuscript.py", line 38, in <module>
+    from first_paper_publish import _commit_inputs, require_template_origin
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_publish.py", line 23, in <module>
+    from first_paper_selftest import (DEFAULT_MANUSCRIPT, ROOT, copy_manuscript_file,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_selftest.py", line 19, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_occupied_git_tag_blocks_before_write (test_hardening_regressions.AuditFixTests.test_occupied_git_tag_blocks_before_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 181, in test_occupied_git_tag_blocks_before_write
+    pm, patches = _publisher_patches(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 29, in _publisher_patches
+    pm = importlib.import_module("publish_manuscript")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/publish_manuscript.py", line 38, in <module>
+    from first_paper_publish import _commit_inputs, require_template_origin
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_publish.py", line 23, in <module>
+    from first_paper_selftest import (DEFAULT_MANUSCRIPT, ROOT, copy_manuscript_file,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_selftest.py", line 19, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_plan_cannot_be_combined_with_publish (test_hardening_regressions.AuditFixTests.test_plan_cannot_be_combined_with_publish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 234, in test_plan_cannot_be_combined_with_publish
+    pm = importlib.import_module("publish_manuscript")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/publish_manuscript.py", line 38, in <module>
+    from first_paper_publish import _commit_inputs, require_template_origin
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_publish.py", line 23, in <module>
+    from first_paper_selftest import (DEFAULT_MANUSCRIPT, ROOT, copy_manuscript_file,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_selftest.py", line 19, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_export_candidate_resolves_dotdot (test_hardening_regressions_iter3.Iteration3FixTests.test_export_candidate_resolves_dotdot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter3.py", line 117, in test_export_candidate_resolves_dotdot
+    import first_paper_selftest as fps
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/first_paper_selftest.py", line 19, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes (test_hardening_regressions_iter4.Iteration4FixTests.test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter4.py", line 21, in test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes
+    import prepare_release as pr
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/prepare_release.py", line 23, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_pdf_af_embedded_file_is_rejected (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_af_embedded_file_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter4.py", line 88, in test_pdf_af_embedded_file_is_rejected
+    from pypdf import PdfReader, PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_pdf_annotation_launch_action_is_rejected (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_annotation_launch_action_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter4.py", line 112, in test_pdf_annotation_launch_action_is_rejected
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_pdf_validation_uses_race_safe_byte_snapshot (test_hardening_regressions_iter4.Iteration4FixTests.test_pdf_validation_uses_race_safe_byte_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter4.py", line 59, in test_pdf_validation_uses_race_safe_byte_snapshot
+    import pdf_validation
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_raced_metadata_cannot_leak_outside_file (test_hardening_regressions_iter4.Iteration4FixTests.test_raced_metadata_cannot_leak_outside_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions_iter4.py", line 71, in test_raced_metadata_cannot_leak_outside_file
+    import prepare_release as pr
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/prepare_release.py", line 23, in <module>
+    from pdf_validation import inspect_pdf_bytes
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/pdf_validation.py", line 12, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_hypothesis_properties (unittest.loader._FailedTest.test_hypothesis_properties)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hypothesis_properties
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 26, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hypothesis_properties.py", line 39, in <module>
+    import observation
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/observation.py", line 31, in <module>
+    from timestamp import (load_policy, make_query_for_digest, post_query, read_regular,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 28, in <module>
+    raise SystemExit("Install requirements.txt to use RFC 3161 commands")
+SystemExit: Install requirements.txt to use RFC 3161 commands
+
+
+======================================================================
+ERROR: test_observation (unittest.loader._FailedTest.test_observation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_observation
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_observation.py", line 16, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_pdf_validation (unittest.loader._FailedTest.test_pdf_validation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pdf_validation
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_pdf_validation.py", line 10, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: setUpClass (test_pilot.OperationalPilotTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_pilot.py", line 181, in setUpClass
+    import test_timestamp
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_timestamp.py", line 18, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+======================================================================
+ERROR: test_preserve (unittest.loader._FailedTest.test_preserve)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_preserve
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_preserve.py", line 13, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_metadata_changed_after_approval_is_rejected_during_staging (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_metadata_changed_after_approval_is_rejected_during_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_publish_manuscript_preflight.py", line 48, in setUp
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_public_confirmed_false_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_public_confirmed_false_alone_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_publish_manuscript_preflight.py", line 48, in setUp
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_undeclared_file_in_research_area_alone_is_rejected (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_undeclared_file_in_research_area_alone_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_publish_manuscript_preflight.py", line 48, in setUp
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_valid_input_reaches_first_github_call (test_publish_manuscript_preflight.PublishManuscriptPreflightTests.test_valid_input_reaches_first_github_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_publish_manuscript_preflight.py", line 48, in setUp
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+======================================================================
+ERROR: test_release (unittest.loader._FailedTest.test_release)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_release
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_renewal (unittest.loader._FailedTest.test_renewal)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_renewal
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_renewal.py", line 19, in <module>
+    import test_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_research_package (unittest.loader._FailedTest.test_research_package)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_research_package
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_research_package.py", line 15, in <module>
+    import test_release as release_fixture
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_software_release (unittest.loader._FailedTest.test_software_release)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_software_release
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 26, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_software_release.py", line 17, in <module>
+    import software_release
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/software_release.py", line 26, in <module>
+    from timestamp import load_policy, make_query_for_digest, post_query, verify_digest
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 28, in <module>
+    raise SystemExit("Install requirements.txt to use RFC 3161 commands")
+SystemExit: Install requirements.txt to use RFC 3161 commands
+
+
+======================================================================
+ERROR: test_source_provenance (unittest.loader._FailedTest.test_source_provenance)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_source_provenance
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_source_provenance.py", line 10, in <module>
+    import test_research_package
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_research_package.py", line 15, in <module>
+    import test_release as release_fixture
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_release.py", line 17, in <module>
+    from pdf_fixture import write_pdf
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/pdf_fixture.py", line 3, in <module>
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_timestamp (unittest.loader._FailedTest.test_timestamp)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_timestamp
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_timestamp.py", line 18, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+
+======================================================================
+ERROR: test_verify_evidence (unittest.loader._FailedTest.test_verify_evidence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_verify_evidence
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 26, in <module>
+    from asn1crypto import tsp
+ModuleNotFoundError: No module named 'asn1crypto'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_verify_evidence.py", line 16, in <module>
+    import observation
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/observation.py", line 31, in <module>
+    from timestamp import (load_policy, make_query_for_digest, post_query, read_regular,
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/timestamp.py", line 28, in <module>
+    raise SystemExit("Install requirements.txt to use RFC 3161 commands")
+SystemExit: Install requirements.txt to use RFC 3161 commands
+
+
+======================================================================
+FAIL: test_fixture_contains_no_user_files (test_acceptance_fixture.AcceptanceFixtureTests.test_fixture_contains_no_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_acceptance_fixture.py", line 47, in test_fixture_contains_no_user_files
+    r=self.run_fixture(); self.assertEqual(r.returncode,0,r.stderr)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 183, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 174, in main
+    if a.operation=='fixture': report=fixture(a.out,a.version,export_source=a.export_source)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 53, in fixture
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+FAIL: test_fixture_generates_verified_research_and_private_receipt (test_acceptance_fixture.AcceptanceFixtureTests.test_fixture_generates_verified_research_and_private_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_acceptance_fixture.py", line 23, in test_fixture_generates_verified_research_and_private_receipt
+    r=self.run_fixture(); self.assertEqual(r.returncode,0,r.stderr)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 183, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 174, in main
+    if a.operation=='fixture': report=fixture(a.out,a.version,export_source=a.export_source)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 53, in fixture
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+FAIL: test_opt_in_source_export_is_allowlisted_and_contains_no_secrets (test_acceptance_fixture.AcceptanceFixtureTests.test_opt_in_source_export_is_allowlisted_and_contains_no_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_acceptance_fixture.py", line 52, in test_opt_in_source_export_is_allowlisted_and_contains_no_secrets
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 183, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 174, in main
+    if a.operation=='fixture': report=fixture(a.out,a.version,export_source=a.export_source)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/acceptance.py", line 53, in fixture
+    from pypdf import PdfWriter
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+FAIL: test_v1_remains_when_v2_built (test_acceptance_fixture.AcceptanceFixtureTests.test_v1_remains_when_v2_built)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_acceptance_fixture.py", line 40, in test_v1_remains_when_v2_built
+    self.assertEqual(self.run_fixture().returncode,0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_hypothesis_module_imports_without_dependency (test_hardening_regressions.AuditFixTests.test_hypothesis_module_imports_without_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 298, in test_hypothesis_module_imports_without_dependency
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Install requirements.txt to use RFC 3161 commands
+
+
+======================================================================
+FAIL: test_mismatched_bibtex_is_rejected (test_hardening_regressions.AuditFixTests.test_mismatched_bibtex_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/scripts/citation_validation.py", line 106, in validate_citations
+    import bibtexparser
+ModuleNotFoundError: No module named 'bibtexparser'
+
+The above exception was the direct cause of the following exception:
+
+ValueError: BibTeX independent parser is not installed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/opk-gitclone-ea327f0-edf40d01b835456092b85e234d484143/tests/test_hardening_regressions.py", line 334, in test_mismatched_bibtex_is_rejected
+    with self.assertRaisesRegex(ValueError, "BibTeX title"):
+AssertionError: "BibTeX title" does not match "BibTeX independent parser is not installed"
+
+----------------------------------------------------------------------
+Ran 204 tests in 16.790s
+
+FAILED (failures=6, errors=32, skipped=8)

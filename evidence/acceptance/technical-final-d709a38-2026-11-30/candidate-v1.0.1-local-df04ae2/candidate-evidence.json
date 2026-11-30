@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "run_id": "R219",
+  "source_commit": "df04ae23f01ffa5b622997bd43ade50daf8caa70",
+  "branch": "codex/technical-audit-evidence-2026-11-30",
+  "result": {
+    "total": 482,
+    "passed": 462,
+    "skipped": 20,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 632.976
+  },
+  "environment": {
+    "os": "Windows 11 Home build 26300",
+    "python": "CPython 3.12.10",
+    "environment": "repository .venv",
+    "openssl": "OpenSSL 3.5.6 from Git for Windows",
+    "global_git_core_autocrlf": true
+  },
+  "skip_reasons": {
+    "tests the POSIX owner shell launcher": 1,
+    "Windows symlink privilege unavailable": 8,
+    "POSIX shell launcher integration test": 4,
+    "POSIX key mode check is platform-specific": 1,
+    "POSIX exclusive-create collision regression requires POSIX": 1,
+    "POSIX private-key directory permissions require POSIX": 2,
+    "POSIX key mode check requires POSIX": 1,
+    "enable OPK_WINDOWS_SYMLINK_TESTS on a Windows runner with symlink privilege": 2
+  },
+  "skips": [
+    {
+      "test": "test_wrong_preview_pdf_is_rejected_before_authentication",
+      "case": "test_approved_first_paper_input.ApprovedPaperInputTests.test_wrong_preview_pdf_is_rejected_before_authentication",
+      "reason": "tests the POSIX owner shell launcher"
+    },
+    {
+      "test": "test_bibtex_symlink_is_rejected",
+      "case": "test_citation_validation.CitationValidationTests.test_bibtex_symlink_is_rejected",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_audit_rejects_symlink",
+      "case": "test_custody.CustodyTests.test_audit_rejects_symlink",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_auth_failure_does_not_start_work",
+      "case": "test_first_paper_launcher.FirstPaperLauncherTests.test_auth_failure_does_not_start_work",
+      "reason": "POSIX shell launcher integration test"
+    },
+    {
+      "test": "test_default_is_offline_plan",
+      "case": "test_first_paper_launcher.FirstPaperLauncherTests.test_default_is_offline_plan",
+      "reason": "POSIX shell launcher integration test"
+    },
+    {
+      "test": "test_shell_syntax",
+      "case": "test_first_paper_launcher.FirstPaperLauncherTests.test_shell_syntax",
+      "reason": "POSIX shell launcher integration test"
+    },
+    {
+      "test": "test_unknown_flag_rejected",
+      "case": "test_first_paper_launcher.FirstPaperLauncherTests.test_unknown_flag_rejected",
+      "reason": "POSIX shell launcher integration test"
+    },
+    {
+      "test": "test_pdf_symlink_rejected",
+      "case": "test_first_paper_publish.FirstPaperPublishTests.test_pdf_symlink_rejected",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_symlinked_target_does_not_escape_or_get_overwritten",
+      "case": "test_first_paper_self_application.ExportCandidateTests.test_symlinked_target_does_not_escape_or_get_overwritten",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_symlink_pdf_is_refused",
+      "case": "test_first_paper_self_application.FirstPaperSelfApplicationTests.test_symlink_pdf_is_refused",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_group_readable_posix_signing_key_is_rejected_before_output",
+      "case": "test_observation.ObserverTests.test_group_readable_posix_signing_key_is_rejected_before_output",
+      "reason": "POSIX key mode check is platform-specific"
+    },
+    {
+      "test": "test_failed_exclusive_key_create_preserves_competing_key",
+      "case": "test_private_seal.PrivateSealTests.test_failed_exclusive_key_create_preserves_competing_key",
+      "reason": "POSIX exclusive-create collision regression requires POSIX"
+    },
+    {
+      "test": "test_posix_key_directory_with_broad_write_is_rejected_before_creation",
+      "case": "test_private_seal.PrivateSealTests.test_posix_key_directory_with_broad_write_is_rejected_before_creation",
+      "reason": "POSIX private-key directory permissions require POSIX"
+    },
+    {
+      "test": "test_posix_verify_rejects_key_directory_after_permissions_widen",
+      "case": "test_private_seal.PrivateSealTests.test_posix_verify_rejects_key_directory_after_permissions_widen",
+      "reason": "POSIX private-key directory permissions require POSIX"
+    },
+    {
+      "test": "test_verify_rejects_key_with_broad_read_permissions",
+      "case": "test_private_seal.PrivateSealTests.test_verify_rejects_key_with_broad_read_permissions",
+      "reason": "POSIX key mode check requires POSIX"
+    },
+    {
+      "test": "test_symlink_is_rejected",
+      "case": "test_release.ReleaseBundleTests.test_symlink_is_rejected",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_unknown_files_and_links_rejected",
+      "case": "test_renewal.RenewalTests.test_unknown_files_and_links_rejected",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_safe_read_rejects_leaf_symlink",
+      "case": "test_research_package.ResearchBundleTests.test_safe_read_rejects_leaf_symlink",
+      "reason": "Windows symlink privilege unavailable"
+    },
+    {
+      "test": "test_symlinked_dataset_is_rejected",
+      "case": "test_research_package.ResearchBundleTests.test_symlinked_dataset_is_rejected",
+      "reason": "enable OPK_WINDOWS_SYMLINK_TESTS on a Windows runner with symlink privilege"
+    },
+    {
+      "test": "test_symlink_evidence_is_rejected",
+      "case": "test_research_record.ResearchRecordTests.test_symlink_evidence_is_rejected",
+      "reason": "enable OPK_WINDOWS_SYMLINK_TESTS on a Windows runner with symlink privilege"
+    }
+  ],
+  "regression": {
+    "global_autocrlf_forced_in_fixture": true,
+    "source_archive_release_notes_asset_byte_equal": true,
+    "test": "test_build_is_bound_to_the_complete_source_commit"
+  },
+  "focused_software_release_tests": {
+    "total": 14,
+    "passed": 14,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "log_sha256": "74b1bab37cec15c3df9ae90a835d42caaf5e57a398cd1cf2d8134bc8152e0ff5"
+  },
+  "logs": {
+    "full_suite": {
+      "path": "windows-full-suite-r219.txt",
+      "sha256": "4b396ccfab46d67e29820029aef8117557468b37c8a89f207672a323802410af"
+    },
+    "environment": {
+      "path": "windows-environment-r219.txt",
+      "sha256": "21a05faabd213ad2cf004071d87f791ec29f48591ab2d99e86ec519064622229"
+    },
+    "software_release_module": {
+      "path": "software-release-focused-r220.txt",
+      "sha256": "74b1bab37cec15c3df9ae90a835d42caaf5e57a398cd1cf2d8134bc8152e0ff5"
+    }
+  }
+}

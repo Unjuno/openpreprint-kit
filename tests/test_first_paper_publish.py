@@ -56,6 +56,70 @@ class FirstPaperPublishTests(unittest.TestCase):
             self.authority.sign(q, r)
             return r.read_bytes()
 
+    def test_manuscript_tree_copy_rejects_junction_swap_before_copying_bytes(self):
+        import first_paper_selftest as selftest
+        root = self.root / 'manuscript'
+        (root / 'data').mkdir(parents=True)
+        (root / 'data' / 'public.csv').write_bytes(b'public\n')
+        outside = self.root / 'outside-tree'
+        outside.mkdir()
+        (outside / 'secret.csv').write_bytes(b'LOCAL_PRIVATE_SENTINEL')
+        destination = self.root / 'stage' / 'data'
+        original_read = selftest.safe_read_bytes
+
+        def swap_then_read(read_root, relative, max_bytes):
+            data_dir = root / 'data'
+            data_dir.rename(root / 'data-original')
+            if os.name == 'nt':
+                result = subprocess.run(['cmd', '/c', 'mklink', '/J', str(data_dir), str(outside)],
+                                        capture_output=True)
+                if result.returncode:
+                    (root / 'data-original').rename(data_dir)
+                    self.skipTest('junction creation unavailable on this host')
+            else:
+                data_dir.symlink_to(outside, target_is_directory=True)
+            return original_read(read_root, relative, max_bytes)
+
+        with patch.object(selftest, 'safe_read_bytes', side_effect=swap_then_read):
+            with self.assertRaises((OSError, ValueError)):
+                selftest.copy_manuscript_tree(root, 'data', destination)
+        self.assertFalse((destination / 'secret.csv').exists())
+        if destination.exists():
+            self.assertNotIn(b'LOCAL_PRIVATE_SENTINEL', b''.join(
+                path.read_bytes() for path in destination.rglob('*') if path.is_file()))
+
+    def test_manuscript_tree_copy_preserves_nested_regular_files(self):
+        import first_paper_selftest as selftest
+        root = self.root / 'manuscript'
+        (root / 'analysis' / 'nested').mkdir(parents=True)
+        (root / 'analysis' / 'nested' / 'run.py').write_bytes(b'print(1)\n')
+        (root / 'analysis' / '__pycache__').mkdir()
+        (root / 'analysis' / '__pycache__' / 'ignored.pyc').write_bytes(b'ignored')
+        destination = self.root / 'stage' / 'analysis'
+        selftest.copy_manuscript_tree(root, 'analysis', destination)
+        self.assertEqual((destination / 'nested' / 'run.py').read_bytes(), b'print(1)\n')
+        self.assertFalse((destination / '__pycache__').exists())
+
+    def test_first_paper_staging_rechecks_approved_metadata(self):
+        publish = module()
+        manuscript = self.root / 'approved-manuscript'
+        for area in ('data', 'analysis'):
+            (manuscript / area).mkdir(parents=True)
+        (manuscript / 'preprint.yaml').write_text(
+            'authors:\n- name: Unjuno\n  orcid: null\nlicense: CC-BY-4.0\nversion: v0\n',
+            encoding='utf-8')
+        (manuscript / 'research-assets.yaml').write_text(
+            'schema_version: 1\npublic_assets: []\nrelations: []\n', encoding='utf-8')
+        (manuscript / 'paper.md').write_text('# Test\n', encoding='utf-8')
+        (manuscript / 'LICENSE-NOTICE.txt').write_text('Test\n', encoding='utf-8')
+        source = self.root / 'staged-source'
+        source.mkdir()
+        with patch.object(publish, 'DEFAULT_MANUSCRIPT', manuscript):
+            with self.assertRaisesRegex(ValueError, 'staged manuscript metadata'):
+                publish._stage(self.pdf, source)
+        staged_metadata = (source / 'preprint.yaml').read_text(encoding='utf-8')
+        self.assertIn('version: v0', staged_metadata)
+
     def execute(self, **kwargs):
         with patch('timestamp.post_query', side_effect=self.tsa):
             return module().execute('example/kit', 'example/opk-first-paper',
@@ -101,6 +165,45 @@ class FirstPaperPublishTests(unittest.TestCase):
             self.execute()
         self.pdf, self.fingerprint = original_pdf, original_fingerprint
         self.assertEqual(self.gateway.calls, [])
+
+    def test_staged_parent_swapped_before_blob_read_cannot_upload_outside_bytes(self):
+        publish = module()
+        source = self.root / 'source'
+        staged = source / 'tree'
+        staged.mkdir(parents=True)
+        (staged / 'data.csv').write_text('public\n', encoding='utf-8')
+        outside = self.root.parent / (self.root.name + '-outside')
+        outside.mkdir()
+        self.addCleanup(shutil.rmtree, outside, ignore_errors=True)
+        (outside / 'data.csv').write_bytes(b'LOCAL_PRIVATE_SENTINEL')
+        self.gateway.repos['example/opk-first-paper'] = {
+            'full_name': 'example/opk-first-paper', 'default_branch': 'main',
+            'head': 'a' * 40,
+        }
+        original_read = publish.safe_read_bytes
+
+        def swap_then_read(root, rel, max_bytes):
+            folder = root / 'tree'
+            moved = root / 'tree-original'
+            folder.rename(moved)
+            if os.name == 'nt':
+                result = subprocess.run(['cmd', '/c', 'mklink', '/J', str(folder), str(outside)],
+                                        capture_output=True)
+                if result.returncode:
+                    moved.rename(folder)
+                    self.skipTest('junction creation unavailable on this host')
+            else:
+                folder.symlink_to(outside, target_is_directory=True)
+            return original_read(root, rel, max_bytes)
+
+        with patch.object(publish, 'safe_read_bytes', side_effect=swap_then_read):
+            with self.assertRaises((OSError, ValueError)):
+                publish._commit_inputs(self.gateway, 'example/opk-first-paper', source,
+                                       ['tree/data.csv'])
+        self.assertFalse(any(call[:2] == ('POST', 'repos/example/opk-first-paper/git/blobs')
+                             for call in self.gateway.calls))
+        self.assertNotIn(b'LOCAL_PRIVATE_SENTINEL', b''.join(self.gateway._blobs.values()))
+        shutil.rmtree(outside)
 
     def test_existing_repository_never_modified(self):
         self.gateway.repos['example/opk-first-paper']={'full_name':'example/opk-first-paper'}

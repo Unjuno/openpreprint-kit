@@ -1,0 +1,10 @@
+test_auth_failure_does_not_start_work (test_first_paper_launcher.FirstPaperLauncherTests.test_auth_failure_does_not_start_work) ... skipped 'POSIX shell launcher integration test'
+test_default_is_offline_plan (test_first_paper_launcher.FirstPaperLauncherTests.test_default_is_offline_plan) ... skipped 'POSIX shell launcher integration test'
+test_fixed_inputs_and_trust_are_explicit (test_first_paper_launcher.FirstPaperLauncherTests.test_fixed_inputs_and_trust_are_explicit) ... ok
+test_shell_syntax (test_first_paper_launcher.FirstPaperLauncherTests.test_shell_syntax) ... skipped 'POSIX shell launcher integration test'
+test_unknown_flag_rejected (test_first_paper_launcher.FirstPaperLauncherTests.test_unknown_flag_rejected) ... skipped 'POSIX shell launcher integration test'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK (skipped=4)

@@ -16,7 +16,9 @@ import subprocess
 import sys
 import tempfile
 
-from pdf_validation import inspect_pdf
+from pdf_validation import inspect_pdf_bytes
+from research_package import safe_read_bytes
+from verify_research import MAX_FILES, MAX_SINGLE_BYTES, MAX_TOTAL_BYTES, path_ok
 from verify_release import verify as verify_bundle
 from yaml_strict import safe_load_unique
 import yaml
@@ -62,16 +64,85 @@ def copy_regular(source: Path, destination: Path) -> None:
     shutil.copyfile(source, destination)
 
 
+def copy_manuscript_file(root: Path, relative: str, destination: Path) -> bytes:
+    """Copy a manuscript file from a race-checked byte snapshot."""
+    safe_name = relative if '/' in relative else 'supplements/' + relative
+    if not path_ok(safe_name):
+        raise ValueError('unsafe manuscript input path: ' + relative)
+    content = safe_read_bytes(root, relative, MAX_SINGLE_BYTES)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(content)
+    return content
+
+
+def list_manuscript_tree(root: Path, relative: str, max_files: int = MAX_FILES) -> list[str]:
+    """List bounded regular files without following links or reparse points."""
+    if relative not in {'data', 'analysis'} or not path_ok(relative + '/placeholder'):
+        raise ValueError('unsafe manuscript tree path: ' + relative)
+    root_real = root.resolve()
+    start = root / relative
+    if (start.is_symlink() or getattr(start, 'is_junction', lambda: False)()
+            or not start.is_dir() or not start.resolve().is_relative_to(root_real)):
+        raise ValueError('invalid manuscript directory: ' + relative)
+    pending = [(relative, start)]
+    files: list[str] = []
+    while pending:
+        parent_rel, parent = pending.pop()
+        if (parent.is_symlink() or getattr(parent, 'is_junction', lambda: False)()
+                or not parent.resolve().is_relative_to(root_real)):
+            raise ValueError('unsafe manuscript directory: ' + parent_rel)
+        with os.scandir(parent) as entries:
+            for entry in entries:
+                child_rel = parent_rel + '/' + entry.name
+                if entry.name in {'__pycache__'} or entry.name.endswith('.pyc'):
+                    continue
+                child = Path(entry.path)
+                if entry.is_symlink() or getattr(child, 'is_junction', lambda: False)():
+                    raise ValueError('unsafe manuscript input: ' + child_rel)
+                if entry.is_dir(follow_symlinks=False):
+                    if not child.resolve().is_relative_to(root_real):
+                        raise ValueError('manuscript directory escaped its root: ' + child_rel)
+                    pending.append((child_rel, child))
+                elif entry.is_file(follow_symlinks=False):
+                    if not path_ok(child_rel):
+                        raise ValueError('unsafe manuscript input: ' + child_rel)
+                    files.append(child_rel)
+                    if len(files) > max_files:
+                        raise ValueError('too many manuscript files')
+                else:
+                    raise ValueError('unsafe manuscript input: ' + child_rel)
+    return sorted(files)
+
+
+def copy_manuscript_tree(root: Path, relative: str, destination: Path, *,
+                         max_files: int = MAX_FILES,
+                         max_total_bytes: int = MAX_TOTAL_BYTES) -> tuple[int, int]:
+    """Copy only bounded regular files, reopening each from a safe snapshot.
+
+    Directory enumeration is not itself a trust boundary: each file is reopened
+    through research_package.safe_read_bytes, which rechecks every ancestor at
+    the moment bytes are read. Thus a junction swapped in during enumeration
+    cannot contribute bytes from outside the manuscript root.
+    """
+    files = list_manuscript_tree(root, relative, max_files)
+    total = 0
+    for child_rel in files:
+        content = safe_read_bytes(root, child_rel, MAX_SINGLE_BYTES)
+        total += len(content)
+        if total > max_total_bytes:
+            raise ValueError('manuscript tree exceeds total size limit')
+        target = destination / child_rel[len(relative) + 1:]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    return len(files), total
+
+
 def validate_input_tree(root: Path) -> None:
-    if root.is_symlink() or not root.is_dir():
+    if (root.is_symlink() or getattr(root, 'is_junction', lambda: False)()
+            or not root.is_dir()):
         raise ValueError('manuscript must be a regular non-symlink directory')
     for area in ('data', 'analysis'):
-        folder = root / area
-        if folder.is_symlink() or not folder.is_dir():
-            raise ValueError('invalid manuscript ' + area + ' directory')
-        for path in folder.rglob('*'):
-            if path.is_symlink() or not (path.is_file() or path.is_dir()):
-                raise ValueError('unsafe manuscript input: ' + str(path))
+        list_manuscript_tree(root, area)
 
 
 def export_candidate(bundle: Path, destination: Path) -> None:
@@ -115,21 +186,29 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
     validate_input_tree(manuscript)
     if paper.is_symlink() or not paper.is_file():
         raise ValueError('paper PDF must be a real, non-symlink file')
-    paper_bytes, pages = inspect_pdf(paper)
+    paper_bytes = safe_read_bytes(paper.parent, paper.name, 25 * 1024 * 1024)
+    paper_size, pages = inspect_pdf_bytes(paper_bytes)
 
     with tempfile.TemporaryDirectory(prefix='opk-first-paper-') as location:
         workspace = Path(location)
         root = workspace / 'source'
         root.mkdir()
         shutil.copytree(ROOT / 'scripts', root / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
+        copied_files = copied_bytes = 0
         for area in ('data', 'analysis'):
-            shutil.copytree(manuscript / area, root / area,
-                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        copy_regular(manuscript / 'paper.md', root / 'supplements' / 'paper.md')
-        copy_regular(manuscript / 'LICENSE-NOTICE.txt', root / 'supplements' / 'LICENSE-NOTICE.txt')
-        copy_regular(manuscript / 'research-assets.yaml', root / 'research-assets.yaml')
-        copy_regular(manuscript / 'preprint.yaml', root / 'preprint.yaml')
-        copy_regular(paper, root / 'paper' / 'paper.pdf')
+            count, size = copy_manuscript_tree(
+                manuscript, area, root / area,
+                max_files=MAX_FILES - copied_files,
+                max_total_bytes=MAX_TOTAL_BYTES - copied_bytes)
+            copied_files += count
+            copied_bytes += size
+        copy_manuscript_file(manuscript, 'paper.md', root / 'supplements' / 'paper.md')
+        copy_manuscript_file(manuscript, 'LICENSE-NOTICE.txt', root / 'supplements' / 'LICENSE-NOTICE.txt')
+        copy_manuscript_file(manuscript, 'research-assets.yaml', root / 'research-assets.yaml')
+        copy_manuscript_file(manuscript, 'preprint.yaml', root / 'preprint.yaml')
+        paper_destination = root / 'paper' / 'paper.pdf'
+        paper_destination.parent.mkdir(parents=True, exist_ok=True)
+        paper_destination.write_bytes(paper_bytes)
 
         baseline = subprocess.run(
             [sys.executable, str(root / 'analysis' / 'summarize_ci.py'),
@@ -147,12 +226,13 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
         # User explicitly confirmed author display name, licence and v1. This
         # software can check the declaration, not the account holder's identity.
         config_path = root / 'preprint.yaml'
-        approved_text = config_path.read_text(encoding='utf-8')
+        approved_text = safe_read_bytes(root, 'preprint.yaml', MAX_SINGLE_BYTES).decode('utf-8')
         metadata = safe_load_unique(approved_text)
         if (not isinstance(metadata, dict) or metadata.get('authors') != [{'name': CONFIRMED_AUTHOR, 'orcid': None}]
                 or metadata.get('license') != CONFIRMED_LICENSE or metadata.get('version') != CONFIRMED_VERSION):
             raise ValueError('first-paper author, license or version differs from approved publication metadata')
-        asset_declaration = safe_load_unique((root / 'research-assets.yaml').read_text(encoding='utf-8'))
+        asset_declaration = safe_load_unique(
+            safe_read_bytes(root, 'research-assets.yaml', MAX_SINGLE_BYTES).decode('utf-8'))
         if (not isinstance(asset_declaration, dict)
                 or any(item.get('license') != CONFIRMED_LICENSE
                        for item in asset_declaration.get('public_assets', [])
@@ -212,8 +292,8 @@ def perform(manuscript: Path, paper: Path, export_to: Path | None = None) -> dic
             'baseline_commit': PINNED_BASELINE,
             'baseline_tests': summary['tests'],
             'baseline_modules': len(summary['modules']),
-            'paper_pdf_sha256': digest_file(paper),
-            'paper_pdf_bytes': paper_bytes,
+            'paper_pdf_sha256': hashlib.sha256(paper_bytes).hexdigest(),
+            'paper_pdf_bytes': paper_size,
             'paper_pdf_pages': pages,
             'manifest_sha256': digest_file(root / 'bundle' / 'manifest.json'),
             'public_research_assets': len(assets['entries']),

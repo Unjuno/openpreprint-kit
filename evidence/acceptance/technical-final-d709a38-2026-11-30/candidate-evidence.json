@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "target": {
+    "repository": "Unjuno/openpreprint-kit",
+    "main_sha": "d709a38b83827ee0a7bf56a53c114cfe0326b9ea",
+    "readback_date": "2026-11-30"
+  },
+  "main_ci": {
+    "required_contexts": 9,
+    "successful_contexts": 9,
+    "failures": 0,
+    "errors": 0,
+    "runs": {
+      "validate": "46296092950",
+      "codeql": "46296093074",
+      "lean": "46296092986",
+      "quality_and_os_regression": "46296093009"
+    },
+    "test_matrix": [
+      {"runner": "Ubuntu 24.04 validate", "python": "3.12", "total": 473, "passed": 464, "skipped": 9, "failed": 0, "errors": 0},
+      {"runner": "Ubuntu 24.04 validate", "python": "3.10", "total": 473, "passed": 457, "skipped": 16, "failed": 0, "errors": 0},
+      {"runner": "Ubuntu 24.04 audit", "python": "3.12", "total": 473, "passed": 464, "skipped": 9, "failed": 0, "errors": 0},
+      {"runner": "macOS 15", "python": "3.10", "total": 473, "passed": 457, "skipped": 16, "failed": 0, "errors": 0},
+      {"runner": "macOS 15", "python": "3.12", "total": 473, "passed": 464, "skipped": 9, "failed": 0, "errors": 0},
+      {"runner": "Windows Server 2025", "python": "3.10", "total": 473, "passed": 456, "skipped": 17, "failed": 0, "errors": 0},
+      {"runner": "Windows Server 2025", "python": "3.12", "total": 473, "passed": 463, "skipped": 10, "failed": 0, "errors": 0}
+    ]
+  },
+  "candidate_only_run": {
+    "run_id": "46296817234",
+    "url": "https://github.com/Unjuno/openpreprint-kit/actions/runs/46296817234",
+    "source_sha": "d709a38b83827ee0a7bf56a53c114cfe0326b9ea",
+    "version": "v1.0.1",
+    "publish_input": false,
+    "conclusion": "success",
+    "jobs": {"build-candidate": "success", "fresh-offline-verify": "success", "publish": "skipped"},
+    "artifacts": {
+      "software_candidate": "software-release-candidate-v1.0.1-d709a38b83827ee0a7bf56a53c114cfe0326b9ea",
+      "software_candidate_artifact_id": "15323509069",
+      "fresh_offline_verification": "software-release-offline-verification-v1.0.1-d709a38b83827ee0a7bf56a53c114cfe0326b9ea",
+      "fresh_offline_artifact_id": "15323997833",
+      "retention_days": 14,
+      "expires_on": "2026-12-13"
+    },
+    "bundle": {
+      "asset_count": 6,
+      "archive_sha256": "ff7cfd6f31d54039b206ca378055e18a167e16bc8860de44a5b2ba586b883176",
+      "manifest_sha256": "5a80b35d21906e17f0013b4bf7d0de14d8f808dbb44a159a4447dc728ef91ac8",
+      "notes_sha256": "9828592ed2d5be99d7164bacbd97a79c7e929ba95de7912326eef797dc433013",
+      "sums_sha256": "ab23ba222fa5225cb05069c879f00b9d43efb7134a7176bd1173deb2dc2e7d10",
+      "timestamp_query_sha256": "83b85615b8adcdb37afda4bd21efaf100be9d3433c5f20efa24a4062d94e8d3a",
+      "timestamp_response_sha256": "847437f4c8c8ad9bb2881870330dd692fe21519e30e8e804378ba2e89d831218",
+      "tsa_time_utc": "2026-11-29T18:44:52Z",
+      "tsa_status": "VERIFIED",
+      "revocation": "checked_current_crls_full_chain",
+      "authorship": "NOT_PROVEN",
+      "public_availability": "NOT_PROVEN"
+    },
+    "fresh_runner": {
+      "status": "PASS",
+      "offline_proxy_disabled": true,
+      "archive_crc": "PASS",
+      "archive_member_count": 536,
+      "restored_source_files": 466,
+      "manifest_files_verified": 5,
+      "missing_mismatched_or_unlisted_assets": 0
+    },
+    "ubuntu_test_log": {
+      "tests": 473,
+      "passed": 464,
+      "skipped": 9,
+      "failed": 0,
+      "errors": 0,
+      "sha256": "ec1c50ea9f58e6ab1ec6838515a0b1bec85be9ec43a98932548a378808875ab0"
+    }
+  },
+  "local_windows": {
+    "os": "Windows 11 Home 10.0.26300",
+    "python": "3.12.10",
+    "openssl": "OpenSSL 3.5.6",
+    "private_seal": {"total": 15, "passed": 11, "skipped": 4, "failed": 0, "errors": 0},
+    "timestamp": {"total": 26, "passed": 26, "skipped": 0, "failed": 0, "errors": 0},
+    "offline_candidate_verification": "PASS after process-local OpenSSL PATH setup",
+    "offline_source_restore": {"status": "PASS", "archive_members": 536, "restored_source_files": 466, "crc_failures": 0}
+  },
+  "existing_immutable_software_release": {
+    "tag": "v1.0.0",
+    "release_id": 462307265,
+    "source_sha": "ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25",
+    "immutable": true,
+    "attestation_verification": "PASS",
+    "anonymous_asset_count": 6,
+    "anonymous_asset_hashes_and_sizes_match": true,
+    "offline_bundle_and_timestamp_verification": "PASS",
+    "current_main_match": false
+  },
+  "formal_acceptance": {
+    "ledger": "Issue #5 R202",
+    "G0_to_G5": "PARTIAL",
+    "G6_to_G7": "BLOCKED",
+    "independence": "UNPROVEN",
+    "criteria_modified": false
+  },
+  "limitations": [
+    "The standard AI security review remained in progress at this snapshot; the failed host Deep Scan was not counted as a completed audit.",
+    "The candidate v1.0.1 was not publicly released; the publish job was skipped.",
+    "The existing immutable v1.0.0 is valid for its own older commit, not the current main SHA.",
+    "Human external audit, independent reviewer/custody and long-term preservation are not represented by AI or same-owner accounts."
+  ]
+}

@@ -31,6 +31,7 @@ class SoftwareReleaseTests(unittest.TestCase):
         subprocess.run(['git', 'init', '--quiet', '-b', 'main'], cwd=self.root, check=True)
         subprocess.run(['git', 'config', 'user.name', 'OpenPreprint Kit test'], cwd=self.root, check=True)
         subprocess.run(['git', 'config', 'user.email', 'opk-test@example.invalid'], cwd=self.root, check=True)
+        subprocess.run(['git', 'config', 'core.autocrlf', 'true'], cwd=self.root, check=True)
         subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
         subprocess.run(['git', 'commit', '--quiet', '-m', 'fixture'], cwd=self.root, check=True)
         self.commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.root, text=True).strip()
@@ -57,6 +58,9 @@ class SoftwareReleaseTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), report['archive_sha256'])
         with zipfile.ZipFile(archive) as bundle:
             names = bundle.namelist()
+            archived_notes = bundle.read('openpreprint-kit-v1.0.0/RELEASE_NOTES_v1.0.0.md')
+        released_notes = (self.out / 'RELEASE_NOTES_v1.0.0.md').read_bytes()
+        self.assertEqual(archived_notes, released_notes)
         self.assertIn('openpreprint-kit-v1.0.0/scripts/hello.py', names)
         self.assertIn('openpreprint-kit-v1.0.0/RELEASE_NOTES_v1.0.0.md', names)
         self.assertEqual(set(p.name for p in self.out.iterdir()),

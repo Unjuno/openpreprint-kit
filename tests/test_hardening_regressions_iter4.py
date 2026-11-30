@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,72 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 class Iteration4FixTests(unittest.TestCase):
     """AUD-14: validated metadata must be bound to the published bundle."""
+
+    def test_research_reader_rejects_external_hardlink_alias(self):
+        import research_package
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            root = base / "repo"
+            root.mkdir()
+            outside = base / "private.txt"
+            outside.write_bytes(b"LOCAL_PRIVATE_SENTINEL")
+            alias = root / "declared.txt"
+            try:
+                os.link(outside, alias)
+            except OSError as exc:
+                self.skipTest(f"hardlink creation unavailable: {type(exc).__name__}")
+            with self.assertRaisesRegex(ValueError, "multiple hard links"):
+                research_package.safe_read_bytes(root, "declared.txt", 4096)
+
+    def test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes(self):
+        import prepare_release as pr
+        from pdf_fixture import write_pdf
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            root = base / "repo"
+            paper_dir = root / "paper"
+            paper_dir.mkdir(parents=True)
+            write_pdf(paper_dir / "paper.pdf")
+            outside = base / "outside"
+            outside.mkdir()
+            (outside / "paper.pdf").write_bytes(b"LOCAL_PRIVATE_SENTINEL")
+            metadata = {"schema_version": 1, "title": "t", "version": "v1",
+                        "license": "CC-BY-4.0", "paper": "paper/paper.pdf",
+                        "authors": [], "abstract": "a", "keywords": []}
+            output = base / "dist"
+
+            def swap_parent(_root):
+                moved = root / "paper-original"
+                paper_dir.rename(moved)
+                if os.name == "nt":
+                    result = subprocess.run(["cmd", "/c", "mklink", "/J",
+                                              str(paper_dir), str(outside)],
+                                             capture_output=True)
+                    if result.returncode:
+                        moved.rename(paper_dir)
+                        self.skipTest("junction creation unavailable on this host")
+                else:
+                    paper_dir.symlink_to(outside, target_is_directory=True)
+                return None
+
+            with mock.patch.object(pr, "ROOT", root), \
+                    mock.patch.object(pr, "validate", return_value=(0, metadata)), \
+                    mock.patch.object(pr, "collect", side_effect=swap_parent):
+                with self.assertRaises((OSError, ValueError)):
+                    pr.create_bundle(output, None, None)
+            self.assertFalse(output.exists())
+
+    def test_pdf_validation_uses_race_safe_byte_snapshot(self):
+        import pdf_validation
+        with tempfile.TemporaryDirectory() as td:
+            pdf = Path(td) / "paper.pdf"
+            pdf.write_bytes(b"%PDF-1.4\nnot-relevant")
+            with mock.patch.object(pdf_validation, "safe_read_bytes",
+                                   side_effect=OSError("reparse-point race")) as safe_read:
+                with self.assertRaisesRegex(ValueError, "could not be read safely"):
+                    pdf_validation.inspect_pdf(pdf)
+            safe_read.assert_called_once_with(pdf.parent, pdf.name,
+                                              pdf_validation.MAX_PDF_BYTES)
 
     def test_raced_metadata_cannot_leak_outside_file(self):
         import prepare_release as pr

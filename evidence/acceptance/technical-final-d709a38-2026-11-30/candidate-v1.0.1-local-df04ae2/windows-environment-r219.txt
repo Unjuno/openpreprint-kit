@@ -1,0 +1,14 @@
+OS: Microsoft Windows 11 Home, version 10.0.26300, build 26300
+Python environment: repository .venv
+Python: CPython 3.12.10
+OpenSSL: OpenSSL 3.5.6 7 Apr 2026 (Git for Windows bundled binary)
+Global Git setting reproduced: core.autocrlf=true
+Build fix under test: software_release.py invokes git -c core.autocrlf=false archive
+PATH: C:\Program Files\Git\usr\bin prepended for test process
+PYTHONPATH: repository root
+pip check: No broken requirements found.
+Commit tested: df04ae23f01ffa5b622997bd43ade50daf8caa70
+R219: 482 total / 462 PASS / 20 SKIP / 0 FAIL / 0 ERROR / 632.976 sec
+R220 software-release module: 14 tests / 14 PASS / 0 SKIP / 0 FAIL / 0 ERROR
+R219 raw log SHA-256: 4b396ccfab46d67e29820029aef8117557468b37c8a89f207672a323802410af
+R220 focused log SHA-256: 74b1bab37cec15c3df9ae90a835d42caaf5e57a398cd1cf2d8134bc8152e0ff5
