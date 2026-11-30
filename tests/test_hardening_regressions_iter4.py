@@ -17,6 +17,22 @@ sys.path.insert(0, str(ROOT / "scripts"))
 class Iteration4FixTests(unittest.TestCase):
     """AUD-14: validated metadata must be bound to the published bundle."""
 
+    def test_research_reader_rejects_external_hardlink_alias(self):
+        import research_package
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            root = base / "repo"
+            root.mkdir()
+            outside = base / "private.txt"
+            outside.write_bytes(b"LOCAL_PRIVATE_SENTINEL")
+            alias = root / "declared.txt"
+            try:
+                os.link(outside, alias)
+            except OSError as exc:
+                self.skipTest(f"hardlink creation unavailable: {type(exc).__name__}")
+            with self.assertRaisesRegex(ValueError, "multiple hard links"):
+                research_package.safe_read_bytes(root, "declared.txt", 4096)
+
     def test_paper_parent_swapped_after_collect_cannot_leak_outside_bytes(self):
         import prepare_release as pr
         from pdf_fixture import write_pdf

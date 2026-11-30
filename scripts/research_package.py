@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import os
+import stat
 import tarfile
 
 import yaml
@@ -91,6 +92,28 @@ def _windows_read(root: Path, rel: str, max_bytes: int) -> bytes:
     OPEN_EXISTING = 3
     FILE_ATTRIBUTE_NORMAL = 0x80
 
+    class FILETIME(ctypes.Structure):
+        _fields_ = [('dwLowDateTime', wintypes.DWORD),
+                    ('dwHighDateTime', wintypes.DWORD)]
+
+    class BY_HANDLE_FILE_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ('dwFileAttributes', wintypes.DWORD),
+            ('ftCreationTime', FILETIME),
+            ('ftLastAccessTime', FILETIME),
+            ('ftLastWriteTime', FILETIME),
+            ('dwVolumeSerialNumber', wintypes.DWORD),
+            ('nFileSizeHigh', wintypes.DWORD),
+            ('nFileSizeLow', wintypes.DWORD),
+            ('nNumberOfLinks', wintypes.DWORD),
+            ('nFileIndexHigh', wintypes.DWORD),
+            ('nFileIndexLow', wintypes.DWORD),
+        ]
+
+    get_info = k32.GetFileInformationByHandle
+    get_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(BY_HANDLE_FILE_INFORMATION)]
+    get_info.restype = wintypes.BOOL
+
     handle = k32.CreateFileW(
         str(target), GENERIC_READ,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
@@ -102,6 +125,19 @@ def _windows_read(root: Path, rel: str, max_bytes: int) -> bytes:
     if handle is None or handle in (0, wintypes.HANDLE(-1).value):
         raise ctypes.WinError(ctypes.get_last_error(), 'open failed: ' + rel)
     try:
+        # A hard link inside the repository can name the same file as a path
+        # outside it. FinalPathNameByHandle validates the opened name, but it
+        # does not establish that the file has no other names. Reject files
+        # with multiple links so an in-repository alias cannot import bytes
+        # from an external private file. If the filesystem cannot report this
+        # metadata, fail closed before reading any content.
+        info = BY_HANDLE_FILE_INFORMATION()
+        if not get_info(handle, ctypes.byref(info)):
+            raise ctypes.WinError(ctypes.get_last_error(),
+                                  'file identity inspection failed: ' + rel)
+        if info.nNumberOfLinks != 1:
+            raise ValueError('research file has multiple hard links: ' + rel)
+
         buf = ctypes.create_unicode_buffer(32768)
         n = k32.GetFinalPathNameByHandleW(handle, buf, len(buf), 0x0)  # normalized
         if n == 0 or n >= len(buf):
@@ -150,8 +186,11 @@ def _posix_read(root: Path, rel: str, max_bytes: int) -> bytes:
                        dir_fd=fd)
         os.close(fd)
         fd = None
-        if not _is_regular(leaf):
+        metadata = os.fstat(leaf)
+        if not stat.S_ISREG(metadata.st_mode):
             raise OSError('research file is not a regular file: ' + rel)
+        if metadata.st_nlink != 1:
+            raise ValueError('research file has multiple hard links: ' + rel)
         data = bytearray()
         while len(data) <= max_bytes:
             chunk = os.read(leaf, 65536)
@@ -165,11 +204,6 @@ def _posix_read(root: Path, rel: str, max_bytes: int) -> bytes:
         for candidate in (root_dir, fd, leaf):
             if candidate is not None:
                 os.close(candidate)
-
-
-def _is_regular(fd: int) -> bool:
-    import stat
-    return stat.S_ISREG(os.fstat(fd).st_mode)
 
 
 def safe_read_bytes(root: Path, rel: str, max_bytes: int = MAX_SINGLE_BYTES) -> bytes:
