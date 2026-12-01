@@ -287,7 +287,9 @@ def _write_windows_private_key(path: Path, key: bytes, user_sid: str) -> None:
             raise OSError(ctypes.get_last_error(), 'cannot flush private key')
     except BaseException:
         kernel.CloseHandle(handle)
-        path.unlink(missing_ok=True)
+        # Keep the failed artifact. After CREATE_NEW, unlinking by pathname is
+        # not ownership-safe: another process may replace that directory
+        # entry while this handle remains open.
         raise
     else:
         kernel.CloseHandle(handle)
@@ -361,36 +363,24 @@ def seal(source: Path, key_path: Path) -> Path:
     receipt = {'schema_version': 1, 'record_id': rid,
                'algorithm': 'HMAC-SHA256', 'commitment': commitment}
     fd = None
-    key_created = False
-    receipt_created = False
     try:
         if os.name == 'nt':
             _write_windows_private_key(key_path, key, windows_user_sid)
-            # The Windows helper owns and cleans up files only after its
-            # CREATE_NEW handle succeeds. A collision means this call owns
-            # nothing at key_path.
-            key_created = True
         else:
             fd = os.open(key_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-            # O_EXCL establishes ownership only after open succeeds. If it
-            # raises because another invocation won the race, do not unlink
-            # the competing process's key in the exception handler.
-            key_created = True
             with os.fdopen(fd, 'wb') as handle:
                 fd = None
                 handle.write(key)
         handle = receipt_path.open('x', encoding='utf-8')
-        receipt_created = True
         with handle:
             json.dump(receipt, handle, sort_keys=True, separators=(',', ':'))
             handle.write('\n')
     except BaseException:
         if fd is not None:
             os.close(fd)
-        if key_created:
-            key_path.unlink(missing_ok=True)
-        if receipt_created:
-            receipt_path.unlink(missing_ok=True)
+        # Do not unlink by pathname after exclusive creation. A concurrent
+        # process may have replaced the path after a later write failure; keep
+        # any partial artifact so cleanup cannot delete a competing file.
         raise
     return receipt_path
 
@@ -444,6 +434,9 @@ def main() -> int:
         return 0
     except (ValueError, OSError, UnicodeError, TypeError) as exc:
         print('FAIL: confidential record seal/verification rejected: ' + type(exc).__name__, file=sys.stderr)
+        if args.cmd == 'seal':
+            print('NOTE: a partially created key or receipt may be retained to avoid deleting '
+                  'a concurrent replacement; inspect artifacts before retrying.', file=sys.stderr)
         return 1
 
 
