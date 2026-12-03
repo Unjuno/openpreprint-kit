@@ -1,6 +1,45 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Latest readback (2026-12-01, after PR #97):** main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All 9 required CI jobs passed, including Linux/Windows/macOS Python 3.10/3.12 suites and Lean/CodeQL. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) passed build and fresh-runner offline restoration with publication skipped. Exact totals, per-OS SKIPs, hashes, RFC 3161/CRL status and formal gate boundary are in [the exact-main evidence record](../evidence/acceptance/technical-release-candidate-v1.0.1-790bf580-2026-12-01/README.md). Existing immutable v1.0.0 identifies older source `ed0d79c…` and remains untouched; issuing current code under a new version requires owner approval.
+> **Current readback: 2026-12-04 JST.** GitHub reports main at `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`. The software Release for this exact source, `v1.0.1`, was already published on 2026-12-02 and is immutable. This readback supersedes the candidate-only / unpublished state below, which is retained as history.
+
+## Current technical software release
+
+- **Main / released source:** `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`.
+- **Published Release:** [v1.0.1](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.1), Release ID `465876998`; published 2026-12-02 05:57:26 UTC; GitHub reports `immutable: true`.
+- **Existing v1.0.0:** [Release ID 462307265](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.0) remains immutable at source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not move, delete, overwrite, or reuse its tag.
+- **Publication workflow:** [run 46820539187](https://github.com/Unjuno/openpreprint-kit/actions/runs/46820539187) completed successfully for the exact released SHA. The run completed build, fresh offline verification, publication, and anonymous readback; the Issue #5 evidence index records 3/3 release jobs successful.
+- **Required main CI:** 9/9 required jobs succeeded on the release source, as recorded in [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5).
+- **OS/Python matrix:** Each of six native OS/Python jobs ran 486 tests with zero failures and zero errors:
+  - Linux 3.10: 469 PASS / 17 SKIP; Linux 3.12: 476 PASS / 10 SKIP.
+  - Windows 3.10: 468 PASS / 18 SKIP; Windows 3.12: 475 PASS / 11 SKIP.
+  - macOS 3.10: 469 PASS / 17 SKIP; macOS 3.12: 476 PASS / 10 SKIP.
+  - Skip reasons: 10 Windows-only ACL/Win32/junction cases run on native Windows; 11 POSIX-only cases run on Linux/macOS; 7 optional Hypothesis cases run with Python 3.12. These are environment-inapplicable or optional skips, not failed tests.
+- **Release assets:** The Release has six distribution assets. GitHub attestation verification, unauthenticated downloads, and asset byte/hash comparison succeeded. The source archive SHA-256 is `0ff2d70e0f1c2bf30de4c6713de6e7a8c01e54aafb59c4755d4a1047c2c3a558`.
+- **Timestamp and restore:** RFC 3161 verification was `VERIFIED` at `2026-12-02T05:56:24Z`; the pinned CA and signed current CRLs/full chain were checked. A fresh runner restored and reverified the bundle offline. TSA accuracy, authorship, and first public availability are not claimed.
+- **Technical gate boundary:** The Issue #5 release record reports T1–T7 PASS for the exact v1.0.1 technical distribution, within the stated test/evidence scope. This does not mean G0–G7 are PASS and is not an independent security audit or academic review.
+
+## G0–G7 operational and scholarly acceptance
+
+The latest formal state recorded in the current Issue #5 master index remains:
+
+`G0 PARTIAL / G1 BLOCKED / G2 BLOCKED / G3 PARTIAL / G4 BLOCKED / G5 BLOCKED / G6 PARTIAL / G7 BLOCKED`
+
+Independence remains `UNPROVEN`; P4 remains **NO-GO**. The 2026-11-21 acceptance policy allows the owner to verify and decide each gate; it does not waive the evidence required by each gate. A technical Release or an owner’s general approval does not silently promote gate statuses.
+
+## Publication decision
+
+There is **no pending v1.0.1 publication**: it is already public and immutable. The existing v1.0.0 tag identifies different source bytes and cannot be reused. No additional Release is created by this document refresh. Any future software Release must use an explicitly approved, unused SemVer and pass its exact-source checks; do not retag or modify either existing immutable Release.
+
+## Historical candidate and pre-publication readbacks
+
+The following section preserves the earlier candidate-only, local-test, and pre-publication records as historical evidence. Statements inside it about the latest state, NO-GO for publishing v1.0.1, or no public Release describe the earlier dates and are superseded by the current readback above.
+
+<details>
+<summary>Historical evidence through 2026-12-01 (preserved as recorded)</summary>
+
+# OpenPreprint Kit — Release Readiness
+
+> **Historical readback (2026-12-01, after PR #97):** main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All 9 required CI jobs passed, including Linux/Windows/macOS Python 3.10/3.12 suites and Lean/CodeQL. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) passed build and fresh-runner offline restoration with publication skipped. Exact totals, per-OS SKIPs, hashes, RFC 3161/CRL status and formal gate boundary are in [the exact-main evidence record](../evidence/acceptance/technical-release-candidate-v1.0.1-790bf580-2026-12-01/README.md). Existing immutable v1.0.0 identifies older source `ed0d79c…` and remains untouched; issuing current code under a new version requires owner approval.
 
 - **Readback:** 2026-12-01 JST, after PR #97
 - **Kit main:** `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`
@@ -15,7 +54,7 @@
 **Local repair branch:** `codex/technical-audit-evidence-2026-11-30` at `df04ae23f01ffa5b622997bd43ade50daf8caa70` (not pushed; based on the main SHA above)
 **Existing immutable Kit Release:** `v1.0.0`, ID `462307265`, source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`
 
-## Decision
+## Historical decision (2026-11-30)
 
 **NO-GO for a new technical Release.** The requested `v1.0.0` tag is already public and immutable at an older source SHA. It cannot be reused for the current main or the local repairs. Keep that Release unchanged. A different unoccupied SemVer requires explicit owner approval of that exact version.
 
@@ -72,3 +111,6 @@ See [TECHNICAL_AUDIT_FINAL.md](TECHNICAL_AUDIT_FINAL.md), [TECHNICAL_ACCEPTANCE_
 ## Account and operation boundary
 
 GitHub writes for this update use the authorized `TAKAYASHIKIJUNYA` account, whose repository permission currently reads `write`. `Unjuno` and `TAKAYASHIKIJUNYA` are operated by the same owner; switching accounts is technical access only and receives no independent-review, audit, witness, or custody credit. This evidence update does not change settings or publish a Release.
+
+
+</details>
