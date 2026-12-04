@@ -1,70 +1,56 @@
-# OpenPreprint Kit — 運用・学術保証の受入基準 G0〜G7
+# OpenPreprint Kit — practical acceptance and project closeout
 
-> **技術ソフトウェアReleaseの基準は分離されています。** 所有者の2026-11-29指示により、Kit本体の `v1.0.0` 技術Releaseは [`TECHNICAL_RELEASE_POLICY_2026-11-29.md`](TECHNICAL_RELEASE_POLICY_2026-11-29.md) のT1〜T7で判定します。この文書のG0〜G7の条件・証拠・状態は変更せず、運用・学術・独立性の保証記録として維持します。技術ReleaseはG0〜G7の未達をPASSにせず、独立監査・学術査読・長期保存保証が完了したとも主張しません。
+**Scope:** This document defines a proportionate, project-specific check for whether the already-published OpenPreprint Kit is usable for its documented purpose and can be closed out. It is not a universal preprint, security, archival, or academic standard.
 
-基準版: 2026-11-21（所有者承認による緩和）。作業順は[ROADMAP.md](ROADMAP.md)、現在の結果は[RELEASE_READINESS.md](RELEASE_READINESS.md)、緩和の決定記録は[ACCEPTANCE_RELAXATION_2026-11-21.md](ACCEPTANCE_RELAXATION_2026-11-21.md)。本書は合格条件であり、未実施の作業を完了させるものではない。
+**Revision requested by the repository owner on 2026-12-04:** replace the former mandatory G0–G7 assurance ladder as the project-closeout test. The previous text is preserved at [`archive/V1_ACCEPTANCE_G0-G7_2026-11-21.md`](archive/V1_ACCEPTANCE_G0-G7_2026-11-21.md). Its history does not prove who drafted it or that the owner personally approved every item: GitHub attributes the relevant commits and PR #60 merge to the `Unjuno` account, while PR #60's body claims owner approval and no separate human approval review is recorded. The owner has said they do not recall creating that process. Do not treat that prior claim as established personal authorization.
 
-**2026-11-21 の緩和**: 独立人間による選任・署名を必須条件から外し、所有者自身の検証と最終承認で各ゲートを判定できるようにした。独立性が**証明されていない**ことは各記録に明示する。
+## What “usable and complete enough” means here
 
-**独立性の扱い（明記）**: 架空のレビュアー名・署名は作成しない。架空レビュアー名によるAI自己点検も独立レビューには計上しない。GitHub アカウントの作り分け・切り替え自体は受入証拠として**一切考慮しない**（同一人物が別アカウントを使っても独立人間にはならない）。独立性を主張するには、実在する別人間による検証記録が必要である。旧基準（独立性必須）は[2026-11-13版](https://github.com/Unjuno/openpreprint-kit/blob/7b1fc1d34ede8aebeb01bd869350ef2140be528e/docs/V1_ACCEPTANCE.md)に保存する。
+The project is usable when the released tool can complete its main job—package research materials, bind them to hashes and timestamp evidence, verify the package, reject a clearly invalid/tampered case, and preserve/restore a published package—and the operator can understand the limits. Project closeout does not promise continued maintenance, a service-level guarantee, academic peer review, a complete security audit, authorship verification, or ten-year availability.
 
-**注意書き（時刻証拠と査読アカウント）**: RFC 3161 の署名時刻は、その時刻に当該ダイジェストが TSA に提示され、その内容が存在・投稿されていたことを証明する。しかし、それは「誰が書いたか」「査読が独立かつ真正か」を証明するものではない。著名で信頼度の高い人物が**自身のアカウント**で査読を行ったとしても、本人確認や利益相反の不正を完全に排除することはできない。したがってアカウント由来の査読記録は「その時刻にその記録が存在した」ことの証拠として扱い、独立レビューの証明として過度に依存しない。この不確実性を `独立性=UNPROVEN` として記録する。
+The Kit's v1.0.0 and v1.0.1 software Releases already exist and are immutable. This document does not authorize a replacement, retag, or new software Release.
 
-品質の原証拠（CI 原ログ・ハッシュ・テスト件数）は [QUALITY_EVIDENCE_2026-11-21.md](QUALITY_EVIDENCE_2026-11-21.md) に固定する。本基準は v1.0.0 公開判断の条件であり、公開自体は所有者の最終承認を要する。
+## Practical acceptance checklist
 
-## 1. 判定範囲
-
-**P1 第1論文発行**と**P4 キットv1.0.0完成**を区別する。第1論文はUnjuno / CC BY 4.0 / v1で承認済み。未査読プレプリントであり、内容の科学的正しさ・本人確認・初公開時刻は暗号検証の対象外。原稿の承認はキット全体の安全性承認ではない。
-
-オンライン公開・複製はGitHubのみ。GitHubから書き出した保存物と別保管した指紋を使ってオフライン復元する。Google Driveや別クラウドは必須ではない。別のGitHubリポジトリは別の基盤障害領域ではない。
-
-## 2. 全必須ゲート
-
-| ID | 合格条件 | 最低限の証拠・承認者 |
+| Check | Pass when | Evidence to keep |
 |---|---|---|
-| G0 コード・配布品質 | 発行対象SHAでPython 3.10/3.12の必須試験が全成功、必須スキップ0。依存配布物ハッシュ/Actions SHA固定。重大・高リスク未解決0。CodeQLは実行だけでなく警告を読んで判定 | CI原ログ・環境・ソースSHA・配布物指紋・警告トリアージ / 所有者が確認（独立レビューは必須ではない） |
-| G1 所有者設定・再利用 | Template有効。別々のテンプレート由来公開論文リポジトリ2つ。公開前のImmutable設定、保護ブランチ、必須CI/人間レビューを読み返す | 設定の読戻し・テンプレート由来の記録・操作権限の範囲 / 各所有者 |
-| G2 実公開・版管理 | 2論文リポジトリに各2版、最低4件の不変Release。最低1件は承認済み本短報。v2後もv1資産が不変。全Releaseと全資産のattestation、匿名取得、引用/研究資産の一致を検証 | Release ID/URL/版/ソースSHA、全資産指紋、gh release verify/verify-asset結果 / 所有者が確認（発行者と別人の判定は必須ではない） |
-| G3 TSAと否定試験 | 全4版の指紋/nonce/OID/署名/証明書連鎖/有効な署名付きCRLを別途選んだ信頼設定で検証。2環境で合計8回以上の正常検証。最低20不正ケースで誤受理0 | CA指紋と選定根拠、CRL・要求応答・原ログ・期待結果 / 所有者が確認（TSA運用者と検証者の分離は必須ではない） |
-| G4 公開観測 | 4版を匿名取得し署名した観測記録、または所有者自身による同内容の検証記録。public-observation経路に必要な観測記録のRFC3161証拠も保存 | 署名記録、対象全資産、鍵指紋 / 所有者が確認。**独立性は未証明として明示する** |
-| G5 GitHub複製・オフライン復元 | 4版の不変ミラー保存、台帳/ZIP指紋の別経路保持、ダウンロードした4保存物のGitHub接続なしでの復元と完全照合。ミラーの管理主体は所有者でも可 | ミラーURL・指紋・4復元ログ・保管と点検責任 / 所有者が確認。**別管理は未証明として明示する** |
-| G6 人間の編集・個人情報管理 | 本文/データの権利・公開同意・COI確認。実人間によるレビュー過程1件、訂正演習1件、撤回演習1件で版/履歴を保持。実患者原本・秘密鍵を公開しない | 人間の判断・応答・対象ハッシュ。演習は演習と表示し架空の本番撤回にしない / 著者、編集・プライバシー担当 |
-| G7 セキュリティ・証拠寿命 | 固定SHAに対するセキュリティ/プライバシー評価。重大・高リスク未解決0。期限・失効・CA更新・証拠更新・旧失効証拠保存・障害復旧を試験し責任者を確定 | 評価記録、指摘と回帰結果、ライフサイクル試験・継続点検手順 / 所有者が確認。**外部監査ではないことを明示する** |
+| 1. Released artifact identity | The chosen existing Release is public and immutable; its tag resolves to the recorded source SHA; Release attestation and asset hashes verify. | Release URL/ID, source SHA, verification output, asset manifest and SHA-256. |
+| 2. Main user workflow | A representative paper/research package can be prepared and validated; timestamp evidence can be checked under a stated trust policy; the resulting published package can be downloaded and verified. | Exact source/release identity, commands or workflow URL, report, environment and outcome. Existing successful self-application and Release records may be reused. |
+| 3. Basic failure safety | At least representative altered-content and wrong-trust cases are rejected. Record the actual negative cases; there is no fixed universal quota. | Case, expected result, actual result and log or test link. |
+| 4. Recovery | At least one published preservation bundle can be restored without relying on a live GitHub download during restoration, and the restored bytes match the recorded digest. | Bundle SHA-256, restore environment, network condition and comparison result. Existing successful 4/4 restore evidence may be reused. |
+| 5. Operator understanding | Short instructions explain preparation, verification, publication/preservation, recovery, and the limits below. | Link to the quickstart/runbook and this closeout record. |
+| 6. Owner closeout | The owner says the demonstrated capability is sufficient for the project's stated purpose and accepts the listed limits. | Dated owner statement or recorded issue comment. No separate account or independent reviewer is required. |
 
-既存のG0〜G7を統一したものであり、証拠と所有者の確認を伴えば各ゲートをPASSと判定できる。独立人間の選任・署名は必須ではない（2026-11-21 緩和）。旧RELEASE_READINESSの独自G1〜G7番号は廃止し、本表の番号だけで判定する。
+A failure in a core workflow, a mismatch in a published digest/attestation, acceptance of a clearly tampered package, exposure of a secret, or a known release-blocking critical/high defect means **NOT READY** until addressed. Missing optional assurance evidence means **READY WITH LIMITS** when the practical checklist above passes; it is not automatically a product failure.
 
-## 3. P1だけを完了と呼べる条件
+## Operating choices for this project
 
-第1論文v1の承認済み入力と公開先ソースを固定し、新たなmanifest/TSA証拠を作る。実際の専用公開Releaseについて、非draft・immutable、全資産の匿名取得、完全照合、GitHub attestation、TSA署名と信頼設定を検証する。成功記録が揃えばP1は完了。ただし観測者の独立性・学術査読・P4完成は主張しない。
+### Settings (historical state)
 
-既存のローカル自己適用、CI成果物、source_claimがない以前の候補へのTSA付与は、P1の代替にならない。テンプレート由来でない公開先をG1の成功と数えない。
+Check and record the settings that can be observed now. Do not make proving an unavailable historical GitHub settings snapshot a retrospective blocker. If publication-time settings cannot be reconstructed, state that limitation; do not infer the old setting from today's value.
 
-## 4. 最低試験集合とH / T / D / C / U
+### Preservation records
 
-| 区分 | 定義 |
-|---|---|
-| H 反証可能な要求 | 固定4版を別環境で検証・復元でき、意図的な改変/誤った信頼設定を受理しない |
-| T 最小試験 | 2リポジトリ各2版、正常検証8回以上、観測記録4件、オフライン復元4件、否定試験20件以上、人間のレビュー/訂正/撤回と所有者による評価 |
-| D 判定 | 対象SHAの全ゲートが証拠と所有者の確認を伴えばPASS。誤受理・漏えい・履歴破壊はFAIL。証拠/権限の欠落はBLOCKED。観測不能はUNKNOWN。P4の出荷判断は所有者の最終承認で行い、独立人間の選任は必須ではない（2026-11-21 緩和） |
-| C 破れ方 | 著者と観測者が同じ鍵を支配、公開直前の設定競合、TSA失効、全資産と台帳の同時置換、期限付き成果物消失、GitHub全体停止 |
-| U 不確かさ | TSA精度が未記載ならUNKNOWN。機械時計、CRLの鮮度、運用者の独立性と保存継続性を別に記録。根拠なしに合成不確かさや包含係数を数値化しない |
+Use an event-based record for each publication/preservation operation; no monthly mirror inspection is assumed. Record the approval reference, repository/tag/source SHA, Release ID, asset and manifest hashes, RFC 3161 token/report hash and verification result, workflow/run URL, and restore result when a restore is performed.
 
-20ケースの内訳は実行前に固定する。最低限、PDF改変・データ改変・コード改変・manifest改変・資産欠落・余計なファイル・別リポジトリ・別版・誤CA指紋・誤policy OID・nonce不一致・署名偽造・失効TSA・期限切れTSA・古いCRL・ZIPパストラバーサル・重複member・symlink・誤観測鍵・観測後の再署名を含む。実GitHub効果と模擬通信を区別し、必要な実公開をmockで代替しない。
+For tamper evidence, place the receipt and its checksum in an immutable Release and timestamp the receipt/manifest digest. An Issue comment may index the receipt but is editable/deletable. A timestamp proves that the digest was submitted under the selected TSA policy by the TSA time; it does not prove authorship, public availability, or protection against compromise of the GitHub account.
 
-この件数は受入集合の下限であり、母集団の不具合率や暗号方式の安全性を統計的に証明するものではない。単なるテスト追加数は進捗指標にしない。
+### Editorial and privacy procedures
 
-## 5. 証拠形式と承認
+For this project's closeout, prepare a clear procedure for rights, publication consent, conflicts of interest, privacy, corrections and withdrawal. Do not invent a reviewer or claim an exercise occurred if it did not. Actual editorial decisions and exercises are publication-specific operational work; they are not prerequisites for saying the software itself is usable. A real publication must still obtain whatever rights/consent and editorial decisions apply to that publication.
 
-各ゲートに、gate_id、対象repo/tag/commit、実行環境、operator、独立性の根拠、expected/actual、実通信かmockか、verdict、observed_at_utc、証拠URIとsha256、reviewer、checked_at_utcを記録する。未取得値はnull/UNKNOWNとし、推測で埋めない。日時はローカル観測、GitHub報告published_at、TSA署名時刻を区別する。
+### Security and lifecycle limits
 
-2026-11-21 の所有者承認により、PASSの判定は所有者自身の確認でも有効とする（実行者との分離、管理主体の分離は必須ではない）。独立性が証明されていない場合は必ず `独立性=UNPROVEN` と記録し、独立レビューがあったかのように記載しない。AI自己点検や別アカウントの作成は独立人間として計上しない。資格情報・患者原本・秘密鍵を証拠台帳に入れない。
+Keep the security and lifecycle test results and known risks visible. A zero-alert snapshot is not proof of zero vulnerabilities. A verified RFC 3161 token does not prove authorship or public availability, and TSA accuracy may be unspecified. The current renewal path cannot rescue an original proof after it has expired or become invalid; renewal needs to happen while the old proof is still trustworthy. A real CA migration/live renewal and long-term availability are not claimed unless separately demonstrated.
 
-期限切れや鍵侵害後の歴史的検証は、前方更新が実装されたことだけでは解決しない。G7では保存した失効証拠の用途・検証可能な時間範囲・停止条件・更新手順を所有者が確認する。完全LTV/長期可用性の未達を隠してPASSにしない。
+An external audit, independent custody, fixed monthly schedule, large fixed negative-test quota, two-repository/four-version publication matrix, and live correction/withdrawal exercises are optional higher-assurance work for projects that need those claims. They are not universal requirements for practical use or project closeout here.
 
-## 6. 基準の凍結と除外
+## Current project result
 
-GitHub専用のオンライン保管という承認済み要件を反映する。外部クラウド2コピーを要求する旧Issue #5の記述は、本基準に置き換える。オフライン復元と最低受入件数は維持する。別管理者・独立監査は 2026-11-21 の緩和により必須ではなくなった（未証明として明示する）。
+The existing v1.0.1 Release is immutable and its source/attestation verification is recorded. The preservation-only `preservation-2026-12-04` Release has 8/8 anonymously downloaded asset hashes matched and 4/4 offline restores passed. The recorded Windows lifecycle run against v1.0.1 source was 68 PASS, 1 environment-related SKIP, 0 FAIL and 0 ERROR. These support practical usability for the stated scope; see [Release Readiness](RELEASE_READINESS.md), [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5), and the dated owner closeout record.
 
-DOI、Pages、独自UI、PDF/A全面認証、電子カルテ機能、十年間の可用性実測はv1.0の新規必須条件に追加しない。既存ゲートの重大欠陥を直す作業は除外しない。基準変更は理由と影響を明示した所有者承認を要し、古い未達結果を成功へ書き換えない。
+**Project decision:** `READY WITH LIMITS` for documented GitHub-based preprint packaging, verification and preservation. The current source does not claim independent review, scientific correctness, authorship proof, complete security certification, live TSA migration, or long-term availability. The project may be closed without continuing the old G0–G7 checklist. Reopen work only for a concrete defect, a new required capability, or a stronger assurance claim the owner actually wants.
 
-過去の基準は[2026-11-13更新前の文書](https://github.com/Unjuno/openpreprint-kit/blob/7b1fc1d34ede8aebeb01bd869350ef2140be528e/docs/V1_ACCEPTANCE.md)で保存する。公式仕様: [不変Release](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)、[attestation検証](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity)。
+## Scope changes
+
+The archived G0–G7 table remains available as a historical record. It is not the acceptance authority for this practical closeout after this revision is merged. No past test result, release, or evidence is rewritten by this change.

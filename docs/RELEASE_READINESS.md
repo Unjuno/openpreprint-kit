@@ -1,10 +1,10 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Current readback: 2026-12-04 JST.** The immutable `v1.0.1` Release is bound to source commit `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`; current main is `0c8992695a3376f453a61aabf15a98ee59a13554` after a documentation-only merge. The Release was published on 2026-12-02 and remains immutable. This readback supersedes the candidate-only / unpublished state below, which is retained as history.
+> **Current readback: 2026-12-04 JST.** The immutable `v1.0.1` Release is bound to source commit `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`; latest fetched main is `6e14a920e568f8734465235ce74090385b8deb57`. The Release was published on 2026-12-02 and remains immutable. The project is **READY WITH LIMITS** for its documented GitHub-based packaging, verification and preservation purpose. The previous G0–G7 ladder is retained below as historical assurance tracking and is no longer the project-closeout blocker under the revised [`V1_ACCEPTANCE.md`](V1_ACCEPTANCE.md).
 
 ## Current technical software release
 
-- **Current main:** `0c8992695a3376f453a61aabf15a98ee59a13554` (documentation-only update after the Release).
+- **Current main:** `6e14a920e568f8734465235ce74090385b8deb57`.
 - **Released source:** `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`.
 - **Published Release:** [v1.0.1](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.1), Release ID `465876998`; published 2026-12-02 05:57:26 UTC; GitHub reports `immutable: true`.
 - **Existing v1.0.0:** [Release ID 462307265](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.0) remains immutable at source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not move, delete, overwrite, or reuse its tag.
@@ -17,15 +17,15 @@
   - Skip reasons: 10 Windows-only ACL/Win32/junction cases run on native Windows; 11 POSIX-only cases run on Linux/macOS; 7 optional Hypothesis cases run with Python 3.12. These are environment-inapplicable or optional skips, not failed tests.
 - **Release assets:** The Release has six distribution assets. GitHub attestation verification, unauthenticated downloads, and asset byte/hash comparison succeeded. The source archive SHA-256 is `0ff2d70e0f1c2bf30de4c6713de6e7a8c01e54aafb59c4755d4a1047c2c3a558`.
 - **Timestamp and restore:** RFC 3161 verification was `VERIFIED` at `2026-12-02T05:56:24Z`; the pinned CA and signed current CRLs/full chain were checked. A fresh runner restored and reverified the bundle offline. TSA accuracy, authorship, and first public availability are not claimed.
-- **Technical gate boundary:** The Issue #5 release record reports T1–T7 PASS for the exact v1.0.1 technical distribution, within the stated test/evidence scope. This does not mean G0–G7 are PASS and is not an independent security audit or academic review.
+- **Evidence boundary:** The recorded exact-source tests, attestation verification and offline restore support use for the documented purpose. They do not prove authorship, scientific correctness, independent review, complete security certification or long-term availability.
 
-## G0–G7 operational and scholarly acceptance
+## Historical G0–G7 assurance status
 
-The latest formal state recorded in the current Issue #5 master index remains:
+The earlier Issue #5 gate record was:
 
 `G0 PARTIAL / G1 BLOCKED / G2 BLOCKED / G3 PARTIAL / G4 BLOCKED / G5 BLOCKED / G6 PARTIAL / G7 BLOCKED`
 
-Independence remains `UNPROVEN`; P4 remains **NO-GO**. The 2026-11-21 acceptance policy allows the owner to verify and decide each gate; it does not waive the evidence required by each gate. A technical Release or an owner’s general approval does not silently promote gate statuses.
+This is retained as history for the earlier G0–G7 checklist. It is not a verdict that the existing software cannot be used. The earlier checklist's authorship/approval history is not established by the GitHub account attribution alone; see [`ACCEPTANCE_RELAXATION_2026-11-21.md`](ACCEPTANCE_RELAXATION_2026-11-21.md).
 
 ## Publication decision
 
@@ -40,7 +40,7 @@ The following section preserves the earlier candidate-only, local-test, and pre-
 
 # OpenPreprint Kit — Release Readiness
 
-> **Historical readback (2026-12-01, after PR #97):** main is `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All 9 required CI jobs passed, including Linux/Windows/macOS Python 3.10/3.12 suites and Lean/CodeQL. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) passed build and fresh-runner offline restoration with publication skipped. Exact totals, per-OS SKIPs, hashes, RFC 3161/CRL status and formal gate boundary are in [the exact-main evidence record](../evidence/acceptance/technical-release-candidate-v1.0.1-790bf580-2026-12-01/README.md). Existing immutable v1.0.0 identifies older source `ed0d79c…` and remains untouched; issuing current code under a new version requires owner approval.
+> **Historical readback (2026-12-01, after PR #97):** main was recorded as `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`. All 9 required CI jobs were reported successful, including Linux/Windows/macOS Python 3.10/3.12 suites and Lean/CodeQL. Candidate run [46492271244](https://github.com/Unjuno/openpreprint-kit/actions/runs/46492271244) passed build and fresh-runner offline restoration with publication skipped. The referenced exact-main evidence directory for `790bf580` is absent from this checkout, so the exact totals and per-OS SKIP breakdown for that SHA are not independently available here. A separate evidence record exists for earlier SHA [`a311c342`](../evidence/acceptance/technical-release-candidate-v1.0.1-a311c342-2026-12-01/README.md); it must not be substituted for `790bf580`. Existing immutable v1.0.0 identifies older source `ed0d79c…` and remains untouched.
 
 - **Readback:** 2026-12-01 JST, after PR #97
 - **Kit main:** `790bf5800a249ffa3ff7cb5df90a9b4e0b00093f`

@@ -1,20 +1,20 @@
-# Operator handoffs — current acceptance state
+# Operator handoffs — optional and historical assurance procedures
 
-> **Latest formal gate readback (2026-12-04 JST):** the current master index is [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5). Read that index and the fixed acceptance criteria before interpreting older handoff snapshots.
+> **Project closeout basis:** use [practical acceptance and project closeout](../V1_ACCEPTANCE.md). The G0–G7 handoff packages below preserve earlier, higher-assurance tasks and evidence. They are not all required to use the existing software or to close this project. Do not report an optional exercise or independent review as completed unless it actually occurred.
 
 ## Current technical release
 
-OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to released source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. Current main is 0c8992695a3376f453a61aabf15a98ee59a13554 after PR #102, a documentation-only update. The exact-source publication workflow succeeded; Issue #5 records the 9/9 PR checks and release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused. Required PR checks must succeed on the exact proposed head before merge; an absent check is not a pass and must not be bypassed.
+OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to released source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. Latest fetched main is 6e14a920e568f8734465235ce74090385b8deb57. The exact-source publication workflow succeeded; Issue #5 records the 9/9 PR checks and release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused.
 
-## Formal G0–G7 status
+## Historical G0–G7 status
 
-Issue #5 currently records:
+Older Issue #5 entries record:
 
 **G0 PARTIAL / G1 BLOCKED / G2 BLOCKED / G3 PARTIAL / G4 BLOCKED / G5 BLOCKED / G6 PARTIAL / G7 BLOCKED**
 
-Independence remains **UNPROVEN** and P4 remains **NO-GO**. These states have not been promoted by the technical Release or by the owner's general visual confirmation of the published status. A handoff package is a request for work, not proof that the work occurred. Do not infer PASS from an older snapshot or from a different technical test scope.
+These are historical assurance-gate classifications, not a verdict that the existing v1.0.1 software is unusable. Independence remains **UNPROVEN** where no independent person was involved. A handoff package is a request for work, not proof that the work occurred.
 
-The controlling criteria are [V1_ACCEPTANCE.md](../V1_ACCEPTANCE.md). Issue #5 is the evidence index and latest gate decision record. Account switching between Unjuno and TAKAYASHIKIJUNYA is not independent review because both accounts have the same owner.
+Issue #5 remains an evidence index. Account switching between Unjuno and TAKAYASHIKIJUNYA is not independent review because both accounts have the same owner.
 
 ## Handoff procedures
 

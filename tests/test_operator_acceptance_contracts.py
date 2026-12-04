@@ -19,6 +19,10 @@ class OperatorAcceptanceContracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.canonical = (ROOT / "docs" / "V1_ACCEPTANCE.md").read_text("utf-8")
+        cls.archived_acceptance = (
+            ROOT / "docs" / "archive" / "V1_ACCEPTANCE_G0-G7_2026-11-21.md"
+        ).read_text("utf-8")
+        cls.operator_index = (DOCS / "README.md").read_text("utf-8")
         cls.g2 = (DOCS / "G2-optionA-publication.md").read_text("utf-8")
         cls.g4 = (DOCS / "G4-independent-observer.md").read_text("utf-8")
         cls.g5 = (DOCS / "G5-custodian-handover.md").read_text("utf-8")
@@ -26,12 +30,15 @@ class OperatorAcceptanceContracts(unittest.TestCase):
         cls.observation_source = (ROOT / "scripts" / "observation.py").read_text("utf-8")
         cls.observation_tree = ast.parse(cls.observation_source)
 
-    def test_g2_option_a_is_two_real_papers_with_two_versions_each(self):
-        self.assertIn("2論文リポジトリに各2版", self.canonical)
-        # Keep the frozen four-release requirement explicit and anchor this
-        # handoff to the two live template-derived paper repositories. Do not
-        # preserve the former "second repository missing" state as a test
-        # requirement after the actual repository and Releases exist.
+    def test_historical_g2_handoff_is_not_the_closeout_requirement(self):
+        self.assertIn("two-repository/four-version publication matrix", self.canonical)
+        self.assertIn("optional higher-assurance work", self.canonical)
+        self.assertNotIn("2論文リポジトリに各2版", self.canonical)
+        self.assertIn("G0", self.archived_acceptance)
+        self.assertIn("G7", self.archived_acceptance)
+        self.assertIn("not all required to use the existing software", self.operator_index)
+        # Preserve the old handoff and its then-recorded Release inventory as
+        # history without making that matrix a present-day closeout condition.
         self.assertIn("計4件以上", self.g2)
         self.assertIn("| [`openpreprint-kit-paper`](https://github.com/Unjuno/openpreprint-kit-paper) | v1 |", self.g2)
         self.assertIn("| [`openpreprint-kit-paper`](https://github.com/Unjuno/openpreprint-kit-paper) | v2 |", self.g2)
@@ -96,8 +103,10 @@ class OperatorAcceptanceContracts(unittest.TestCase):
             self.assertIn(important, self.observation_source)
         self.assertIn("両方", self.g4)
 
-    def test_external_audit_cannot_waive_open_high_risk_findings(self):
-        self.assertIn("重大・高リスク未解決0", self.canonical)
+    def test_historical_g7_guardrails_are_not_the_closeout_standard(self):
+        self.assertIn("external audit", self.canonical)
+        self.assertIn("optional higher-assurance work", self.canonical)
+        self.assertNotIn("重大・高リスク未解決0", self.canonical)
         verdict = self.g7.split("## PASS 条件", 1)[1]
         self.assertIn("未解決が0件", verdict)
         self.assertIn("所有者が例外を承認してもG7をPASSにできない", verdict)

@@ -2,7 +2,7 @@
 
 ## First paper: v1 and v2 immutable GitHub Releases published (2026-11-14)
 
-The [first OpenPreprint Kit manuscript](manuscripts/openpreprint-kit/README.md) is publicly available as [the immutable paper v1 Release](https://github.com/Unjuno/openpreprint-kit-paper/releases/tag/v1) (Release ID 444659219; GitHub API: `draft=false`, `immutable=true`, 11 assets). The published `paper.pdf` has the exact approved SHA-256 `0860b735379fb1b9b223f5d535442dae8421f456d7ae1c6bf6ce8d3141a1b07c`. The [owner's publication evidence](https://github.com/Unjuno/openpreprint-kit/issues/5#issuecomment-6863092530) records a **separate approved continuation** after the initial Windows citation-validator subprocess failed; it reports fresh RFC 3161 validation, Release and asset attestations, anonymous retrieval and offline restore. Both the original failure and continuation reports are retained outside the repository. The publication was owner-controlled, **not independent human verification**; the paper is unreviewed, and first-publication time, author identity, scientific correctness, independent custody and toolkit v1.0 acceptance remain unproven. The reusable template root remains v0/UNSPECIFIED. **Do not re-run the one-time `--publish` launcher against this existing paper repository.**
+The [first OpenPreprint Kit manuscript](manuscripts/openpreprint-kit/README.md) is publicly available as [the immutable paper v1 Release](https://github.com/Unjuno/openpreprint-kit-paper/releases/tag/v1) (Release ID 444659219; GitHub API: `draft=false`, `immutable=true`, 11 assets). The published `paper.pdf` has the exact approved SHA-256 `0860b735379fb1b9b223f5d535442dae8421f456d7ae1c6bf6ce8d3141a1b07c`. The [publication evidence](https://github.com/Unjuno/openpreprint-kit/issues/5#issuecomment-6863092530) records a separate continuation after the initial Windows citation-validator subprocess failed; it reports fresh RFC 3161 validation, Release and asset attestations, anonymous retrieval and offline restore. Both the original failure and continuation reports are retained outside the repository. The publication was owner-controlled, **not independent human verification**; the paper is unreviewed, and first-publication time, author identity, scientific correctness and independent custody are not claimed. The reusable template root remains v0/UNSPECIFIED. **Do not re-run the one-time `--publish` launcher against this existing paper repository.**
 
 The second immutable Release [v2](https://github.com/Unjuno/openpreprint-kit-paper/releases/tag/v2) (Release ID 445442340, `draft=false`, `immutable=true`, 11 assets) was also published on 2026-11-14. Both versions remain byte-for-byte unchanged; use the versioned Release assets and their attestations, not this editable README. As with v1, publication was owner-controlled and is not independent human verification.
 
@@ -21,14 +21,15 @@ historical evidence, not the supported architecture.
 A second GitHub repository is still dependent on GitHub's platform and does
 not by itself prove independent custody or full-site disaster recovery. Such
 claims require an operator-controlled offline export, independently held hashes
-and an actual restore test. The v1.0 acceptance gates remain strict.
+and an actual restore test. These are higher-assurance claims, not prerequisites
+for ordinary use of the already-published Kit.
 
-**Toolkit software release decision:** [technical release policy](docs/TECHNICAL_RELEASE_POLICY_2026-11-29.md) · [current readiness](docs/RELEASE_READINESS.md). Technical release eligibility is evaluated against T1–T7. The operational and scholarly assurance gates G0–G7 remain recorded in [V1_ACCEPTANCE.md](docs/V1_ACCEPTANCE.md); they are not silently changed or marked PASS by a software release. The first-paper v1/v2 releases are separate from a toolkit software release.
+**Toolkit status:** the already-published Kit v1.0.1 is the usable software release; its immutable assets and verification evidence remain available. [Practical acceptance and project closeout](docs/V1_ACCEPTANCE.md) defines the proportionate usability check and known limits. The earlier G0–G7 high-assurance ladder is preserved as history, not as a blocker to using or closing this project. The historical 2026-11-21 approval claim is not treated as proof of the owner's personal authorization. The first-paper v1/v2 releases are separate from toolkit software releases.
 
 **GitHubを論文公開の本体にする、再利用可能なプレプリント公開キット。**
 
-現行ソフトウェアの技術リリース可否と、運用・学術保証の状態は分けて記録します。
-[技術Release判定](docs/TECHNICAL_ACCEPTANCE_FINAL.md)、[G0〜G7の現状](docs/RELEASE_READINESS.md)、[ロードマップ](docs/ROADMAP.md)を参照してください。
+既発行のKit v1.0.1は実用可能な版です。[実用受入とプロジェクト終了条件](docs/V1_ACCEPTANCE.md)に用途と限界を記録しています。以前のG0〜G7の高保証チェックリストは履歴として保存し、通常の利用やこのプロジェクトの終了を妨げる条件にはしません。
+リリース時の実測値は[Release Readiness](docs/RELEASE_READINESS.md)を参照してください。
 論文の版番号（v1、v2）とキットのソフトウェア版番号は別です。
 
 ## One-command offline verification (two explicit evidence scopes)
@@ -204,10 +205,8 @@ python -m unittest discover -s tests
 日々の運用は [OPERATIONS.md](docs/OPERATIONS.md)、
 ダウンロード済み Release の検証は [PRESERVATION_AND_WITNESS.md](docs/PRESERVATION_AND_WITNESS.md) を参照してください。
 
-**公開しても証明されないこと**: 初公開時刻、著作者、科学的正確性、独立人間レビュー（`独立性=UNPROVEN`）。
-v1.0 の受入は [V1_ACCEPTANCE.md](docs/V1_ACCEPTANCE.md) の G0〜G7 を所有者が確認し、
-[ACCEPTANCE_RELAXATION_2026-11-21.md](docs/ACCEPTANCE_RELAXATION_2026-11-21.md) に基づき最終承認で判断します。
-AI自己検証や別アカウントの作成は独立レビューに計上しません。
+**公開しても証明されないこと**: 初公開時刻、著作者、科学的正確性、独立人間レビュー。
+利用者は[実用受入と終了条件](docs/V1_ACCEPTANCE.md)に記した検証結果と限界を確認してください。文書が存在することは、学術査読や独立監査を受けたことを意味しません。
 
 ## 時刻証明と公開
 
