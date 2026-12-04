@@ -1,5 +1,7 @@
 # OpenPreprint Kit — 完成までの確定ロードマップ
 
+> **履歴文書:** このロードマップは2026-11-14時点に作成した作業計画です。現在の実用受入・プロジェクト終了条件ではありません。固定件数、G0〜G7の順序、P1〜P4の未達表示を新たな必須作業として扱わないでください。現行の判断には[実用受入とプロジェクト終了条件](V1_ACCEPTANCE.md)を使います。Kit v1.0.0とv1.0.1はすでに発行済みです。
+
 版: 2026-11-14（実測状態を更新） / 対象: 第1論文v1とキットv1.0.0。**ロードマップの確定は製品完成を意味しない。**
 
 ## 1. 目的・決定済み事項
@@ -12,7 +14,7 @@
 
 ## 2. 文書の役割と現在地
 
-- [V1_ACCEPTANCE.md](V1_ACCEPTANCE.md): 運用・学術保証条件G0〜G7の規範。ソフトウェアv1.0.0の技術Releaseは[TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md)のT1〜T7で判定。
+- [V1_ACCEPTANCE.md](V1_ACCEPTANCE.md): 既発行ソフトウェアを実用するための受入とプロジェクト終了条件。旧G0〜G7の高保証一覧は`docs/archive/`へ履歴保存。将来の新規ソフトウェアReleaseの審査方針は[TECHNICAL_RELEASE_POLICY_2026-11-29.md](TECHNICAL_RELEASE_POLICY_2026-11-29.md)を参照。
 - 本書: 作業順・依存関係・責任・停止条件。
 - [RELEASE_READINESS.md](RELEASE_READINESS.md): 証拠付きの現状。Issue #5はその索引であり、別の基準を作らない。
 - [release-status.json](../evidence/acceptance/release-status.json): **過去の**2026-11-13スナップショット。現在の判定は[RELEASE_READINESS.md](RELEASE_READINESS.md)、追加の公開前検証証拠は[2026-11-14再検証記録](../evidence/acceptance/prepublication-recheck-2026-11-14.json)。いずれも人間の署名付き第三者監査ではない。
