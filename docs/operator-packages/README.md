@@ -4,7 +4,7 @@
 
 ## Current technical release
 
-OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to released source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. Latest fetched main is 6e14a920e568f8734465235ce74090385b8deb57. The exact-source publication workflow succeeded; Issue #5 records the 9/9 PR checks and release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused.
+OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to released source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. Current main is 6b30b6a9e3540a7aeca055348dd64a5aa875ec9e after PR #105, which changed practical acceptance and closeout documentation only. The exact-source publication workflow succeeded; Issue #5 records the 9/9 PR checks and release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused.
 
 ## Historical G0–G7 status
 
