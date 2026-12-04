@@ -1,10 +1,11 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Current readback: 2026-12-04 JST.** GitHub reports main at `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`. The software Release for this exact source, `v1.0.1`, was already published on 2026-12-02 and is immutable. This readback supersedes the candidate-only / unpublished state below, which is retained as history.
+> **Current readback: 2026-12-04 JST.** The immutable `v1.0.1` Release is bound to source commit `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`; current main is `0c8992695a3376f453a61aabf15a98ee59a13554` after a documentation-only merge. The Release was published on 2026-12-02 and remains immutable. This readback supersedes the candidate-only / unpublished state below, which is retained as history.
 
 ## Current technical software release
 
-- **Main / released source:** `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`.
+- **Current main:** `0c8992695a3376f453a61aabf15a98ee59a13554` (documentation-only update after the Release).
+- **Released source:** `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`.
 - **Published Release:** [v1.0.1](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.1), Release ID `465876998`; published 2026-12-02 05:57:26 UTC; GitHub reports `immutable: true`.
 - **Existing v1.0.0:** [Release ID 462307265](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.0) remains immutable at source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not move, delete, overwrite, or reuse its tag.
 - **Publication workflow:** [run 46820539187](https://github.com/Unjuno/openpreprint-kit/actions/runs/46820539187) completed successfully for the exact released SHA. The run completed build, fresh offline verification, publication, and anonymous readback; the Issue #5 evidence index records 3/3 release jobs successful.
