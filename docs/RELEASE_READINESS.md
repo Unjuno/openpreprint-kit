@@ -1,10 +1,10 @@
 # OpenPreprint Kit — Release Readiness
 
-> **Current readback: 2026-12-04 JST.** The immutable `v1.0.1` Release is bound to source commit `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`; latest fetched main is `6e14a920e568f8734465235ce74090385b8deb57`. The Release was published on 2026-12-02 and remains immutable. The project is **READY WITH LIMITS** for its documented GitHub-based packaging, verification and preservation purpose. The previous G0–G7 ladder is retained below as historical assurance tracking and is no longer the project-closeout blocker under the revised [`V1_ACCEPTANCE.md`](V1_ACCEPTANCE.md).
+> **Current readback: 2026-12-05 JST.** The immutable `v1.0.1` Release is bound to source commit `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`; current main is `6b30b6a9e3540a7aeca055348dd64a5aa875ec9e` after the practical-acceptance closeout PR #105. The Release was published on 2026-12-02 and remains immutable. The project is **READY WITH LIMITS** for its documented GitHub-based packaging, verification and preservation purpose. The previous G0–G7 ladder is retained below as historical assurance tracking and is no longer the project-closeout blocker under the revised [`V1_ACCEPTANCE.md`](V1_ACCEPTANCE.md).
 
 ## Current technical software release
 
-- **Current main:** `6e14a920e568f8734465235ce74090385b8deb57`.
+- **Current main:** `6b30b6a9e3540a7aeca055348dd64a5aa875ec9e`.
 - **Released source:** `eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1`.
 - **Published Release:** [v1.0.1](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.1), Release ID `465876998`; published 2026-12-02 05:57:26 UTC; GitHub reports `immutable: true`.
 - **Existing v1.0.0:** [Release ID 462307265](https://github.com/Unjuno/openpreprint-kit/releases/tag/v1.0.0) remains immutable at source `ed0d79c368ca4a8a0c6d3a175608d2a5a5612e25`. Do not move, delete, overwrite, or reuse its tag.
