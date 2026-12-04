@@ -1,10 +1,10 @@
 # Operator handoffs — current acceptance state
 
-> **Latest formal gate readback:** the current master index is [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5), whose body is dated 2026-12-03. Read that index and the fixed acceptance criteria before interpreting older handoff snapshots.
+> **Latest formal gate readback (2026-12-04 JST):** the current master index is [Issue #5](https://github.com/Unjuno/openpreprint-kit/issues/5). Read that index and the fixed acceptance criteria before interpreting older handoff snapshots.
 
 ## Current technical release
 
-OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. The exact-source publication workflow succeeded; Issue #5 records 9/9 required CI and the release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused. The release-readiness summary is being refreshed separately in PR #102.
+OpenPreprint Kit v1.0.1 is published and immutable (Release ID 465876998), bound to released source SHA eeb1c3a42bc0b8493a67e21a2f46bedc4092aea1. Current main is 0c8992695a3376f453a61aabf15a98ee59a13554 after PR #102, a documentation-only update. The exact-source publication workflow succeeded; Issue #5 records the 9/9 PR checks and release verification evidence. Existing v1.0.0 (Release ID 462307265) is also immutable at a different source SHA. Neither release or tag may be moved, replaced, or reused. Required PR checks must succeed on the exact proposed head before merge; an absent check is not a pass and must not be bypassed.
 
 ## Formal G0–G7 status
 
